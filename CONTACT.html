@@ -878,90 +878,90 @@ html.nv-roomy header nav > ul > li > a:is(:hover,:focus-visible) > .nv-ic{width:
 .nv-ic .dim{opacity:.45}
 
 /* home: pops */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="home"] svg{animation:nvPop 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="home"] svg{animation:nvPop 1s ease-in-out infinite}
 @keyframes nvPop{0%,100%{transform:scale(1) rotate(0)}30%{transform:scale(1.38) rotate(-7deg)}55%{transform:scale(.9) rotate(3deg)}75%{transform:scale(1.12)}}
 
 /* audiovisual: speaker beats, sound waves pulse outward */
 .nv-ic .sp{transform-origin:6px 12px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .sp{animation:nvBeat .5s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .w1{animation:nvWave 1s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .w2{animation:nvWave 1s ease-in-out .25s infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .sp{animation:nvBeat .5s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .w1{animation:nvWave 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="audio"] .w2{animation:nvWave 1s ease-in-out .25s infinite}
 @keyframes nvBeat{50%{transform:scale(1.14)}}
 @keyframes nvWave{0%,100%{opacity:.2;transform:translateX(-1px)}50%{opacity:1;transform:translateX(1.5px)}}
 
 /* lightings: bulb lights up and glows, rays flicker */
 .nv-ic .rays{transform-origin:12px 9px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="light"] .bulb{animation:nvGlow 1s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="light"] .rays{animation:nvRay 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="light"] .bulb{animation:nvGlow 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="light"] .rays{animation:nvRay 1s ease-in-out infinite}
 @keyframes nvGlow{0%,100%{fill:rgba(255,213,74,0);filter:drop-shadow(0 0 0 rgba(255,196,0,0))}50%{fill:#ffd54a;filter:drop-shadow(0 0 5px #ffc400)}}
 @keyframes nvRay{0%,100%{opacity:.15;transform:scale(.8)}50%{opacity:1;transform:scale(1.12)}}
 
 /* dimming: slider knobs slide */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="dimming"] .k1{animation:nvK1 1.3s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="dimming"] .k2{animation:nvK2 1.3s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="dimming"] .k1{animation:nvK1 1.3s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="dimming"] .k2{animation:nvK2 1.3s ease-in-out infinite}
 @keyframes nvK1{0%,100%{transform:translateX(0)}50%{transform:translateX(8px)}}
 @keyframes nvK2{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
 
 /* solar: sun rays spin, core pulses */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="solar"] .rot{animation:nvSpin 2.4s linear infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="solar"] .core{animation:nvCore 1.2s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="solar"] .rot{animation:nvSpin 2.4s linear infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="solar"] .core{animation:nvCore 1.2s ease-in-out infinite}
 @keyframes nvSpin{to{transform:rotate(360deg)}}
 @keyframes nvCore{50%{transform:scale(1.25)}}
 
 /* services + all products */
 .nv-ic .t1{transform-origin:6.5px 6.5px}.nv-ic .t2{transform-origin:17.5px 6.5px}
 .nv-ic .t3{transform-origin:6.5px 17.5px}.nv-ic .t4{transform-origin:17.5px 17.5px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] [class^="t"]{animation:nvTile 1s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t2{animation-delay:.12s}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t4{animation-delay:.24s}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t3{animation-delay:.36s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] [class^="t"]{animation:nvTile 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t2{animation-delay:.12s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t4{animation-delay:.24s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="services"] .t3{animation-delay:.36s}
 @keyframes nvTile{0%,70%,100%{transform:scale(1)}35%{transform:scale(.55)}}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="products"] svg{animation:nvTurn 1.2s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="products"] svg{animation:nvTurn 1.2s ease-in-out infinite}
 @keyframes nvTurn{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.45)}}
 
 /* projects: folder flap opens */
 .nv-ic .fr{transform-origin:3px 20px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="projects"] .fr{animation:nvFolder 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="projects"] .fr{animation:nvFolder 1s ease-in-out infinite}
 @keyframes nvFolder{0%,100%{transform:none}50%{transform:skewX(-16deg) scaleY(.92)}}
 
 /* on-going progress: bar fills */
 .nv-ic .bar{transform-origin:5px 12px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="progress"] .bar{animation:nvFill 1.4s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="progress"] .bar{animation:nvFill 1.4s ease-in-out infinite}
 @keyframes nvFill{0%{transform:scaleX(1)}80%,100%{transform:scaleX(3.5)}}
 
 /* completed: ring pulses, check draws */
 .nv-ic .ck{stroke-dasharray:10}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="completed"] .ck{animation:nvDraw 1.2s ease-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="completed"] .ring{animation:nvCore 1.2s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="completed"] .ck{animation:nvDraw 1.2s ease-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="completed"] .ring{animation:nvCore 1.2s ease-in-out infinite}
 @keyframes nvDraw{0%{stroke-dashoffset:10}45%,100%{stroke-dashoffset:0}}
 
 /* partners: circles link up */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="partners"] .c1{animation:nvC1 1s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="partners"] .c2{animation:nvC2 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="partners"] .c1{animation:nvC1 1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="partners"] .c2{animation:nvC2 1s ease-in-out infinite}
 @keyframes nvC1{50%{transform:translateX(3px)}}
 @keyframes nvC2{50%{transform:translateX(-3px)}}
 
 /* news: text lines write in */
 .nv-ic .nl{stroke-dasharray:10}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl{animation:nvDraw 1.4s ease-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl2{animation-delay:.2s}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl3{animation-delay:.4s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl{animation:nvDraw 1.4s ease-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl2{animation-delay:.2s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="news"] .nl3{animation-delay:.4s}
 
 /* careers: briefcase handle lifts */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="careers"] .hd{animation:nvLift .9s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="careers"] .bd{animation:nvSink .9s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="careers"] .hd{animation:nvLift .9s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="careers"] .bd{animation:nvSink .9s ease-in-out infinite}
 @keyframes nvLift{0%,100%{transform:translateY(0)}40%{transform:translateY(-3px)}}
 @keyframes nvSink{0%,100%{transform:translateY(0)}40%{transform:translateY(.8px)}}
 
 /* contact: envelope flap opens */
 .nv-ic .fl{transform-origin:12px 7px}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="contact"] .fl{animation:nvFlap 1.1s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="contact"] .fl{animation:nvFlap 1.1s ease-in-out infinite}
 @keyframes nvFlap{0%,100%{transform:scaleY(1)}45%,60%{transform:scaleY(-.9)}}
 
 /* talk to expert: typing dots */
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] :is(.d1,.d2,.d3){animation:nvDot .9s ease-in-out infinite}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] .d2{animation-delay:.15s}
-:is(header,.nv-dock,.nv-sheet) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] .d3{animation-delay:.3s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] :is(.d1,.d2,.d3){animation:nvDot .9s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] .d2{animation-delay:.15s}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="cta"] .d3{animation-delay:.3s}
 @keyframes nvDot{0%,100%{transform:translateY(0)}40%{transform:translateY(-3px)}}
 
 @media (prefers-reduced-motion:reduce){.nv-ic svg,.nv-ic svg *{animation:none!important}}
@@ -1110,12 +1110,12 @@ html.nv-m [data-nv-panel] a.lk > .nv-ic{position:static!important;display:inline
 /* ===================== BOTTOM DOCK ===================== */
 .nv-dock{display:none;--dk-bg:rgba(255,255,255,.86);--dk-fg:#5b6086;--dk-ac:#0035fe;--dk-pill:rgba(0,53,254,.12);--dk-line:rgba(0,53,254,.14)}
 body.b.eh .nv-dock{--dk-bg:rgba(14,17,44,.84);--dk-fg:#a3a9d6;--dk-ac:#8fa3ff;--dk-pill:rgba(143,163,255,.2);--dk-line:rgba(143,163,255,.22)}
-html.nv-m .nv-dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;height:66px;padding:6px;box-sizing:border-box;border-radius:24px;display:grid;grid-template-columns:repeat(5,1fr);background:var(--dk-bg);border:1px solid var(--dk-line);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(10,13,60,.4);transition:transform .5s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
+html.nv-m .nv-dock{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom));z-index:9990;height:66px;padding:6px;box-sizing:border-box;border-radius:24px;display:grid;grid-template-columns:repeat(6,1fr);background:var(--dk-bg);border:1px solid var(--dk-line);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);box-shadow:0 18px 40px -12px rgba(10,13,60,.4);transition:transform .5s cubic-bezier(.2,.9,.3,1.1),opacity .3s}
 html.nv-m .nv-dock.nv-away,html.nv-open .nv-dock{transform:translateY(calc(100% + 32px));opacity:0;pointer-events:none}
 html.nv-m body{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
-.nv-dock .nv-bub{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/5);border-radius:18px;background:var(--dk-pill);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.3,1.55,.5,1),opacity .3s;pointer-events:none}
+.nv-dock .nv-bub{position:absolute;top:6px;bottom:6px;left:6px;width:calc((100% - 12px)/6);border-radius:18px;background:var(--dk-pill);transform:translateX(calc(var(--i,0)*100%));transition:transform .55s cubic-bezier(.3,1.55,.5,1),opacity .3s;pointer-events:none}
 .nv-dock.nv-none .nv-bub{opacity:0}
-.nv-dock a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dk-fg);font:600 10.5px/1 system-ui,-apple-system,sans-serif;text-decoration:none;border-radius:18px;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:color .25s,transform .2s}
+.nv-dock a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--dk-fg);font:600 10px/1 system-ui,-apple-system,sans-serif;text-decoration:none;border-radius:18px;overflow:hidden;-webkit-tap-highlight-color:transparent;transition:color .25s,transform .2s}
 .nv-dock a:active{transform:scale(.9)}
 .nv-dock a.on{color:var(--dk-ac)}
 .nv-dock .nv-ic{position:static;display:block;width:22px;height:22px;margin:0;opacity:1;transform:none}
@@ -1154,6 +1154,125 @@ html.nv-open .nv-sheet,html.nv-open .nv-scrim{display:none}
   header > div > div:first-child > a{display:flex;align-items:center;min-width:0}
 }
 html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]{height:40px!important;width:auto!important;max-height:40px!important;max-width:min(70vw,260px)!important;object-fit:contain}
+</style>
+<style id="pro-css">
+/* ===================== PRO LAYER: tighter rhythm, no dead space, polish ===================== */
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+::selection{background:#0035fe;color:#fff}
+main h1,main h2{text-wrap:balance}
+main p{text-wrap:pretty}
+:focus-visible{outline:2px solid #0035fe;outline-offset:3px;border-radius:6px}
+body.b.eh :focus-visible{outline-color:#8fa3ff}
+
+/* 1. heroes size to their content, not to the screen */
+main>section:first-child,#av-hero{min-height:0!important}
+main>section:first-child{padding-top:clamp(108px,12vh,140px)!important;padding-bottom:clamp(32px,4.5vw,60px)!important}
+body:has(#features-section) main>section:first-child{min-height:clamp(520px,82svh,760px)!important}
+
+/* 2. one consistent, tighter section rhythm */
+.av-sec{padding:clamp(40px,5vw,68px) 0!important}
+.av-head{margin-bottom:clamp(22px,3vw,34px)!important}
+#why,#services,#progress,#completed,#partners,#support,#features-section{padding-top:clamp(40px,5vw,68px)!important;padding-bottom:clamp(40px,5vw,68px)!important}
+#video-showcase{margin-top:clamp(20px,3vw,36px)!important}
+.av-cat+.av-cat{margin-top:34px!important}
+.av-cat-head{margin-bottom:16px!important;padding-bottom:10px!important}
+
+/* 3. denser product cards: more brands per row, shorter logo tiles */
+.av-grid{grid-template-columns:repeat(auto-fill,minmax(min(218px,100%),1fr))!important;gap:18px!important}
+.av-card{padding:16px!important}
+.av-logo{height:104px!important;padding:12px!important}
+.av-card h3{margin-top:14px!important}
+
+/* 4. contact block: details + intro on the left, form on the right */
+#av-contact .av-wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:22px 48px;align-items:start}
+#av-contact .av-head{grid-column:1;grid-row:1;text-align:left;margin:0!important;max-width:none}
+#av-contact .av-head h2{font-size:clamp(1.7rem,3vw,2.4rem)}
+#av-contact .av-office{grid-column:1;grid-row:2;grid-template-columns:1fr;margin:0!important;gap:14px;padding:22px}
+#av-contact .ct-form{grid-column:2;grid-row:1/span 2;max-width:none;margin:0;padding:26px}
+.ct-f:has(#cE),.ct-f:has(#cP),.ct-f:has(#cT),.ct-f:has(#cC){grid-column:auto}
+.ct-fields{gap:14px!important}
+.ct-f textarea{min-height:104px!important}
+@media(max-width:900px){
+  #av-contact .av-wrap{grid-template-columns:1fr}
+  #av-contact .av-head{grid-column:1;grid-row:1}
+  #av-contact .ct-form{grid-column:1;grid-row:2}
+  #av-contact .av-office{grid-column:1;grid-row:3;grid-template-columns:1fr}
+}
+@media(max-width:560px){.ct-f:has(#cE),.ct-f:has(#cP),.ct-f:has(#cT),.ct-f:has(#cC){grid-column:1/-1}}
+
+/* 5. the redundant "Explore more" strip is gone */
+.lk-sec{display:none!important}
+
+/* 6. reading progress + back to top */
+#proBar{position:fixed;top:0;left:0;right:0;height:3px;z-index:100000;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#4e6bff,#0035fe,#8fa3ff);pointer-events:none}
+#proTop{position:fixed;right:18px;bottom:22px;z-index:9970;width:46px;height:46px;border-radius:50%;border:1px solid rgba(0,53,254,.2);background:rgba(255,255,255,.9);color:#0035fe;display:grid;place-items:center;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 14px 30px -12px rgba(0,53,254,.5);opacity:0;transform:translateY(14px) scale(.9);pointer-events:none;transition:opacity .3s,transform .4s cubic-bezier(.2,1.2,.3,1),background .25s,color .25s}
+#proTop.on{opacity:1;transform:none;pointer-events:auto}
+#proTop:hover{background:#0035fe;color:#fff}
+#proTop svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+body.b.eh #proTop{background:rgba(20,24,52,.9);color:#8fa3ff;border-color:rgba(143,163,255,.3)}
+html.nv-m #proTop{bottom:calc(94px + env(safe-area-inset-bottom));right:14px;width:42px;height:42px}
+html.nv-open #proTop{display:none}
+
+/* 7. About-page icon animation (shares the nav icon system) */
+.nv-ic .ab-r{transform-origin:12px 12px}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="about"] .ab-r{animation:nvCore 1.2s ease-in-out infinite}
+:is(header,.nv-dock,.nv-sheet,.ab-cards) a:is(:hover,:focus-visible,.nv-play) .nv-ic[data-ic="about"] .ab-d{animation:nvDot .9s ease-in-out infinite}
+
+/* 8. About page */
+.ab-stats{display:grid;grid-template-columns:1fr 1fr;gap:14px;position:relative}
+.ab-stat{padding:24px 22px;border-radius:22px;background:var(--av-card);border:1px solid var(--av-line);box-shadow:0 26px 50px -34px rgba(0,53,254,.55);transition:transform .4s var(--pj-ease),box-shadow .4s}
+.ab-stat:hover{transform:translateY(-5px);box-shadow:0 30px 56px -30px rgba(0,53,254,.7)}
+.ab-stat:nth-child(2),.ab-stat:nth-child(3){transform:translateY(14px)}
+.ab-stat:nth-child(2):hover,.ab-stat:nth-child(3):hover{transform:translateY(9px)}
+.ab-stat b{display:block;font-size:clamp(2.1rem,4vw,3rem);font-weight:800;line-height:1;background:linear-gradient(135deg,#4e6bff,#0035fe);-webkit-background-clip:text;background-clip:text;color:transparent}
+.ab-stat>span{display:block;margin-top:10px;color:var(--av-m);font-size:.92rem;line-height:1.4}
+.ab-why{display:grid;gap:12px}
+.ab-why div{display:flex;gap:14px;align-items:flex-start;padding:16px 18px;border-radius:18px;background:var(--av-card);border:1px solid var(--av-line);transition:transform .35s var(--pj-ease),box-shadow .35s}
+.ab-why div:hover{transform:translateX(6px);box-shadow:0 18px 38px -26px rgba(0,53,254,.6)}
+.ab-why i{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(0,53,254,.09);color:#0035fe}
+body.b.eh .ab-why i{background:rgba(143,163,255,.14);color:#8fa3ff}
+.ab-why i svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ab-why b{display:block;color:var(--av-t);font-weight:800}
+.ab-why p{margin:2px 0 0;font-size:.92rem;line-height:1.55}
+.ab-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.ab-card{position:relative;display:flex;flex-direction:column;gap:8px;padding:24px 22px;border-radius:22px;background:var(--av-card);border:1px solid var(--av-line);text-decoration:none;overflow:hidden;transition:transform .4s var(--pj-ease),box-shadow .4s,border-color .3s}
+.ab-card::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:linear-gradient(90deg,#4e6bff,#0035fe);transform:scaleX(0);transform-origin:0 50%;transition:transform .45s var(--pj-ease)}
+.ab-card:hover{transform:translateY(-6px);border-color:#4e6bff;box-shadow:0 26px 48px -26px rgba(0,53,254,.55)}
+.ab-card:hover::after{transform:scaleX(1)}
+.ab-card .nv-ic{position:static!important;display:grid!important;place-items:center;width:46px!important;height:46px!important;margin:0 0 6px!important;opacity:1!important;transform:none!important;border-radius:14px;background:rgba(0,53,254,.09);color:#0035fe}
+body.b.eh .ab-card .nv-ic{background:rgba(143,163,255,.14);color:#8fa3ff}
+.ab-card .nv-ic svg{width:24px!important;height:24px!important}
+.ab-card:is(:hover,:focus-visible) .nv-ic{opacity:1!important;width:46px!important;margin:0 0 6px!important}
+.ab-card h3{font-size:1.15rem;font-weight:800;color:var(--av-t);margin:0}
+.ab-card p{margin:0;font-size:.92rem;line-height:1.6;flex:1}
+.ab-card b{display:flex;align-items:center;gap:6px;color:#0035fe;font-weight:700;font-size:.9rem;margin-top:6px}
+.ab-card b::after{content:"\2192";transition:transform .3s}
+.ab-card:hover b::after{transform:translateX(5px)}
+body.b.eh .ab-card b{color:#8fa3ff}
+.ab-values{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ab-val{position:relative;padding:28px 26px 26px;border-radius:22px;background:var(--av-card);border:1px solid var(--av-line)}
+.ab-val em{display:block;font-style:normal;font-size:.8rem;font-weight:800;letter-spacing:.14em;color:#0035fe;margin-bottom:12px}
+body.b.eh .ab-val em{color:#8fa3ff}
+.ab-val h3{font-size:1.35rem;font-weight:800;color:var(--av-t);margin:0 0 8px}
+.ab-val p{margin:0;font-size:.95rem;line-height:1.65}
+.ab-tags{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
+.ab-tags li{padding:9px 16px;border-radius:99px;background:var(--av-card);border:1px solid var(--av-line);color:var(--av-t);font-weight:600;font-size:.9rem;transition:transform .3s var(--pj-ease),border-color .3s,color .3s}
+.ab-tags li:hover{transform:translateY(-3px);border-color:#4e6bff;color:#0035fe}
+.ab-sub{font-weight:800;color:var(--av-t);font-size:1.05rem;margin:26px 0 12px}
+.ab-sub:first-of-type{margin-top:0}
+.ab-more{display:inline-flex;margin-top:20px;font-weight:700;color:#0035fe;text-decoration:none}
+.ab-more::after{content:"\2192";margin-left:8px;transition:transform .3s}
+.ab-more:hover::after{transform:translateX(5px)}
+body.b.eh .ab-more{color:#8fa3ff}
+.ab-cta{position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;gap:28px;flex-wrap:wrap;padding:clamp(28px,4vw,46px);border-radius:28px;color:#fff;background:radial-gradient(90% 140% at 100% 0%,rgba(143,163,255,.55),transparent 60%),linear-gradient(135deg,#0035fe,#1b2a9c)}
+.ab-cta h2{color:#fff!important;font-size:clamp(1.5rem,3vw,2.2rem)!important;margin:0 0 8px}
+.ab-cta p{color:rgba(255,255,255,.85)!important;margin:0;max-width:520px}
+.ab-cta .av-cta{display:flex;gap:12px;flex-wrap:wrap}
+.ab-cta .av-btn{background:#fff;color:#0035fe!important;box-shadow:none}
+.ab-cta .av-btn.ghost{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.7)}
+@media(max-width:1024px){.ab-cards{grid-template-columns:1fr 1fr}.ab-values{grid-template-columns:1fr}}
+@media(max-width:640px){.ab-cards{grid-template-columns:1fr}.ab-stat:nth-child(2),.ab-stat:nth-child(3){transform:none}.ab-cta{border-radius:22px}}
 </style>
 </head>
 <body x-data="{ page: 'contact', 'darkMode': false, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -1197,6 +1316,7 @@ html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]
       <nav>
         <ul class="tc _o sf yo cg ep">
           <li><a href="index.html" class="xl" :class="{ 'mk': page === 'home' }">Home</a></li>
+          <li><a href="About.html" class="xl" :class="{ 'mk': page === 'about' }">About</a></li>
           <li class="c i" x-data="{ dropdown: false, t: null, canHover(){ return !navigationOpen && matchMedia('(hover:hover)').matches } }" @mouseenter="if (canHover()) { clearTimeout(t); dropdown = true }" @mouseleave="if (canHover()) { t = setTimeout(() => dropdown = false, 160) }" @click.outside="dropdown = false" @keydown.escape.stop="dropdown = false; $refs.trig.focus()"><a href="#!" class="xl tc wf yf bg" @click.prevent="dropdown = canHover() ? true : !dropdown" x-ref="trig" role="button" aria-haspopup="true" :aria-expanded="dropdown" @keydown.down.prevent="dropdown = true; $nextTick(() => $refs.menu.querySelector('a').focus())" :class="{ 'mk': ['audiovisual','lighting','dimming','solar'].includes(page) }">Services <svg :class="{ 'wh': dropdown }" class="th mm we fd pf" xmlns="http://www.w3.org/2000/svg"
                 viewBox="0 0 512 512">
                 <path
@@ -1214,7 +1334,7 @@ html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]
             </a>
             <ul class="a" :class="{ 'tc': dropdown }" x-ref="menu" @click="if ($event.target.closest('a')) { dropdown = false; navigationOpen = false }" @keydown.down.prevent="($event.target.closest('li').nextElementSibling || $event.target.closest('li')).querySelector('a').focus()" @keydown.up.prevent="($event.target.closest('li').previousElementSibling ? $event.target.closest('li').previousElementSibling.querySelector('a').focus() : $refs.trig.focus())"><li><a href="index.html#progress" class="xl">On-Going Progress</a></li><li><a href="index.html#completed" class="xl">Completed Projects</a></li><li><a href="Partners.html" class="xl">Partners</a></li></ul>
           </li>
-<li><a href="NEWS.html" class="xl" :class="{ 'mk': page === 'news' }">News</a></li><li><a href="Career.html" class="xl" :class="{ 'mk': page === 'careers' }">Careers</a></li><li><a href="CONTACT.html" class="xl" :class="{ 'mk': page === 'contact' }">Contact</a></li>
+<li><a href="News.html" class="xl" :class="{ 'mk': page === 'news' }">News</a></li><li><a href="Career.html" class="xl" :class="{ 'mk': page === 'careers' }">Careers</a></li><li><a href="CONTACT.html" class="xl" :class="{ 'mk': page === 'contact' }">Contact</a></li>
         </ul>
       </nav>
       <div class="tc wf ig pb no">
@@ -1290,7 +1410,7 @@ html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]
   <div class="mp-map"><div class="av-filter" id="mpTabs"><button type="button" class="on" data-i="0">Residential Office</button><button type="button" data-i="1">Commercial Office</button></div>
    <div class="mp-frame"><iframe id="mpFrame" title="Office map" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=2%20Scout%20Rallos%20corner%20Mother%20Ignacia%20Avenue%2C%20Quezon%20City%2C%20Philippines%201103&output=embed"></iframe></div></div>
  </div></div></section>
-<section class="lk-sec"><div class="av-wrap"><h2>Explore more</h2><p class="lk-sub">Jump to another part of Systech.</p><nav class="lk-strip" aria-label="Explore Systech pages"><a href="index.html"><b>Home</b><small>Back to the main page</small></a><a href="Audiovisual.html"><b>Audiovisual</b><small>Sound, video and automation</small></a><a href="Lightings.html"><b>Lightings</b><small>Architectural and stage lighting</small></a><a href="Dimmings.html"><b>Dimming Systems and GRMS</b><small>Dimming and room control</small></a><a href="Solar.html"><b>Solar Power System</b><small>Clean power for your property</small></a><a href="NEWS.html"><b>News</b><small>Articles and updates</small></a><a href="Partners.html"><b>Partner</b><small>Brands we work with</small></a><a href="CONTACT.html"><b>Contact</b><small>Offices, map and inquiries</small></a></nav></div></section>
+
 </main>
 <footer>
 <div class="bb ze ki xn 2xl:ud-px-0">
@@ -1321,12 +1441,10 @@ html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]
 <div class="vd ro tc sf rn un gg vn ft-cols">
 <div class="animate_top ft-col"><h4 class="kk wm tj ec">Quick Links</h4><ul>
 <li><a href="index.html" class="sc xl vb">Home</a></li>
-<li><a href="index.html#services" class="sc xl vb">Products</a></li>
-<li><a href="index.html#progress" class="sc xl vb">On-Going Projects</a></li>
-<li><a href="index.html#completed" class="sc xl vb">Completed Projects</a></li>
-<li><a href="Partners.html" class="sc xl vb">Partner</a></li>
-
-<li><a href="NEWS.html" class="sc xl vb">News</a></li>
+<li><a href="About.html" class="sc xl vb">About Us</a></li>
+<li><a href="index.html#progress" class="sc xl vb">Projects</a></li>
+<li><a href="Partners.html" class="sc xl vb">Partners</a></li>
+<li><a href="News.html" class="sc xl vb">News</a></li>
 <li><a href="Career.html" class="sc xl vb">Careers</a></li>
 <li><a href="CONTACT.html" class="sc xl vb">Contact</a></li>
 </ul></div>
@@ -1352,7 +1470,7 @@ html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]
 <div class="animate_top"><ul class="tc wf gg ft-legal">
 <li class="notranslate" translate="no"><button type="button" id="ftLangBtn" class="ft-lang-btn xl" aria-haspopup="listbox" aria-expanded="false" aria-controls="ftLangMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="ftLangLabel">English</span><svg class="ft-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
 <li><a href="#privacy-policy" id="ftPrivacyLink" class="xl" aria-haspopup="dialog">Privacy Policy</a></li></ul></div>
-<div class="animate_top"><p>&copy; 2027 Systech Lighting and Controls Inc. All rights reserved.</p></div>
+<div class="animate_top"><p>&copy; <span id="ftYear">2026</span> Systech Lighting and Controls Inc. All rights reserved.</p></div>
 </div>
 </div>
 </footer>
@@ -1938,6 +2056,7 @@ t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
 <script id="nav-icons-js">
 (function(){
   var I={
+    about:'<circle class="ab-r" cx="12" cy="12" r="9"/><path d="M12 11v5.5"/><circle class="fillc ab-d" cx="12" cy="7.7" r="1.1"/>',
     home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/>',
     audio:'<path class="sp" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9a4 4 0 010 6"/><path class="w2" d="M18.5 6.5a8 8 0 010 11"/>',
     light:'<path class="bulb" d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1V17h5v-1c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/><path d="M10 20h4"/><g class="rays"><path d="M2.5 9H4M20 9h1.5M5 2.8l1 1M19 2.8l-1 1"/></g>',
@@ -1957,6 +2076,7 @@ t.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)re
   function key(a){
     var h=(a.getAttribute('href')||'').toLowerCase(), t=(a.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
     if(a.classList.contains('lk'))return 'cta';
+    if(h==='about.html')return 'about';
     if(h==='index.html')return 'home';
     if(h==='index.html#services')return 'products';
     if(h==='index.html#progress')return 'progress';
@@ -2101,8 +2221,8 @@ if(st)new MutationObserver(function(){if(!st.classList.contains('ct-ok')){last='
 
   /* ---------- dock ---------- */
   var cur=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  var pageKey={'index.html':'home','audiovisual.html':'services','lightings.html':'services','dimmings.html':'services','solar.html':'services','partners.html':'projects','news.html':'news','contact.html':'contact'}[cur]||null;
-  var defs=[['home',0],['services',1],['projects',1],['news',0],['contact',0]];
+  var pageKey={'index.html':'home','about.html':'about','audiovisual.html':'services','lightings.html':'services','dimmings.html':'services','solar.html':'services','partners.html':'projects','news.html':'news','contact.html':'contact'}[cur]||null;
+  var defs=[['home',0],['about',0],['services',1],['projects',1],['news',0],['contact',0]];
   var dock=document.createElement('nav'); dock.className='nv-dock'; dock.setAttribute('aria-label','Quick navigation');
   var bub=document.createElement('span'); bub.className='nv-bub'; dock.appendChild(bub);
   var els={};
@@ -2236,6 +2356,42 @@ if(st)new MutationObserver(function(){if(!st.classList.contains('ct-ok')){last='
     s.className='nv-rip'; s.style.left=(e.clientX-r.left)+'px'; s.style.top=(e.clientY-r.top)+'px';
     a.appendChild(s); setTimeout(function(){s.remove()},700);
   },{passive:true});
+})();
+</script>
+<script id="pro-js">
+(function(){
+  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+  /* reading progress bar */
+  var bar=document.createElement('div'); bar.id='proBar'; bar.setAttribute('aria-hidden','true'); document.body.appendChild(bar);
+  /* back to top */
+  var top=document.createElement('button'); top.id='proTop'; top.type='button'; top.setAttribute('aria-label','Back to top');
+  top.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg>';
+  top.addEventListener('click',function(){scrollTo({top:0,behavior:reduce?'auto':'smooth'})});
+  document.body.appendChild(top);
+  var tick=false;
+  function upd(){
+    var h=document.documentElement, max=h.scrollHeight-innerHeight, y=scrollY;
+    bar.style.transform='scaleX('+(max>0?Math.min(1,y/max):0)+')';
+    top.classList.toggle('on',y>700);
+    tick=false;
+  }
+  addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
+  addEventListener('resize',upd); upd();
+  /* footer year */
+  var fy=document.getElementById('ftYear'); if(fy)fy.textContent=new Date().getFullYear();
+  /* count-up numbers */
+  var nums=[].slice.call(document.querySelectorAll('[data-count]'));
+  function run(el){
+    var to=+el.getAttribute('data-count'), suf=el.getAttribute('data-suffix')||'';
+    if(reduce){el.textContent=to+suf;return}
+    var t0=null, d=1400;
+    function step(t){ if(!t0)t0=t; var p=Math.min(1,(t-t0)/d), e=1-Math.pow(1-p,3); el.textContent=Math.round(to*e)+suf; if(p<1)requestAnimationFrame(step)}
+    requestAnimationFrame(step);
+  }
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.4});
+    nums.forEach(function(n){io.observe(n)});
+  }else nums.forEach(run);
 })();
 </script>
 </body>

@@ -1,9 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script id="ox-boot">try{if(localStorage.getItem("darkMode")===null)localStorage.setItem("darkMode","true")}catch(e){}</script>
-
-
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -811,41 +808,6 @@ html.nv-open .nv-sheet,html.nv-open .nv-scrim{display:none}
 }
 html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]{height:40px!important;width:auto!important;max-height:40px!important;max-width:min(70vw,260px)!important;object-fit:contain}
 </style>
-<style id="pro-calm">
-/* calmer, more corporate finish: flat colours, small radii, no glow or shimmer */
-.ab-stat b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0035fe!important}
-body.b.eh .ab-stat b{color:#8fa3ff!important}
-.ab-stat:nth-child(2),.ab-stat:nth-child(3),.ab-stat:nth-child(2):hover,.ab-stat:nth-child(3):hover{transform:none!important}
-.ab-stat,.ab-card,.ab-val,.ab-why div{border-radius:10px!important;box-shadow:none!important}
-.ab-stat:hover,.ab-card:hover,.ab-why div:hover{box-shadow:0 8px 20px -12px rgba(10,20,80,.35)!important}
-.ab-card .nv-ic,.ab-why i{border-radius:8px!important}
-.ab-tags li{border-radius:6px!important}
-.ab-cta{background:#0035fe!important;border-radius:12px!important}
-#proBar{display:none!important}
-#proTop{border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)!important}
-html.nv-m [data-nv-panel]::before,html.nv-m [data-nv-panel] a.lk::after{display:none!important}
-html.nv-m [data-nv-panel]{background:#0b0f2a!important}
-html.nv-m [data-nv-panel] a.lk{background:#0035fe!important;box-shadow:none!important;border-radius:10px!important}
-html.nv-m header nav>ul>li>a,html.nv-m header nav a>.nv-ic{border-radius:10px!important}
-.nv-rip{display:none!important}
-html.nv-m .nv-dock{border-radius:14px!important;box-shadow:0 6px 20px -10px rgba(10,13,60,.4)!important}
-.nv-dock .nv-bub,.nv-dock a{border-radius:10px!important}
-html.nv-m .nv-sheet{border-radius:14px!important}
-.nv-sheet a,.nv-sheet .nv-ic{border-radius:8px!important}
-</style>
-<style id="pro-simple">
-/* "Services we offered": plain list, no animated bar, no gradient box */
-.sp-svc::before{display:none!important}
-.sp-svc{background:none!important;border:0!important;border-top:1px solid rgba(0,53,254,.14)!important;border-radius:0!important;padding:12px 0 0!important;margin-top:14px!important}
-.sp-svc li{padding:6px 0!important;border-bottom:0!important}
-.sp-svc li:hover{padding-left:0!important}
-.sp-svc li i{width:auto!important;height:auto!important;background:none!important;border:0!important;box-shadow:none!important;border-radius:0!important}
-.sp-svc li:hover i{background:none!important;color:#0035fe!important;transform:none!important}
-.sp-svc-l::after{background:rgba(0,53,254,.18)!important}
-.js .sp-card:not(.sp-in) .sp-svc li{opacity:1!important}
-.js .sp-card.sp-in .sp-svc li,.js .sp-card.sp-in .sp-svc li i path{animation:none!important}
-body.b.eh .sp-svc{background:none!important;border-top-color:rgba(143,163,255,.22)!important}
-</style>
 <style id="pro-css">
 /* ===================== PRO LAYER: tighter rhythm, no dead space, polish ===================== */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -964,208 +926,28 @@ body.b.eh .ab-more{color:#8fa3ff}
 .ab-cta .av-btn.ghost{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.7)}
 @media(max-width:1024px){.ab-cards{grid-template-columns:1fr 1fr}.ab-values{grid-template-columns:1fr}}
 @media(max-width:640px){.ab-cards{grid-template-columns:1fr}.ab-stat:nth-child(2),.ab-stat:nth-child(3){transform:none}.ab-cta{border-radius:22px}}
-
-/* 9. About: services grid + client tabs */
-.ab-svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--av-line)}
-.ab-svc{display:block;padding:22px 24px 24px 0;border-bottom:1px solid var(--av-line);text-decoration:none;transition:background .25s}
-.ab-svc em{display:block;font-style:normal;font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#0035fe;margin-bottom:8px}
-body.b.eh .ab-svc em{color:#8fa3ff}
-.ab-svc h3{font-size:1.1rem;font-weight:800;color:var(--av-t);margin:0 0 6px}
-.ab-svc p{margin:0;font-size:.92rem;line-height:1.55}
-.ab-svc:hover h3{color:#0035fe}
-body.b.eh .ab-svc:hover h3{color:#8fa3ff}
-.ab-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.ab-tab{padding:9px 16px;border-radius:99px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:600 .9rem/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.ab-tab:hover{border-color:#0035fe;color:#0035fe}
-.ab-tab.on{background:#0035fe;border-color:#0035fe;color:#fff}
-html.ab-js .ab-panel{display:none}
-html.ab-js .ab-panel.on{display:flex}
-@media(max-width:900px){.ab-svcs{grid-template-columns:1fr 1fr}}
-@media(max-width:560px){.ab-svcs{grid-template-columns:1fr}.ab-svc{padding-right:0}.ab-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ab-tab{flex:none}}
 </style>
-<style id="ox-css">
-/* ===== OX LAYER: dark editorial redesign ===== */
-:root{--ox-gold:#f2b705;--ox-mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
-html body.b.eh{--av-t:#f4f4f2;--av-m:#a0a0a8;--av-card:#0c0c0f;--av-line:rgba(255,255,255,.14);background:#000!important}
-body.b.eh .pj-soft-bg,body.b.eh .av-sec{background:#000!important}
-body.b.eh .pj-soft-bg::before,body.b.eh .pj-soft-bg::after{opacity:.25}
-body.b.eh main h1,body.b.eh main h2,body.b.eh main h3{color:#f4f4f2}
-/* type */
-main h1{font-weight:800!important;letter-spacing:-.035em!important;line-height:1!important;font-size:clamp(2.4rem,6vw,5.2rem)!important}
-.av-head{text-align:left!important;max-width:none!important}
-.av-head h2,main h2.ox-h{font-weight:800!important;letter-spacing:-.03em!important;line-height:1.02!important;font-size:clamp(2rem,4.6vw,3.8rem)!important}
-.av-head p{max-width:620px;font-size:1.05rem}
-.av-kick{font:600 .7rem/1 var(--ox-mono)!important;letter-spacing:.2em!important;text-transform:uppercase!important;background:none!important;border:1px solid var(--av-line)!important;border-radius:2px!important;padding:8px 10px!important;color:var(--av-m)!important}
-.av-kick i{background:var(--ox-gold)!important}
-body.b.eh .av-grad{background:linear-gradient(100deg,#fff,#ffd978)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important}
-/* surfaces: hairline, square */
-.av-card,.ab-val,.ab-stat,.ab-why div,.ab-card,.lt-ill,.ct-form,.av-office,.av-hl>div,.av-steps li,.sp-card,.ccx-card,.ab-cta{border-radius:4px!important}
-.ab-stat{box-shadow:none!important}
-.ab-stat b{font-family:var(--ox-mono);font-weight:700!important}
-.ab-tags li,.ab-tab{border-radius:2px!important;font-family:var(--ox-mono);font-size:.78rem!important;letter-spacing:.04em}
-body.b.eh .ab-tab.on{background:#fff;color:#000;border-color:#fff}
-body.b.eh .ab-tab:hover{border-color:var(--ox-gold);color:var(--ox-gold)}
-body.b.eh .ab-tags li:hover{border-color:var(--ox-gold);color:var(--ox-gold)}
-.ab-svc em,.ab-val em{font-family:var(--ox-mono)}
-body.b.eh .ab-svc em,body.b.eh .ab-val em,body.b.eh .ab-more,body.b.eh .ab-card b{color:var(--ox-gold)}
-.av-btn{border-radius:2px!important;text-transform:uppercase;letter-spacing:.12em;font-size:.76rem!important;font-weight:700!important}
-body.b.eh .av-btn:not(.ghost){background:#fff!important;color:#000!important}
-body.b.eh .av-btn.ghost{border-color:rgba(255,255,255,.5)!important;color:#fff!important;background:transparent!important}
-.ab-cta{background:#0b0b0e!important;border:1px solid var(--av-line)}
-.ab-cta .av-btn{background:#fff!important;color:#000!important}
-body.b.eh #proBar{display:none}
-/* marquee */
-.ox-mq{overflow:hidden;border-block:1px solid var(--av-line);background:#000;padding:16px 0;white-space:nowrap}
-.ox-mq div{display:inline-flex;gap:0;animation:oxMq 38s linear infinite;will-change:transform}
-.ox-mq span{font:700 clamp(1rem,2.2vw,1.6rem)/1 var(--ox-mono);letter-spacing:.16em;color:#f4f4f2;padding-right:2.4rem}
-.ox-mq span:nth-child(3n+2){color:transparent;-webkit-text-stroke:1px rgba(255,255,255,.6)}
-.ox-mq span::after{content:"\25AA";margin-left:2.4rem;color:var(--ox-gold)}
-@keyframes oxMq{to{transform:translateX(-50%)}}
-@media(prefers-reduced-motion:reduce){.ox-mq div{animation:none}}
-/* scene demo */
-.ox-demo{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);border:1px solid var(--av-line);border-radius:4px;overflow:hidden;background:var(--av-card)}
-.ox-room{position:relative;background:#050507;min-height:340px}
-.ox-room svg{display:block;width:100%;height:100%;min-height:340px}
-.ox-panel{padding:28px;display:flex;flex-direction:column;gap:20px;border-left:1px solid var(--av-line)}
-.ox-seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.ox-seg button{padding:12px 10px;border:1px solid var(--av-line);border-radius:2px;background:transparent;color:var(--av-t);font:600 .72rem/1 var(--ox-mono);letter-spacing:.14em;text-transform:uppercase;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
-.ox-seg button:hover{border-color:var(--ox-gold)}
-.ox-seg button[aria-pressed="true"]{background:#fff;color:#000;border-color:#fff}
-.ox-ctl{display:grid;gap:8px;font:600 .72rem/1 var(--ox-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--av-m)}
-.ox-ctl span{display:flex;justify-content:space-between}
-.ox-ctl output{color:var(--av-t)}
-.ox-ctl input{width:100%;accent-color:var(--ox-gold)}
-.ox-read{display:grid;grid-template-columns:repeat(3,1fr);gap:0;margin:0;border-top:1px solid var(--av-line)}
-.ox-read div{padding:14px 0 0}
-.ox-read dt{font:600 .62rem/1.2 var(--ox-mono);letter-spacing:.14em;text-transform:uppercase;color:var(--av-m)}
-.ox-read dd{margin:6px 0 0;font:700 1.35rem/1 var(--ox-mono);color:var(--av-t)}
-.ox-note{margin:0;font:.7rem/1.4 var(--ox-mono);color:var(--av-m);letter-spacing:.04em}
-/* glance table */
-.ox-tbl{width:100%;border-collapse:collapse;border-top:1px solid var(--av-line)}
-.ox-tbl th{text-align:left;font:600 .68rem/1 var(--ox-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--av-m);padding:14px 12px 14px 0}
-.ox-tbl td{padding:20px 12px 20px 0;border-top:1px solid var(--av-line);vertical-align:top;color:var(--av-m);font-size:.95rem;line-height:1.5}
-.ox-tbl td:first-child{font-weight:800;color:var(--av-t);font-size:1.1rem;white-space:nowrap}
-.ox-tbl a{color:var(--ox-gold);font:700 .72rem/1 var(--ox-mono);letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
-.ox-tbl a::after{content:" \2192"}
-.ox-tbl tr:hover td:first-child{color:var(--ox-gold)}
-/* full-screen menu */
-#oxMenuBtn{position:fixed;left:18px;bottom:22px;z-index:9980;display:flex;align-items:center;gap:10px;padding:13px 18px;border:1px solid rgba(255,255,255,.35);border-radius:2px;background:rgba(0,0,0,.82);color:#fff;font:700 .72rem/1 var(--ox-mono);letter-spacing:.2em;text-transform:uppercase;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#oxMenuBtn:hover{background:#fff;color:#000}
-#oxMenuBtn i{display:block;width:16px;height:2px;background:currentColor;box-shadow:0 5px 0 currentColor}
-#oxMenu{position:fixed;inset:0;z-index:99990;background:#000;color:#fff;padding:clamp(24px,5vw,64px);display:flex;flex-direction:column;justify-content:space-between;opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
-#oxMenu.on{opacity:1;visibility:visible}
-#oxMenu header{display:flex;justify-content:space-between;align-items:center;font:700 .72rem/1 var(--ox-mono);letter-spacing:.2em;text-transform:uppercase;color:#a0a0a8}
-#oxMenu button{padding:12px 18px;border:1px solid rgba(255,255,255,.4);border-radius:2px;background:transparent;color:#fff;font:inherit;cursor:pointer}
-#oxMenu button:hover{background:#fff;color:#000}
-#oxMenu nav{display:grid;gap:0}
-#oxMenu nav a{display:flex;align-items:baseline;gap:20px;padding:clamp(6px,1.2vh,14px) 0;border-top:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(1.6rem,5vh,3.8rem);transform:translateY(24px);opacity:0;transition:transform .5s cubic-bezier(.2,.8,.2,1),opacity .5s,color .2s,padding-left .3s}
-#oxMenu.on nav a{transform:none;opacity:1}
-#oxMenu nav a small{font:600 .7rem/1 var(--ox-mono);letter-spacing:.18em;color:var(--ox-gold)}
-#oxMenu nav a:hover,#oxMenu nav a:focus-visible{color:var(--ox-gold);padding-left:14px}
-#oxMenu nav a[aria-current="page"]{color:var(--ox-gold)}
-#oxMenu footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font:.74rem/1.5 var(--ox-mono);letter-spacing:.06em;color:#a0a0a8}
-#oxMenu footer a{color:#fff}
-html.ox-lock{overflow:hidden}
-html.nv-m #oxMenuBtn,html.nv-m #oxMenu{display:none}
-@media(max-width:1023px){#oxMenuBtn,#oxMenu{display:none}}
-@media(max-width:900px){.ox-demo{grid-template-columns:1fr}.ox-panel{border-left:0;border-top:1px solid var(--av-line)}.ox-tbl td:first-child{white-space:normal}}
-@media(max-width:560px){.ox-tbl th:nth-child(2),.ox-tbl td:nth-child(2){display:none}.ox-read dd{font-size:1.1rem}}
-</style>
-<style id="ox2-css">
-/* ===== OX2: Oryzo-style structure and motion ===== */
-#ox-hero,#ox-state,#ox-credit,#ox-stage,#ox-hover,#ox-scene,#ox-issue,#ox-stat,#ox-clients,#ox-compare,#ox-close,#ox-stats,#services{background:#000!important;color:#f4f4f2;position:relative}
-#ox-hero{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(96px,14vh,140px) clamp(20px,4vw,56px) clamp(24px,4vh,44px);overflow:hidden;isolation:isolate}
-#oxField{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
-.ox-hero-top{display:flex;justify-content:space-between;gap:16px;font:600 .7rem/1 var(--ox-mono);letter-spacing:.2em;text-transform:uppercase;color:#9a9aa3}
-.ox-hero-main{max-width:1500px}
-#ox-hero h1{font-size:clamp(2.8rem,9.4vw,9rem)!important;line-height:.94!important;letter-spacing:-.045em!important;margin:0 0 clamp(20px,4vh,40px)!important;color:#fff!important}
-#ox-hero h1 .av-grad{display:inline}
-#ox-hero .av-cta{display:flex;gap:12px;flex-wrap:wrap}
-.ox-cue{display:flex;align-items:center;gap:14px;font:600 .7rem/1 var(--ox-mono);letter-spacing:.2em;text-transform:uppercase;color:#9a9aa3}
-.ox-cue i{display:block;width:1px;height:46px;background:linear-gradient(#fff,transparent);transform-origin:top;animation:oxCue 2s ease-in-out infinite}
-@keyframes oxCue{0%{transform:scaleY(0)}60%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
-/* word reveal (pinned) */
-#ox-state{height:240vh;padding:0!important}
-.ox-state-in{position:sticky;top:0;height:100svh;display:flex;align-items:center;padding:0 clamp(20px,4vw,56px)}
-.ox-words{max-width:1200px;margin:0 auto;font-weight:800;font-size:clamp(1.7rem,4.6vw,4rem);line-height:1.12;letter-spacing:-.03em}
-.ox-words span{color:rgba(255,255,255,.16);transition:color .25s}
-.ox-words span.on{color:#fff}
-#ox-credit{padding:clamp(28px,4vw,48px) 0!important}
-.ox-credit{font:600 .78rem/1.6 var(--ox-mono);letter-spacing:.14em;text-transform:uppercase;color:#9a9aa3;max-width:640px;margin:0}
-/* section shell */
-#ox-stage,#ox-hover,#ox-scene,#ox-issue,#ox-stat,#ox-clients,#ox-compare,#ox-close,#ox-stats,#services{padding:clamp(56px,8vw,120px) 0!important;border-top:1px solid rgba(255,255,255,.1)}
-.av-wrap{max-width:1360px}
-.av-head h2{font-size:clamp(2.2rem,6vw,5rem)!important}
-/* stage / hover blocks: full-bleed feel */
-#ox-stage .av-stage,#ox-hover .ix-stage{border-radius:4px!important}
-/* services rows */
-.ox-rows{border-top:1px solid rgba(255,255,255,.14)}
-.ox-row{position:relative;display:grid;grid-template-columns:70px minmax(0,1.1fr) minmax(0,1fr) 40px;gap:20px;align-items:baseline;padding:clamp(20px,3vw,34px) 0;border-bottom:1px solid rgba(255,255,255,.14);color:#fff;text-decoration:none;overflow:hidden;transition:padding .35s cubic-bezier(.2,.8,.2,1)}
-.ox-row::before{content:"";position:absolute;inset:0;background:radial-gradient(360px circle at var(--mx,50%) var(--my,50%),rgba(242,183,5,.16),transparent 70%);opacity:0;transition:opacity .3s;pointer-events:none}
-.ox-row:hover::before{opacity:1}
-.ox-row:hover{padding-left:16px}
-.ox-row em{font:700 .78rem/1 var(--ox-mono);letter-spacing:.16em;font-style:normal;color:var(--ox-gold)}
-.ox-row h3{margin:0;font-weight:800;letter-spacing:-.03em;line-height:1;font-size:clamp(1.5rem,3.6vw,3.2rem)!important;color:#fff!important}
-.ox-row p{margin:0;color:#a0a0a8;font-size:1rem;line-height:1.5}
-.ox-row b{font-size:1.6rem;color:var(--ox-gold);transition:transform .3s}
-.ox-row:hover b{transform:translateX(8px)}
-/* stats */
-.ox-stat{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.ox-stat>div{padding:0 24px 0 0;border-right:1px solid rgba(255,255,255,.12);margin-right:24px}
-.ox-stat>div:last-child{border:0;margin:0}
-.ox-stat b{display:block;font-weight:800;letter-spacing:-.05em;line-height:.95;font-size:clamp(3rem,9vw,8rem);color:#fff}
-.ox-stat span+span,.ox-stat>div>span:last-child{display:block;margin-top:14px;font:600 .72rem/1.4 var(--ox-mono);letter-spacing:.16em;text-transform:uppercase;color:#9a9aa3}
-#ox-stats .ab-stats{grid-template-columns:repeat(4,1fr);gap:0}
-#ox-stats .ab-stat{background:none!important;border:0!important;border-right:1px solid rgba(255,255,255,.12)!important;border-radius:0!important;padding:0 24px!important;transform:none!important}
-#ox-stats .ab-stat b{font-size:clamp(2.6rem,7vw,6rem);letter-spacing:-.05em;color:#fff!important;-webkit-text-fill-color:#fff;background:none!important}
-/* magazine */
-.ox-issue{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
-.ox-issue h2{font-size:clamp(3rem,10vw,9rem)!important;margin:18px 0 0!important;line-height:.9!important}
-.ox-cover{display:flex;flex-direction:column;justify-content:space-between;min-height:min(520px,70vw);padding:26px;border:1px solid rgba(255,255,255,.2);border-radius:4px;background:linear-gradient(160deg,#10162f,#000 70%);color:#fff;text-decoration:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),border-color .3s}
-.ox-cover:hover{transform:rotate(-1.2deg) translateY(-6px);border-color:var(--ox-gold)}
-.ox-cover small{font:600 .68rem/1.4 var(--ox-mono);letter-spacing:.18em;text-transform:uppercase;color:#9a9aa3}
-.ox-cover b{font-size:clamp(7rem,20vw,15rem);line-height:.8;letter-spacing:-.06em;color:transparent;-webkit-text-stroke:2px #fff}
-.ox-cover b sup{font:700 .9rem/1 var(--ox-mono);letter-spacing:.2em;text-transform:uppercase;vertical-align:top;margin-left:10px;-webkit-text-stroke:0;color:var(--ox-gold)}
-.ox-cover span{font-size:1.05rem;color:#d8d8dc}
-/* tiles */
-.ox-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.14)}
-.ox-tile{display:flex;flex-direction:column;justify-content:flex-end;min-height:240px;padding:26px;background:#000;color:#fff;text-decoration:none;transition:background .3s}
-.ox-tile:hover{background:#0d0d12}
-.ox-tile small{font:600 .68rem/1 var(--ox-mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ox-gold)}
-.ox-tile h3{margin:10px 0 8px;font-size:clamp(1.8rem,3vw,2.6rem)!important;font-weight:800;letter-spacing:-.03em;color:#fff!important}
-.ox-tile p{margin:0;color:#a0a0a8;font-size:.95rem}
-/* compare */
-.ox-cmp th[scope=row]{font:600 .68rem/1.2 var(--ox-mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ox-gold);padding:20px 12px 20px 0;width:130px;vertical-align:top}
-.ox-cmp thead th{color:#fff;font-size:.8rem}
-.ox-cmp td{padding-right:20px}
-.ox-cmp td a{color:var(--ox-gold)}
-/* closing */
-.ox-big{font-size:clamp(3rem,11vw,10rem)!important;line-height:.92!important;letter-spacing:-.05em!important;margin:0 0 34px!important;color:#fff!important}
-#ox-close .av-cta{display:flex;gap:12px;flex-wrap:wrap}
-/* page sections that remain: hairline separation */
-main>section+section{border-top:1px solid rgba(255,255,255,.08)}
-@media(max-width:900px){
-  .ox-row{grid-template-columns:44px 1fr 28px}.ox-row p{grid-column:2/3;grid-row:2}.ox-row b{grid-row:1;grid-column:3}
-  .ox-issue{grid-template-columns:1fr}.ox-tiles{grid-template-columns:1fr 1fr}
-  .ox-stat,#ox-stats .ab-stats{grid-template-columns:1fr 1fr;gap:28px 0}
-  .ox-cmp{display:block;overflow-x:auto;white-space:nowrap}.ox-cmp td{white-space:normal;min-width:200px}
-  #ox-state{height:200vh}
-}
-@media(max-width:560px){.ox-tiles{grid-template-columns:1fr}.ox-hero-top span:first-child{display:none}.ox-stat>div{border:0;margin:0;padding:0}}
-.ox-ring{display:flex;align-items:center;gap:16px}
-.ox-ring svg{width:84px;height:84px;transform:rotate(-90deg);flex:none}
-.ox-ring circle{fill:none;stroke-width:8}
-.ox-ring .bg{stroke:rgba(255,255,255,.14)}
-.ox-ring .fg{stroke:var(--ox-gold);stroke-linecap:butt;stroke-dasharray:326.7;stroke-dashoffset:326.7;transition:stroke-dashoffset .5s}
-.ox-ring b{display:block;font:700 1.6rem/1 var(--ox-mono);color:#fff}
-.ox-ring span{display:block;margin-top:6px;font:.68rem/1.4 var(--ox-mono);letter-spacing:.08em;color:#9a9aa3;text-transform:uppercase}
-@media(prefers-reduced-motion:reduce){.ox-cue i{animation:none}.ox-words span{color:#fff!important}}
-main>section#ox-hero{min-height:100svh!important;padding:clamp(96px,14vh,140px) clamp(20px,4vw,56px) clamp(24px,4vh,44px)!important;align-items:stretch!important;text-align:left!important}
-main>section#ox-state{padding:0!important;margin:0!important;min-height:240vh!important}
-#ox-hero .ox-hero-top,#ox-hero .ox-hero-main,#ox-hero .ox-cue{width:100%}
-.ox-cue{justify-content:flex-end}
-#ox-hover .ix-stage{position:relative!important;inset:auto!important;width:100%!important;max-width:none!important;min-height:clamp(320px,42vw,560px)!important;overflow:hidden;border:1px solid rgba(255,255,255,.14);border-radius:4px;margin:0!important}
-#ox-hover .av-head{margin-bottom:28px!important}
+<style id="pro-calm">
+/* calmer, more corporate finish: flat colours, small radii, no glow or shimmer */
+.ab-stat b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0035fe!important}
+body.b.eh .ab-stat b{color:#8fa3ff!important}
+.ab-stat:nth-child(2),.ab-stat:nth-child(3),.ab-stat:nth-child(2):hover,.ab-stat:nth-child(3):hover{transform:none!important}
+.ab-stat,.ab-card,.ab-val,.ab-why div{border-radius:10px!important;box-shadow:none!important}
+.ab-stat:hover,.ab-card:hover,.ab-why div:hover{box-shadow:0 8px 20px -12px rgba(10,20,80,.35)!important}
+.ab-card .nv-ic,.ab-why i{border-radius:8px!important}
+.ab-tags li{border-radius:6px!important}
+.ab-cta{background:#0035fe!important;border-radius:12px!important}
+#proBar{display:none!important}
+#proTop{border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)!important}
+html.nv-m [data-nv-panel]::before,html.nv-m [data-nv-panel] a.lk::after{display:none!important}
+html.nv-m [data-nv-panel]{background:#0b0f2a!important}
+html.nv-m [data-nv-panel] a.lk{background:#0035fe!important;box-shadow:none!important;border-radius:10px!important}
+html.nv-m header nav>ul>li>a,html.nv-m header nav a>.nv-ic{border-radius:10px!important}
+.nv-rip{display:none!important}
+html.nv-m .nv-dock{border-radius:14px!important;box-shadow:0 6px 20px -10px rgba(10,13,60,.4)!important}
+.nv-dock .nv-bub,.nv-dock a{border-radius:10px!important}
+html.nv-m .nv-sheet{border-radius:14px!important}
+.nv-sheet a,.nv-sheet .nv-ic{border-radius:8px!important}
 </style>
 </head>
 <body x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -1679,9 +1461,25 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
 #support::before{background:radial-gradient(45% 55% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 55% at 0% 100%,rgba(255,110,170,.15),transparent 70%)}
 </style>
 <main>
-<section id="ox-hero"><canvas id="oxField" aria-hidden="true"></canvas><div class="ox-hero-top"><span>Systech Lighting &amp; Controls</span><span>Home / 00</span></div><div class="ox-hero-main"><h1>We make you appreciate <span class="av-grad">light and sound.</span></h1><div class="av-cta"><a class="av-btn" href="CONTACT.html#av-form">Inquire now</a><a class="av-btn ghost" href="tel:+63283749938">Call +632-8374-9938</a></div></div><div class="ox-cue"><span>Scroll to continue</span><i></i></div></section>
-<section id="ox-state" aria-label="Introduction"><div class="ox-state-in"><p class="ox-words">Systech isn't just a supplier. We plan, design, supply, install and support lighting, dimming, audio-visual and sound systems, so every space looks right and sounds right from the first day.</p></div></section>
-<section id="ox-credit"><div class="av-wrap"><p class="ox-credit rv">Planned and delivered by Systech Lighting &amp; Controls, Inc., trusted across the Philippines for more than 18 years.</p></div></section>
+  <section id="av-hero" class="av-sec pj-soft-bg">
+  <div class="av-wrap av-hero-grid">
+    <div class="ix-in">
+      <h1 style="--i:1">We make you appreciate Light and Sounds through <span class="av-grad">SYSTECH EXPERTISE</span></h1>
+      <p style="--i:2">Systech Lighting &amp; Controls Inc. is a lighting, dimming, audio visual and sound system company that primarily focuses on project planning, installation, technical support services and system design development.</p>
+      <div class="av-cta" style="--i:3"><a class="av-btn" href="CONTACT.html#av-form">Inquire now</a><a class="av-btn ghost" href="tel:+63283749938">Call us +632-8374-9938</a></div>
+    </div>
+    <div class="ix-stage" id="ixStage" role="region" aria-label="Completed projects">
+      <div class="ix-rail"></div>
+      <div class="ix-ray" style="--x:20%;--w:30cqw;--h:46cqw;--r:-13deg;--sw:7s;--dl:-1s;--lc:#ffd27a"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf20" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf20)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:50%;--w:30cqw;--h:40cqw;--r:0deg;--sw:8.5s;--dl:-4s;--lc:#8fb4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf50" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf50)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:80%;--w:30cqw;--h:46cqw;--r:13deg;--sw:6.5s;--dl:-2.5s;--lc:#c7a4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf80" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf80)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div>
+      <div class="ix-floor"></div>
+      <div class="ix-win"><div class="ix-clip"><div class="ix-track" id="ixTrack"><a class="ix-card" href="#completed" tabindex="-1" aria-label="Solaire North Resort &amp; Casino - view completed projects"><img src="S.SOLAIR.jpg" alt="Solaire North Resort &amp; Casino" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Samal Shores Hotel &amp; Resort - view completed projects"><img src="S.SAMAL.jpeg" alt="Samal Shores Hotel &amp; Resort" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Shang Residences at Wack-Wack - view completed projects"><img src="S.SHANG.png" alt="Shang Residences at Wack-Wack" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Copeton Baysuites - view completed projects"><img src="S.COPETON.jpg" alt="Copeton Baysuites" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Aurelia Residences - view completed projects"><img src="S.AURELIA.jpg" alt="Aurelia Residences" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="LAYA Sales Gallery - view completed projects"><img src="S.LAYA.jpg" alt="LAYA Sales Gallery" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Gateway Mall 2 &amp; IBIS Hotel - view completed projects"><img src="S.GATEWAY.jpg" alt="Gateway Mall 2 &amp; IBIS Hotel" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Lanson Place - view completed projects"><img src="S.LANSON.jpg" alt="Lanson Place" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Newport Performing Arts Theater - view completed projects"><img src="S.NEWPORT.jpg" alt="Newport Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Rockwell Performing Arts Theater - view completed projects"><img src="S.ROCKWELL.jpg" alt="Rockwell Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="South Palms Resort Panglao - view completed projects"><img src="S.PANGLAO.jpg" alt="South Palms Resort Panglao" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="FEM Memorial Stadium - view completed projects"><img src="S.MARCOS.jpg" alt="FEM Memorial Stadium" decoding="async" onerror="this.remove()"></a></div><div class="ix-eq" id="ixEq" aria-hidden="true"></div><div class="ix-sheen" aria-hidden="true"></div></div></div>
+      <div class="ix-chip c1"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b>Lighting</div>
+      <div class="ix-chip c2"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></b>Dimming<span class="ix-dim"><i></i></span><em id="ixPct">0%</em></div>
+      <div class="ix-chip c3"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></b>Audio Visual</div>
+      <button type="button" class="ix-chip c4" id="ixSound" aria-pressed="false" aria-label="Play Systech audio"><b class="ix-ic"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" style="fill:#fff;stroke-width:1.2"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12" style="stroke-width:3"/></svg></b><span class="ix-lbl">Sound<small id="ixSndHint">Tap to play</small></span></button>
+    </div>
+  </div>
+</section>
 <section id="video-showcase" class="w-full bg-slate-900 py-0 overflow-hidden">
   <div class="w-full relative group" id="video-container">
     <video
@@ -1698,42 +1496,119 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
     </video>
   </div>
 </section>
-<section id="ox-hover" class="av-sec"><div class="av-wrap"><div class="av-head rv"><span class="av-kick">Our work &middot; live</span><h2>Move your cursor. Light follows.</h2><p>Every beam below stands for a completed project. Design fills in the gaps.</p></div><div class="rv"><div class="ix-stage" id="ixStage" role="region" aria-label="Completed projects">
-      <div class="ix-rail"></div>
-      <div class="ix-ray" style="--x:20%;--w:30cqw;--h:46cqw;--r:-13deg;--sw:7s;--dl:-1s;--lc:#ffd27a"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf20" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf20)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:50%;--w:30cqw;--h:40cqw;--r:0deg;--sw:8.5s;--dl:-4s;--lc:#8fb4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf50" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf50)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:80%;--w:30cqw;--h:46cqw;--r:13deg;--sw:6.5s;--dl:-2.5s;--lc:#c7a4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf80" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf80)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div>
-      <div class="ix-floor"></div>
-      <div class="ix-win"><div class="ix-clip"><div class="ix-track" id="ixTrack"><a class="ix-card" href="#completed" tabindex="-1" aria-label="Solaire North Resort &amp; Casino - view completed projects"><img src="S.SOLAIR.jpg" alt="Solaire North Resort &amp; Casino" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Samal Shores Hotel &amp; Resort - view completed projects"><img src="S.SAMAL.jpeg" alt="Samal Shores Hotel &amp; Resort" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Shang Residences at Wack-Wack - view completed projects"><img src="S.SHANG.png" alt="Shang Residences at Wack-Wack" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Copeton Baysuites - view completed projects"><img src="S.COPETON.jpg" alt="Copeton Baysuites" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Aurelia Residences - view completed projects"><img src="S.AURELIA.jpg" alt="Aurelia Residences" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="LAYA Sales Gallery - view completed projects"><img src="S.LAYA.jpg" alt="LAYA Sales Gallery" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Gateway Mall 2 &amp; IBIS Hotel - view completed projects"><img src="S.GATEWAY.jpg" alt="Gateway Mall 2 &amp; IBIS Hotel" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Lanson Place - view completed projects"><img src="S.LANSON.jpg" alt="Lanson Place" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Newport Performing Arts Theater - view completed projects"><img src="S.NEWPORT.jpg" alt="Newport Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Rockwell Performing Arts Theater - view completed projects"><img src="S.ROCKWELL.jpg" alt="Rockwell Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="South Palms Resort Panglao - view completed projects"><img src="S.PANGLAO.jpg" alt="South Palms Resort Panglao" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="FEM Memorial Stadium - view completed projects"><img src="S.MARCOS.jpg" alt="FEM Memorial Stadium" decoding="async" onerror="this.remove()"></a></div><div class="ix-eq" id="ixEq" aria-hidden="true"></div><div class="ix-sheen" aria-hidden="true"></div></div></div>
-      <div class="ix-chip c1"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b>Lighting</div>
-      <div class="ix-chip c2"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></b>Dimming<span class="ix-dim"><i></i></span><em id="ixPct">0%</em></div>
-      <div class="ix-chip c3"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></b>Audio Visual</div>
-      <button type="button" class="ix-chip c4" id="ixSound" aria-pressed="false" aria-label="Play Systech audio"><b class="ix-ic"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" style="fill:#fff;stroke-width:1.2"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12" style="stroke-width:3"/></svg></b><span class="ix-lbl">Sound<small id="ixSndHint">Tap to play</small></span></button>
-    </div></div></div></section>
-<section id="ox-scene" class="av-sec pj-soft-bg"><div class="av-wrap">
- <div class="av-head rv"><span class="av-kick">Interactive &middot; 01</span><h2>One room. Many moods.</h2><p>Choose a scene, or set brightness and warmth yourself. This is how a dimming system lets a single space serve many uses.</p></div>
- <div class="ox-demo rv"><div class="ox-room" id="oxRoom" style="--ox-c:rgb(255,176,84);--ox-b:.8" role="img" aria-label="Illustration of a room whose lighting changes with the selected scene"><svg viewBox="0 0 560 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-<defs><linearGradient id="oxCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--ox-c)" stop-opacity=".9"/><stop offset="1" stop-color="var(--ox-c)" stop-opacity="0"/></linearGradient>
-<radialGradient id="oxWash" cx=".5" cy=".3" r=".8"><stop offset="0" stop-color="var(--ox-c)" stop-opacity=".55"/><stop offset="1" stop-color="var(--ox-c)" stop-opacity="0"/></radialGradient></defs>
-<rect width="560" height="340" fill="#0a0a0d"/>
-<rect x="0" y="262" width="560" height="78" fill="#111116"/>
-<g style="opacity:calc(var(--ox-b)*.95)"><rect width="560" height="262" fill="url(#oxWash)"/>
-<path d="M120 36L60 262h120zM280 36L220 262h120zM440 36L380 262h120z" fill="url(#oxCone)" opacity=".55"/></g>
-<g fill="#2a2a32"><rect x="30" y="30" width="500" height="6"/></g>
-<g style="fill:var(--ox-c);opacity:calc(.25 + var(--ox-b)*.75)"><circle cx="120" cy="40" r="7"/><circle cx="280" cy="40" r="7"/><circle cx="440" cy="40" r="7"/></g>
-<g fill="#1b1b22" stroke="rgba(255,255,255,.12)"><rect x="90" y="214" width="170" height="48" rx="6"/><rect x="90" y="190" width="170" height="30" rx="6"/><rect x="330" y="226" width="130" height="10" rx="2"/><path d="M345 236v26M445 236v26"/></g>
-<g style="fill:var(--ox-c);opacity:calc(var(--ox-b)*.35)"><rect x="330" y="224" width="130" height="3"/></g>
-<rect x="470" y="70" width="60" height="150" fill="none" stroke="rgba(255,255,255,.14)"/>
-</svg></div>
-  <div class="ox-panel">
-   <div class="ox-seg" role="group" aria-label="Lighting scene"><button type="button" data-s="welcome" aria-pressed="true">Welcome</button><button type="button" data-s="dinner" aria-pressed="false">Dinner</button><button type="button" data-s="showtime" aria-pressed="false">Showtime</button><button type="button" data-s="eco" aria-pressed="false">Energy saver</button></div>
-   <label class="ox-ctl"><span>Brightness <output id="oxBv">80%</output></span><input id="oxBr" type="range" min="5" max="100" value="80"></label>
-   <label class="ox-ctl"><span>Warmth <output id="oxWv">3000K</output></span><input id="oxWm" type="range" min="2200" max="6000" step="100" value="3000"></label>
-   <div class="ox-ring"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52" class="bg"/><circle id="oxRing" cx="60" cy="60" r="52" class="fg"/></svg><div><b id="oxRingV">0%</b><span>Energy saved vs. full brightness</span></div></div><dl class="ox-read"><div><dt>Light output</dt><dd id="oxLx">0 lx</dd></div><div><dt>Power draw</dt><dd id="oxW">0 W</dd></div><div><dt>Energy saved</dt><dd id="oxS">0%</dd></div></dl>
-   <p class="ox-note">Illustrative demo. Real figures depend on fixtures and design.</p>
-  </div></div>
+<section id="features-section" class="systech-features-wrapper pj-soft-bg">
+
+  <div class="features-container">
+    <div class="features-grid">
+      <div class="feature-card" style="--i:0" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3zm9 11v-1a4 4 0 00-4-4h-2v2h2a2 2 0 012 2v1h2zm-12-1v-1a2 2 0 012-2h2v-2h-2a4 4 0 00-4 4v1h2zm13-8h-3v-2h3v2zm-1 4h-2v-2h2v2z"/></svg>
+          </div>
+          <h4 class="card-title">24/7 Support</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Round-the-clock technical assistance and immediate service support covering all installed systems.</p>
+        <div class="card-full-desc">
+          <p>Our Service Center provides 24/7 technical and after-sales support covering all aspects of the installed systems. We assure our clients that they receive immediate attention and the highest level of service support.</p>
+        </div>
+      </div>
+      <div class="feature-card" style="--i:1" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.59 1.91 3.96h-3.82c.43-1.37 1.08-2.76 1.91-3.96zM4.26 14a7.82 7.82 0 010-4h3.38a16.6 16.6 0 00-.14 2 16.6 16.6 0 00.14 2zm.81 2h2.95a15.65 15.65 0 001.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 013.33-3.56A15.65 15.65 0 007.02 8zM12 19.96c-.83-1.2-1.48-2.59-1.91-3.96h3.82c-.43 1.37-1.08 2.76-1.91 3.96zM9.82 14a14.7 14.7 0 010-4h4.36a14.7 14.7 0 010 4zm4.8 5.56a15.65 15.65 0 001.38-3.56h2.95a8.03 8.03 0 01-3.33 3.56zM16.36 14a16.6 16.6 0 00.14-2 16.6 16.6 0 00-.14-2h3.38a7.82 7.82 0 010 4z"/></svg>
+          </div>
+          <h4 class="card-title">Take Ownership</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Working hand-in-hand with design teams to eliminate guesswork during construction, saving time and money.</p>
+        <div class="card-full-desc">
+          <p>This essential service works hand-in-hand with the design team or facility owner in planning lighting and audio visual systems accompanying construction to eliminate guesswork during the design phase, thereby saving time and money.</p>
+        </div>
+      </div>
+      <div class="feature-card" style="--i:2" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
+          </div>
+          <h4 class="card-title">Team Work</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Experienced technical and sales staff continuously trained by leading global manufacturers.</p>
+        <div class="card-full-desc">
+          <p>Systech is comprised of experienced technical and sales staff. Our team receives regular training from the manufacturers we represent and attends industry association seminars to stay up-to-date with the latest trends and technology.</p>
+        </div>
+      </div>
+      <div class="feature-card" style="--i:3" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4 8h2v4H8v-4zm8 4h-2v-4h2v4zm2-6H6v-2h12v2z"/></svg>
+          </div>
+          <h4 class="card-title">Facade Illumination & Controls</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Comprehensive project planning, design development, equipment supply, and installation.</p>
+        <div class="card-full-desc">
+          <p>Systech is a full-service lighting, lighting controls, audio visual, and sound reinforcement integration company providing complete services from initial project planning to equipment supply and final installation.</p>
+        </div>
+      </div>
+      <div class="feature-card" style="--i:4" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M12 3v18c-4.97 0-9-4.03-9-9s4.03-9 9-9zm2 3.29c2.83.48 5 2.94 5 5.71s-2.17 5.23-5 5.71v-2.05c1.72-.44 3-1.99 3-3.66s-1.28-3.22-3-3.66V6.29z"/></svg>
+          </div>
+          <h4 class="card-title">Audiovisual System Design & Build</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Direct technical support and assistance to architects, interior designers, and facility owners.</p>
+        <div class="card-full-desc">
+          <p>Systech provides technical support and assistance to architects, interior designers, professional consultants, and facility owners during the initial design phase to ensure flawless integration across all systems.</p>
+        </div>
+      </div>
+      <div class="feature-card" style="--i:5" onclick="toggleFeatureCard(this)">
+        <div class="card-header">
+          <div class="icon-badge">
+            <svg viewBox="0 0 24 24"><path d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 16c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
+          </div>
+          <h4 class="card-title">Sound Reinforcement & Acoustics</h4>
+          <span class="toggle-icon">
+            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
+          </span>
+        </div>
+        <p class="card-teaser">Computer-aided software to describe lighting illumination, sound levels, and coverage beforehand.</p>
+        <div class="card-full-desc">
+          <p>Our design team assists clients using CAD software to describe illumination, sound levels, and space coverage beforehand, providing 3D renderings and drawings to guide facility owners throughout installation.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+    <section id="why" class="ji gp uq 2xl:ud-py-35 pg pj-clear wc-sec"><div class="bb ze ki xn wq"><div class="wc-grid">
+<div class="wc-mos"><figure><img loading="lazy" decoding="async" src="about-01.png" alt="Landmark tower lit at dusk"></figure><figure><img loading="lazy" decoding="async" src="about-02.png" alt="Cultural landmark with fountain"></figure><figure><img loading="lazy" decoding="async" src="about-03.png" alt="Glass tower at sunset"></figure></div>
+<div class="wc-txt"><h4 class="ek yj mk gb">Why Choose Us</h4><h2 class="fk vj zp pr kk wm qb">Engineering Precision Meets Seamless Integration</h2><p class="uo">We empower architects, developers, and facility owners through turnkey lighting automation, high-performance audio-visual systems, and uncompromised technical support. By combining computer-aided 3D simulations with global equipment sourcing, we transform complex design visions into flawlessly executed environments.</p><ul class="wc-list"><li><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg></span><div><b>Turnkey automation</b><span>Lighting, dimming and control, delivered end to end.</span></div></li><li><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H4zM8 21h8M12 16v5"/></svg></span><div><b>High-performance AV</b><span>Sound and video systems built for immersive spaces.</span></div></li><li><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l9 5v10l-9 5-9-5V7zM12 12l9-5M12 12v10M12 12L3 7"/></svg></span><div><b>3D simulations</b><span>Computer-aided lighting and sound studies before install.</span></div></li><li><span class="wc-i"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zM2 12h20M12 2c3 3 4 7 4 10s-1 7-4 10c-3-3-4-7-4-10s1-7 4-10z"/></svg></span><div><b>Global sourcing</b><span>Equipment from leading manufacturers, with full support.</span></div></li></ul><div class="wc-act"><a class="wc-btn" href="Contact.html">Talk to our experts</a><a class="wc-ghost" href="#completed">See our projects</a></div></div></div>
 </div></section>
-<section id="ox-issue" class="av-sec"><div class="av-wrap ox-issue"><div class="rv"><span class="av-kick">Issue No. 18</span><h2>We are 18!</h2></div><a class="ox-cover rv" href="News.html"><small>Systech Lighting &amp; Controls Inc. &middot; Anniversary Issue</small><b>18<sup>years</sup></b><span>A journey of growth, partnership and excellence. Read the story &rarr;</span></a></div></section>
-<section id="services" class="av-sec"><div class="av-wrap"><div class="av-head rv"><span class="av-kick">Services &middot; 09</span><h2>Nine services. One accountable team.</h2></div><div class="ox-rows"><a class="ox-row rv" href="Lightings.html"><em>01</em><h3>Lighting &amp; Dimming System</h3><p>Architectural lighting with programmed, tested and commissioned dimming.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Lightings.html"><em>02</em><h3>Special Lighting</h3><p>Custom lighting for distinctive spaces and feature areas.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Audiovisual.html"><em>03</em><h3>Audio-Visuals System</h3><p>Displays, projection, conferencing and control in one simple system.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Audiovisual.html"><em>04</em><h3>Videowall (Indoor &amp; Outdoor)</h3><p>Large-format video displays for lobbies, venues and façades.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Lightings.html"><em>05</em><h3>Stage Lighting</h3><p>Entertainment lighting and controls for theaters and venues.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Lightings.html"><em>06</em><h3>Façade Lighting</h3><p>Exterior lighting that gives a building its identity at night.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Dimmings.html"><em>07</em><h3>Guestroom Management (GRMS)</h3><p>Room control that sets the mood and saves energy in every room.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Solar.html"><em>08</em><h3>Renewable Energy (Solar)</h3><p>Solar power systems from assessment to installation and support.</p><b aria-hidden="true">&rarr;</b></a><a class="ox-row rv" href="Lightings.html"><em>09</em><h3>Streetlight</h3><p>Outdoor and street lighting for roads, estates and public areas.</p><b aria-hidden="true">&rarr;</b></a></div></div></section>
-<section id="ox-stat" class="av-sec"><div class="av-wrap ox-stat"><div class="rv"><b><span data-count="18">18</span></b><span>Years of experience</span></div><div class="rv"><b><span data-count="100" data-suffix="+">100+</span></b><span>Projects completed</span></div><div class="rv"><b><span data-count="30" data-suffix="+">30+</span></b><span>Projects in progress</span></div><div class="rv"><b>24/7</b><span>Service center support</span></div></div></section>
+<!-- SECTION: Services (hover an image to reveal the Explore button) -->
+<section id="services" class="lj tp kr pj-soft-bg">
+
+<div x-data="{ sectionTitle: `We Offer The Best Quality Service for You`, sectionTitleText: `Discover our specialized solutions engineered to meet your exact lighting, dimming, and audiovisual needs.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
+<div class="sv-grid">
+<article class="sv-card" style="--i:0"><a class="sv-media" href="Audiovisual.html" aria-label="Explore Audiovisual"><img src="audiovisual.jpg" alt="Audiovisual" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Audiovisual<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>AUDIOVISUAL</h3><p>Integrated high-performance sound reinforcement, video display systems, and acoustic solutions designed for seamless immersive experiences.</p></div></article>
+<article class="sv-card" style="--i:1"><a class="sv-media" href="Lightings.html" aria-label="Explore Lightings"><img src="lightings.jpg" alt="Lightings" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Lightings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>LIGHTINGS</h3><p>Architectural lighting, facade illumination, and dynamic fixture designs tailored to enhance aesthetics and operational efficiency.</p></div></article>
+<article class="sv-card" style="--i:2"><a class="sv-media" href="Dimmings.html" aria-label="Explore Dimming Systems and GRMS"><img src="dimming-system.jpg" alt="Dimming System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Dimming Systems and GRMS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Dimming Systems and GRMS</h3><p>Advanced lighting control, automated dimming, and scene management software built for complete space adaptability and energy savings.</p></div></article>
+<article class="sv-card" style="--i:2"><a class="sv-media" href="Solar.html" aria-label="Explore Solar Power System"><img src="newport-solar.jpg" alt="Dimming System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Solar Power System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Solar Power System</h3><p>Advanced lighting control, automated dimming, and scene management software built for complete space adaptability and energy savings.</p></div></article>
+</div>
+</section>
+<!-- SECTION: On-going projects. Each card = title, location, type, description. Open the page with ?edit to edit text in the browser. -->
 <section id="progress" class="pg pj vp mr oj wp nr pj-soft-bg">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e6bff"/><stop offset="1" stop-color="#0035fe"/></linearGradient></defs></svg>
@@ -1907,8 +1782,6 @@ window.CC_INFO = window.CC_INFO || {
 
 </script>
 <!-- SECTION: Our Brand Partners. Logos load from partners/ (copy the files from your old site's img folder: crestron.jpeg, extron.jpeg, kremer.jpeg, panasonic.jpeg, epson.png, draper.jpeg, GV.jpg). -->
-<section id="ox-clients" class="av-sec"><div class="av-wrap"><div class="av-head rv"><span class="av-kick">Clients</span><h2>People all around the Philippines trust Systech.</h2></div><div class="ox-tiles"><a class="ox-tile rv" href="About.html#ab-clients"><small>35+ properties</small><h3>Hotels</h3><p>Makati Shangri-La · Solaire · Okura</p></a><a class="ox-tile rv" href="About.html#ab-clients"><small>Private estates</small><h3>Residences</h3><p>Torre de Manila · Aurelia · Wack-Wack</p></a><a class="ox-tile rv" href="About.html#ab-clients"><small>HQs &amp; banks</small><h3>Offices</h3><p>Globe Telecom · Bloomberg · EastWest Bank</p></a><a class="ox-tile rv" href="About.html#ab-clients"><small>Houses of worship</small><h3>Worship</h3><p>Philippine Arena · Iglesia ni Cristo · Gesu Church</p></a><a class="ox-tile rv" href="About.html#ab-clients"><small>Schools &amp; hospitals</small><h3>Institutions</h3><p>Ateneo · University of Makati · The Medical City</p></a><a class="ox-tile rv" href="About.html#ab-clients"><small>Malls &amp; resorts</small><h3>Commercial</h3><p>Resorts World Manila · The Venetian Mall</p></a></div></div></section>
-<section id="ox-compare" class="av-sec"><div class="av-wrap"><div class="av-head rv"><span class="av-kick">Compare</span><h2>Choose your system.</h2></div><table class="ox-tbl ox-cmp rv"><thead><tr><th></th><th>Lighting</th><th>Audio-Visual</th><th>GRMS &amp; Dimming</th><th>Solar</th></tr></thead><tbody><tr><th scope="row">Scope</th><td>Architectural, façade, special, stage and street lighting</td><td>Displays, videowalls, projection, sound and control</td><td>Dimming systems and guestroom room-control units</td><td>Solar power systems</td></tr><tr><th scope="row">Typical spaces</th><td>Hotels, residences, venues</td><td>Theaters, offices, worship halls</td><td>Hotels and residences</td><td>Homes, hotels, commercial property</td></tr><tr><th scope="row">We deliver</th><td>Illumination studies, 3D renderings, supply, installation, commissioning</td><td>Design, supply, programming, installation, support</td><td>Programming, testing, commissioning, after-sales care</td><td>Assessment, design, installation, support</td></tr><tr><th scope="row">Open</th><td><a href="Lightings.html">Lightings</a></td><td><a href="Audiovisual.html">Audiovisual</a></td><td><a href="Dimmings.html">Dimming &amp; GRMS</a></td><td><a href="Solar.html">Solar Power</a></td></tr></tbody></table></div></section>
 <section id="partners" class="pg pj vp mr oj wp nr aw-section pj-soft-bg">
 
 <div x-data="{ sectionTitle: `Our Brand Partners`, sectionTitleText: `World-class audiovisual, lightings, dimming systems and automation brands behind the systems we design, integrate, and install.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
@@ -1971,8 +1844,19 @@ window.CC_INFO = window.CC_INFO || {
 </div>
 </div>
 </section>
-    <section id="ox-close" class="av-sec"><div class="av-wrap"><h2 class="ox-big rv">Let&rsquo;s light your space.</h2><div class="av-cta rv"><a class="av-btn" href="CONTACT.html#av-form">Send an inquiry</a><a class="av-btn ghost" href="About.html">About Systech</a></div></div></section>
-</main>
+    <section class="i pg gh ji">
+
+<div class="bb ye i z-10 ki xn dr">
+<div class="tc uf sn tn un gg">
+<div class="animate_left to/2">
+<h2 class="fk vj zp pr lk ac">Planning a lighting or audio-visual project?</h2>
+<p class="lk">From design-stage support to installation and 24/7 after-sales service, Systech is with you every step of the way.</p>
+</div>
+<div class="animate_right bf"><a href="#support" class="vc ek kk hh rg ol il cm gi hi">Request a Quote</a></div>
+</div>
+</div>
+</section>
+  </main>
   <footer>
 <div class="bb ze ki xn 2xl:ud-px-0">
 <div class="ji gp">
@@ -2985,6 +2869,7 @@ document.addEventListener('click',function(e){
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   addEventListener('resize',upd); upd();
+  /* footer year */
   /* count-up numbers */
   var nums=[].slice.call(document.querySelectorAll('[data-count]'));
   function run(el){
@@ -2998,92 +2883,6 @@ document.addEventListener('click',function(e){
     var io=new IntersectionObserver(function(en){en.forEach(function(e){if(e.isIntersecting){run(e.target);io.unobserve(e.target)}})},{threshold:.4});
     nums.forEach(function(n){io.observe(n)});
   }else nums.forEach(run);
-})();
-
-(function(){var t=[].slice.call(document.querySelectorAll('.ab-tab'));if(!t.length)return;document.documentElement.classList.add('ab-js');
-t.forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-t');t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
-document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===i)})})})})();
-</script>
-<script id="ox-js">
-(function(){
-  /* full-screen menu */
-  var L=[['Home','index.html'],['About Us','About.html'],['Audiovisual','Audiovisual.html'],['Lightings','Lightings.html'],['Dimming & GRMS','Dimmings.html'],['Solar Power','Solar.html'],['Partners','Partners.html'],['News','News.html'],['Careers','Career.html'],['Contact','CONTACT.html']];
-  var here=(location.pathname.split('/').pop()||'index.html').toLowerCase();
-  var btn=document.createElement('button');btn.id='oxMenuBtn';btn.type='button';btn.setAttribute('aria-haspopup','dialog');btn.innerHTML='<i></i>Menu';
-  var m=document.createElement('div');m.id='oxMenu';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Site menu');
-  m.innerHTML='<header><span>Systech Lighting &amp; Controls</span><button type="button" id="oxClose">Close</button></header><nav>'+L.map(function(x,i){return '<a href="'+x[1]+'"'+(x[1].toLowerCase()===here?' aria-current="page"':'')+'><small>'+(i<9?'0':'')+(i+1)+'</small>'+x[0].replace('&','&amp;')+'</a>'}).join('')+'</nav><footer><span>Audio Visual &#9642; Lighting &#9642; Dimming System</span><span><a href="mailto:sales@systechlc.com">sales@systechlc.com</a> &middot; <a href="tel:+63283749938">+632-8374-9938</a></span></footer>';
-  document.body.appendChild(btn);document.body.appendChild(m);
-  function open(){m.classList.add('on');document.documentElement.classList.add('ox-lock');setTimeout(function(){var a=m.querySelector('nav a');a&&a.focus()},60)}
-  function close(){m.classList.remove('on');document.documentElement.classList.remove('ox-lock');btn.focus()}
-  btn.addEventListener('click',open);document.getElementById('oxClose').addEventListener('click',close);
-  m.addEventListener('click',function(e){if(e.target.closest('nav a'))document.documentElement.classList.remove('ox-lock')});
-  addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('on'))close()});
-  /* scene demo */
-  var room=document.getElementById('oxRoom');if(!room)return;
-  var br=document.getElementById('oxBr'),wm=document.getElementById('oxWm'),sc=[].slice.call(document.querySelectorAll('.ox-seg button'));
-  var S={welcome:[80,3000],dinner:[35,2400],showtime:[100,4200],eco:[45,3500]};
-  function col(k){var t=Math.max(0,Math.min(1,(k-2200)/3800)),a=[255,176,84],b=[208,226,255];return 'rgb('+a.map(function(v,i){return Math.round(v+(b[i]-v)*t)}).join(',')+')'}
-  function paint(){
-    var b=+br.value,k=+wm.value,c=col(k);
-    room.style.setProperty('--ox-c',c);room.style.setProperty('--ox-b',b/100);
-    document.getElementById('oxBv').textContent=b+'%';document.getElementById('oxWv').textContent=k+'K';
-    document.getElementById('oxLx').textContent=Math.round(b*5.2)+' lx';
-    document.getElementById('oxW').textContent=Math.round(8+b*1.12)+' W';
-    document.getElementById('oxS').textContent=Math.max(0,Math.round(100-(8+b*1.12)/1.2))+'%';
-  }
-  function pick(n){sc.forEach(function(x){x.setAttribute('aria-pressed',x.getAttribute('data-s')===n)});br.value=S[n][0];wm.value=S[n][1];paint()}
-  sc.forEach(function(x){x.addEventListener('click',function(){pick(x.getAttribute('data-s'))})});
-  [br,wm].forEach(function(i){i.addEventListener('input',function(){sc.forEach(function(x){x.setAttribute('aria-pressed','false')});paint()})});
-  pick('welcome');
-})();
-</script>
-<script id="ox2-js">
-(function(){
-  var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  /* 1. hero light field: dots that light up around the pointer */
-  var cv=document.getElementById('oxField');
-  if(cv){
-    var ctx=cv.getContext('2d'),W=0,H=0,dpr=Math.min(2,devicePixelRatio||1),mx=-999,my=-999,tx=-999,ty=-999,vis=true,t0=performance.now(),G=30;
-    function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);draw(performance.now())}
-    function draw(t){
-      ctx.clearRect(0,0,W,H);
-      var ax=W*(.5+.32*Math.sin((t-t0)/3400)),ay=H*(.55+.18*Math.cos((t-t0)/2700));
-      var px=mx>-900?mx:ax,py=my>-900?my:ay;
-      for(var y=G/2;y<H;y+=G)for(var x=G/2;x<W;x+=G){
-        var d=Math.hypot(x-px,y-py),a=Math.max(0,1-d/260),d2=Math.hypot(x-ax,y-ay),b=Math.max(0,1-d2/320)*.5;
-        var l=Math.min(1,a*a+b*b);
-        ctx.fillStyle='rgba(255,'+(200+Math.round(l*40))+','+(120+Math.round(l*60))+','+(.14+l*.86)+')';
-        ctx.beginPath();ctx.arc(x,y,1.1+l*2.6,0,6.283);ctx.fill();
-      }
-    }
-    function loop(t){if(vis&&!reduce){mx+=(tx-mx)*.12;my+=(ty-my)*.12;if(tx<-900){mx=my=-999}draw(t)}requestAnimationFrame(loop)}
-    var hero=document.getElementById('ox-hero');
-    hero.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect();tx=e.clientX-r.left;ty=e.clientY-r.top;if(mx<-900){mx=tx;my=ty}});
-    hero.addEventListener('pointerleave',function(){tx=ty=-999});
-    new IntersectionObserver(function(en){vis=en[0].isIntersecting}).observe(hero);
-    addEventListener('resize',size);size();requestAnimationFrame(loop);
-  }
-  /* 2. pinned word-by-word reveal */
-  var st=document.getElementById('ox-state');
-  if(st){
-    var p=st.querySelector('.ox-words'),words=[];
-    (function split(n){[].slice.call(n.childNodes).forEach(function(c){
-      if(c.nodeType===3){var f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(function(w){if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w))}else{var s=document.createElement('span');s.textContent=w;words.push(s);f.appendChild(s)}});c.replaceWith(f)}
-      else if(c.nodeType===1)split(c)})})(p);
-    function upd(){
-      var r=st.getBoundingClientRect(),prog=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)*1.15));
-      var n=Math.round(prog*words.length);
-      words.forEach(function(w,i){w.classList.toggle('on',i<n||reduce)});
-    }
-    addEventListener('scroll',function(){requestAnimationFrame(upd)},{passive:true});addEventListener('resize',upd);upd();
-  }
-  /* 3. spotlight on service rows */
-  [].forEach.call(document.querySelectorAll('.ox-row'),function(r){r.addEventListener('pointermove',function(e){var b=r.getBoundingClientRect();r.style.setProperty('--mx',(e.clientX-b.left)+'px');r.style.setProperty('--my',(e.clientY-b.top)+'px')})});
-  /* 4. marquee speeds up with scrolling */
-  var mq=document.querySelector('.ox-mq div');
-  /* 5. energy ring follows the scene demo */
-  var s=document.getElementById('oxS'),ring=document.getElementById('oxRing'),rv=document.getElementById('oxRingV');
-  if(s&&ring){var sync=function(){var v=parseInt(s.textContent)||0;ring.style.strokeDashoffset=326.7*(1-v/100);rv.textContent=v+'%'};new MutationObserver(sync).observe(s,{childList:true,characterData:true,subtree:true});sync()}
 })();
 </script>
 </body>

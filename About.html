@@ -998,6 +998,28 @@ html.nv-open .nv-sheet,html.nv-open .nv-scrim{display:none}
 }
 html.nv-m img[src^="logo-light_systech"],html.nv-m img[src^="logo-dark_systech"]{height:40px!important;width:auto!important;max-height:40px!important;max-width:min(70vw,260px)!important;object-fit:contain}
 </style>
+<style id="pro-calm">
+/* calmer, more corporate finish: flat colours, small radii, no glow or shimmer */
+.ab-stat b{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;color:#0035fe!important}
+body.b.eh .ab-stat b{color:#8fa3ff!important}
+.ab-stat:nth-child(2),.ab-stat:nth-child(3),.ab-stat:nth-child(2):hover,.ab-stat:nth-child(3):hover{transform:none!important}
+.ab-stat,.ab-card,.ab-val,.ab-why div{border-radius:10px!important;box-shadow:none!important}
+.ab-stat:hover,.ab-card:hover,.ab-why div:hover{box-shadow:0 8px 20px -12px rgba(10,20,80,.35)!important}
+.ab-card .nv-ic,.ab-why i{border-radius:8px!important}
+.ab-tags li{border-radius:6px!important}
+.ab-cta{background:#0035fe!important;border-radius:12px!important}
+#proBar{display:none!important}
+#proTop{border-radius:10px!important;box-shadow:0 6px 16px -8px rgba(0,0,0,.35)!important}
+html.nv-m [data-nv-panel]::before,html.nv-m [data-nv-panel] a.lk::after{display:none!important}
+html.nv-m [data-nv-panel]{background:#0b0f2a!important}
+html.nv-m [data-nv-panel] a.lk{background:#0035fe!important;box-shadow:none!important;border-radius:10px!important}
+html.nv-m header nav>ul>li>a,html.nv-m header nav a>.nv-ic{border-radius:10px!important}
+.nv-rip{display:none!important}
+html.nv-m .nv-dock{border-radius:14px!important;box-shadow:0 6px 20px -10px rgba(10,13,60,.4)!important}
+.nv-dock .nv-bub,.nv-dock a{border-radius:10px!important}
+html.nv-m .nv-sheet{border-radius:14px!important}
+.nv-sheet a,.nv-sheet .nv-ic{border-radius:8px!important}
+</style>
 <style id="pro-css">
 /* ===================== PRO LAYER: tighter rhythm, no dead space, polish ===================== */
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
@@ -1116,6 +1138,24 @@ body.b.eh .ab-more{color:#8fa3ff}
 .ab-cta .av-btn.ghost{background:transparent;color:#fff!important;border:2px solid rgba(255,255,255,.7)}
 @media(max-width:1024px){.ab-cards{grid-template-columns:1fr 1fr}.ab-values{grid-template-columns:1fr}}
 @media(max-width:640px){.ab-cards{grid-template-columns:1fr}.ab-stat:nth-child(2),.ab-stat:nth-child(3){transform:none}.ab-cta{border-radius:22px}}
+
+/* 9. About: services grid + client tabs */
+.ab-svcs{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--av-line)}
+.ab-svc{display:block;padding:22px 24px 24px 0;border-bottom:1px solid var(--av-line);text-decoration:none;transition:background .25s}
+.ab-svc em{display:block;font-style:normal;font-size:.78rem;font-weight:800;letter-spacing:.14em;color:#0035fe;margin-bottom:8px}
+body.b.eh .ab-svc em{color:#8fa3ff}
+.ab-svc h3{font-size:1.1rem;font-weight:800;color:var(--av-t);margin:0 0 6px}
+.ab-svc p{margin:0;font-size:.92rem;line-height:1.55}
+.ab-svc:hover h3{color:#0035fe}
+body.b.eh .ab-svc:hover h3{color:#8fa3ff}
+.ab-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.ab-tab{padding:9px 16px;border-radius:99px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:600 .9rem/1 inherit;font-family:inherit;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.ab-tab:hover{border-color:#0035fe;color:#0035fe}
+.ab-tab.on{background:#0035fe;border-color:#0035fe;color:#fff}
+html.ab-js .ab-panel{display:none}
+html.ab-js .ab-panel.on{display:flex}
+@media(max-width:900px){.ab-svcs{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.ab-svcs{grid-template-columns:1fr}.ab-svc{padding-right:0}.ab-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ab-tab{flex:none}}
 </style>
 </head>
 <body x-data="{ page: 'about', 'darkMode': false, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -1205,43 +1245,53 @@ body.b.eh .ab-more{color:#8fa3ff}
  <div class="rv"><div class="av-crumb"><a href="index.html">Home</a> / About</div>
   <span class="av-kick"><i></i>Celebrating our 18th anniversary</span>
   <h1>Lighting, sound and control, <span class="av-grad">delivered by one team.</span></h1>
-  <p>Systech Lighting &amp; Controls Inc. is a lighting, dimming, audiovisual and sound system company that focuses on project planning, installation, technical support and system design development.</p>
+  <p>Systech Lighting &amp; Controls, Inc. is a premier systems integration and solutions provider for lighting, lighting controls, guestroom management, hotel automation, audio-visual, videowalls and professional sound, trusted across the Philippines.</p>
   <div class="av-cta"><a class="av-btn" href="#ab-story">Our story</a><a class="av-btn ghost" href="CONTACT.html">Talk to our team</a></div></div>
  <div class="ab-stats rv" style="--i:2">
   <div class="ab-stat"><b><span data-count="18">18</span></b><span>Years of lighting, dimming, audiovisual and sound work</span></div>
   <div class="ab-stat"><b><span data-count="100" data-suffix="+">100+</span></b><span>Projects completed</span></div>
-  <div class="ab-stat"><b><span data-count="30" data-suffix="+">30+</span></b><span>Active projects right now</span></div>
+  <div class="ab-stat"><b><span data-count="30" data-suffix="+">30+</span></b><span>Projects in progress</span></div>
   <div class="ab-stat"><b>24/7</b><span>Service center support</span></div>
  </div>
 </div></section>
 
 <section id="ab-story" class="av-sec pj-soft-bg"><div class="av-wrap av-two">
- <div class="rv"><span class="av-kick">Who we are</span><h2>One team from the first conversation to long-term support</h2>
-  <p>We plan, design, install and support lighting, dimming, audiovisual and sound systems for theaters, hotels, corporate offices, museums, residences and public venues.</p>
-  <p>Design, supply, installation and after-sales care stay with the same people, so our clients always know who is accountable for the result.</p>
-  <p>This year we celebrate our 18th anniversary. We are grateful to the clients, partners and team members who have grown with us.</p>
+ <div class="rv"><span class="av-kick">Who we are</span><h2>One team from planning to long-term support</h2>
+  <p>We deliver end-to-end services: project planning, system design, equipment supply, installation and after-sales support. We work closely with architects, designers, consultants and facility owners.</p>
+  <p>Using advanced software tools, we develop precise lighting and sound designs. Our 3D renderings and detailed documentation let clients see their project before it is built, which reduces guesswork and saves cost and time.</p>
+  <p>With more than 18 years of experience, our people keep training on new technologies and global trends, and our Customer Care Department looks after every completed project.</p>
   <a class="ab-more" href="News.html">Read our latest news</a></div>
  <div class="ab-why rv" style="--i:2">
-  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Turnkey automation</b><p>Lighting, dimming and control, delivered end to end.</p></span></div>
-  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>High-performance AV</b><p>Sound and video systems built for immersive spaces.</p></span></div>
-  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>3D simulations</b><p>Computer-aided lighting and sound studies before install.</p></span></div>
-  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Global sourcing</b><p>Equipment from leading manufacturers, with full support.</p></span></div>
+  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Planning to handover</b><p>Design, supply and installation by one accountable team.</p></span></div>
+  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>3D renderings &amp; documentation</b><p>Visualize the result before installation begins.</p></span></div>
+  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Continuously trained team</b><p>Up to date with emerging technologies and global trends.</p></span></div>
+  <div><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><span><b>Customer Care Department</b><p>Prompt technical help and preventive maintenance after handover.</p></span></div>
  </div>
 </div></section>
 
 <section id="ab-services" class="av-sec pj-soft-bg"><div class="av-wrap">
- <div class="av-head rv"><h2>What we do</h2><p>Four disciplines, one accountable team.</p></div>
- <div class="ab-cards">
-  <a class="ab-card rv" href="Audiovisual.html"><span class="nv-ic" data-ic="audio" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="sp" d="M4 9v6h4l5 4V5L8 9H4z"/><path class="w1" d="M16 9a4 4 0 010 6"/><path class="w2" d="M18.5 6.5a8 8 0 010 11"/></svg></span><h3>Audiovisual</h3><p>Displays, projection, sound and control brought together into one system that is simple to use.</p><b>Explore</b></a>
-  <a class="ab-card rv" style="--i:1" href="Lightings.html"><span class="nv-ic" data-ic="light" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="bulb" d="M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2.1V17h5v-1c0-.9.4-1.6 1-2.1A6 6 0 0012 3z"/><path d="M10 20h4"/><g class="rays"><path d="M2.5 9H4M20 9h1.5M5 2.8l1 1M19 2.8l-1 1"/></g></svg></span><h3>Lightings</h3><p>Architectural and stage lighting, planned with illumination studies and 3D renderings.</p><b>Explore</b></a>
-  <a class="ab-card rv" style="--i:2" href="Dimmings.html"><span class="nv-ic" data-ic="dimming" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><path class="dim" d="M3 8h18M3 16h18"/><circle class="fillc k1" cx="8" cy="8" r="2.6"/><circle class="fillc k2" cx="16" cy="16" r="2.6"/></svg></span><h3>Dimming &amp; GRMS</h3><p>Dimming and guest room management that give every room the right mood at one touch.</p><b>Explore</b></a>
-  <a class="ab-card rv" style="--i:3" href="Solar.html"><span class="nv-ic" data-ic="solar" aria-hidden="true"><svg viewBox="0 0 24 24" focusable="false"><circle class="core" cx="12" cy="12" r="4"/><g class="rot"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg></span><h3>Solar Power</h3><p>Clean power for your property, handled from assessment to design, installation and support.</p><b>Explore</b></a>
+ <div class="av-head rv"><h2>Our services</h2><p>Nine services, one accountable team.</p></div>
+ <div class="ab-svcs">
+<a class="ab-svc rv" style="--i:0" href="Lightings.html"><em>01</em><h3>Lighting &amp; Dimming System</h3><p>Architectural lighting with programmed, tested and commissioned dimming.</p></a>
+<a class="ab-svc rv" style="--i:1" href="Lightings.html"><em>02</em><h3>Special Lighting</h3><p>Custom lighting for distinctive spaces and feature areas.</p></a>
+<a class="ab-svc rv" style="--i:2" href="Audiovisual.html"><em>03</em><h3>Audio-Visuals System</h3><p>Displays, projection, conferencing and control in one simple system.</p></a>
+<a class="ab-svc rv" style="--i:0" href="Audiovisual.html"><em>04</em><h3>Videowall (Indoor &amp; Outdoor)</h3><p>Large-format video displays for lobbies, venues and façades.</p></a>
+<a class="ab-svc rv" style="--i:1" href="Lightings.html"><em>05</em><h3>Stage Lighting</h3><p>Entertainment lighting and controls for theaters and venues.</p></a>
+<a class="ab-svc rv" style="--i:2" href="Lightings.html"><em>06</em><h3>Façade Lighting</h3><p>Exterior lighting that gives a building its identity at night.</p></a>
+<a class="ab-svc rv" style="--i:0" href="Dimmings.html"><em>07</em><h3>Guestroom Management (GRMS)</h3><p>Room control that sets the mood and saves energy in every room.</p></a>
+<a class="ab-svc rv" style="--i:1" href="Solar.html"><em>08</em><h3>Renewable Energy (Solar)</h3><p>Solar power systems from assessment to installation and support.</p></a>
+<a class="ab-svc rv" style="--i:2" href="Lightings.html"><em>09</em><h3>Streetlight</h3><p>Outdoor and street lighting for roads, estates and public areas.</p></a>
  </div>
 </div></section>
 
 <section id="ab-process" class="av-sec pj-soft-bg"><div class="av-wrap">
  <div class="av-head rv"><h2>How we work</h2><p>A clear path from idea to a system that runs well.</p></div>
- <ol class="av-steps" id="avSteps"><li class="rv"><span class="n">1</span><h3>Consult &amp; Plan</h3><p>We learn how the space will be used.</p></li><li class="rv" style="--i:1"><span class="n">2</span><h3>Design &amp; Visualize</h3><p>Studies and 3D renderings before installation.</p></li><li class="rv" style="--i:2"><span class="n">3</span><h3>Supply &amp; Install</h3><p>Delivery, supervision and installation on site.</p></li><li class="rv" style="--i:3"><span class="n">4</span><h3>Commission &amp; Support</h3><p>Commissioning and 24/7 after-sales support.</p></li></ol>
+ <ol class="av-steps" id="avSteps"><li class="rv"><span class="n">1</span><h3>Consult &amp; Plan</h3><p>We learn how the space will be used.</p></li><li class="rv" style="--i:1"><span class="n">2</span><h3>Design &amp; Visualize</h3><p>Lighting and sound studies, 3D renderings and documentation.</p></li><li class="rv" style="--i:2"><span class="n">3</span><h3>Supply &amp; Install</h3><p>Delivery, supervision and installation on site.</p></li><li class="rv" style="--i:3"><span class="n">4</span><h3>Commission &amp; Support</h3><p>Commissioning, preventive maintenance and Customer Care support.</p></li></ol>
+</div></section>
+
+<section id="ab-clients" class="av-sec pj-soft-bg"><div class="av-wrap">
+ <div class="av-head rv"><h2>Who we have worked with</h2><p>Hotels, residences, offices, venues and institutions across the Philippines.</p></div>
+ <div class="rv"><div class="ab-tabs" role="tablist"><button type="button" role="tab" class="ab-tab on" data-t="0" aria-selected="true">Hotels</button><button type="button" role="tab" class="ab-tab" data-t="1" aria-selected="false">Residences &amp; developers</button><button type="button" role="tab" class="ab-tab" data-t="2" aria-selected="false">Offices &amp; banks</button><button type="button" role="tab" class="ab-tab" data-t="3" aria-selected="false">Commercial</button><button type="button" role="tab" class="ab-tab" data-t="4" aria-selected="false">Worship &amp; education</button></div><ul class="ab-tags ab-panel on" data-p="0" role="tabpanel"><li>Okura Manila</li><li>Sheraton</li><li>Hilton</li><li>Solaire Resort North &amp; Solaire Resort</li><li>Shangri-La The Fort</li><li>Makati Shangri-La</li><li>EDSA Shangri-La</li><li>New World Hotel</li><li>Fairmont &amp; Raffles</li><li>The Peninsula Manila</li><li>Dusit Thani Manila</li><li>Manila Hotel</li><li>Bayleaf Hotel</li><li>Acacia Hotel</li><li>Entrata Tower</li><li>F1 Hotel</li><li>E-Hotel</li><li>Tune Hotel</li><li>Marco Polo Ortigas</li><li>Holiday Inn</li><li>Ascott</li><li>Novotel Manila</li><li>Seda Hotel</li><li>Traders Hotel</li><li>Grand Hyatt Manila</li><li>Boracay Shangri-La</li><li>Mactan Shangri-La</li><li>Hotel Centro Palawan</li><li>Pamulinawen Hotel</li><li>Quest Hotel Cebu</li><li>Marco Polo Davao</li><li>Courtyard Iloilo</li><li>Belmont Mactan</li><li>Swissotel Hann Casino</li><li>South Palms Panglao</li></ul><ul class="ab-tags ab-panel" data-p="1" role="tabpanel"><li>Torre de Manila</li><li>Sheridan Tower</li><li>St. Moritz Private Estate</li><li>Aurelia Residences</li><li>Wack-Wack Residences</li><li>Makati Diamond Residences</li><li>DMCI</li><li>Megaworld</li><li>Araneta Center</li><li>Eton Properties / Filinvest</li><li>Anchor Land</li><li>Roxaco Vanguard</li><li>Shang Properties</li></ul><ul class="ab-tags ab-panel" data-p="2" role="tabpanel"><li>Globe Telecom Headquarters</li><li>Ecotower</li><li>CVC Law Center</li><li>Sykes Asia</li><li>Bloomberg Manila</li><li>First Metro Investment</li><li>EastWest Bank Headquarters</li><li>Banco de Oro</li></ul><ul class="ab-tags ab-panel" data-p="3" role="tabpanel"><li>Resorts World Manila</li><li>The Venetian Mall</li><li>Robinsons Magnolia Town Center</li><li>Makati Coliseum / Molito Mall</li><li>Hann Casino</li><li>Louis Vuitton</li><li>Christian Dior</li><li>SM Makati</li><li>SM Mall of Asia</li><li>Watson's Taguig</li></ul><ul class="ab-tags ab-panel" data-p="4" role="tabpanel"><li>Iglesia ni Cristo Central Office</li><li>Philippine Arena</li><li>Christian Commission Fellowship</li><li>Tzu Chi Foundation</li><li>Gesu Church, Ateneo</li><li>Ateneo de Manila University</li><li>University of Makati</li><li>Lyceum of the Philippines</li><li>The Medical City</li></ul><a class="ab-more" href="index.html#completed">See our completed projects</a></div>
 </div></section>
 
 <section id="ab-values" class="av-sec pj-soft-bg"><div class="av-wrap">
@@ -1252,18 +1302,16 @@ body.b.eh .ab-more{color:#8fa3ff}
   <div class="ab-val rv" style="--i:2"><em>03</em><h3>Deliver excellence</h3><p>We test, commission and support every system we deliver, with a service center ready around the clock.</p></div>
  </div>
 </div></section>
-
 <section id="ab-trust" class="av-sec pj-soft-bg"><div class="av-wrap">
- <div class="av-head rv"><h2>Trusted on landmark projects</h2><p>A selection of the venues and brands we work with.</p></div>
+ <div class="av-head rv"><h2>Landmark projects and brands</h2><p>A selection of the venues and brands we work with.</p></div>
  <div class="rv">
   <p class="ab-sub">Projects</p>
   <ul class="ab-tags"><li>Cultural Center of the Philippines</li><li>Cebu Integrated Performing Arts Theatre</li><li>Apollo Theater</li><li>West Side Resort Manila</li><li>BDO Corporate Center, Makati</li><li>Meralco Theater</li><li>Mactan World Museum</li><li>Arcovia Park Place</li><li>Makati Shangri-La Hotel</li></ul>
   <p class="ab-sub">Brands</p>
   <ul class="ab-tags"><li>Crestron</li><li>Extron</li><li>Kramer</li><li>Panasonic</li><li>Epson</li><li>Draper</li><li>Grandview</li><li>HARMAN</li></ul>
-  <a class="ab-more" href="index.html#completed">See our completed projects</a>
+  
  </div>
 </div></section>
-
 <section id="ab-visit" class="av-sec pj-soft-bg"><div class="av-wrap">
  <div class="av-office rv"><div><h4>Residential Office</h4><p>2 Scout Rallos corner Mother Ignacia Avenue, Quezon City 1103</p></div>
   <div><h4>Commercial Office</h4><p>144 Sumulong Highway, Mayamot, Antipolo City 1870</p></div>
@@ -1330,7 +1378,7 @@ body.b.eh .ab-more{color:#8fa3ff}
 <div class="animate_top"><ul class="tc wf gg ft-legal">
 <li class="notranslate" translate="no"><button type="button" id="ftLangBtn" class="ft-lang-btn xl" aria-haspopup="listbox" aria-expanded="false" aria-controls="ftLangMenu"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg><span id="ftLangLabel">English</span><svg class="ft-caret" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></li>
 <li><a href="#privacy-policy" id="ftPrivacyLink" class="xl" aria-haspopup="dialog">Privacy Policy</a></li></ul></div>
-<div class="animate_top"><p>&copy; <span id="ftYear">2026</span> Systech Lighting and Controls Inc. All rights reserved.</p></div>
+<div class="animate_top"><p>&copy; 2027 Systech Lighting and Controls Inc. All rights reserved.</p></div>
 </div>
 </div>
 </footer>
@@ -2076,8 +2124,6 @@ var POSITIONS = [
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(upd)}},{passive:true});
   addEventListener('resize',upd); upd();
-  /* footer year */
-  var fy=document.getElementById('ftYear'); if(fy)fy.textContent=new Date().getFullYear();
   /* count-up numbers */
   var nums=[].slice.call(document.querySelectorAll('[data-count]'));
   function run(el){
@@ -2092,6 +2138,10 @@ var POSITIONS = [
     nums.forEach(function(n){io.observe(n)});
   }else nums.forEach(run);
 })();
+
+(function(){var t=[].slice.call(document.querySelectorAll('.ab-tab'));if(!t.length)return;document.documentElement.classList.add('ab-js');
+t.forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-t');t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
+document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===i)})})})})();
 </script>
 </body>
 </html>

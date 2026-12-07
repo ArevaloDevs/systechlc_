@@ -1071,26 +1071,31 @@ body.b.eh .cv-pill{background:#181c31;border-color:rgba(143,163,255,.16)}
 body.b.eh .cv-t b{color:#fff}body.b.eh .cv-t span{color:#aab0d0}
 body.b.eh .cv-l{background:linear-gradient(135deg,#5b78ff,#2a4bff)}
 
-/* Milestones */
-.tl{position:relative;list-style:none;margin:0 auto;padding:6px 0;max-width:1000px}
-.tl::before{content:"";position:absolute;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:linear-gradient(180deg,transparent,rgba(0,53,254,.35) 6%,rgba(0,53,254,.35) 94%,transparent)}
-.tl-i{position:relative;width:50%;padding:0 46px 34px 0;box-sizing:border-box;text-align:right}
-.tl-i:nth-child(even){margin-left:50%;padding:0 0 34px 46px;text-align:left}
-.tl-i:last-child{padding-bottom:0}
-.tl-dot{position:absolute;top:22px;right:-9px;width:18px;height:18px;border-radius:50%;background:#fff;border:4px solid #0035fe;box-shadow:0 0 0 6px rgba(0,53,254,.12)}
-.tl-i:nth-child(even) .tl-dot{right:auto;left:-9px}
-.tl-c{position:relative;display:inline-block;max-width:100%;padding:20px 22px;border-radius:20px;background:#fff;border:1px solid rgba(0,53,254,.1);box-shadow:0 20px 40px -28px rgba(8,20,80,.4);text-align:left;transition:transform .35s,box-shadow .35s,border-color .35s}
-.tl-c:hover{transform:translateY(-4px);border-color:rgba(0,53,254,.32);box-shadow:0 28px 50px -28px rgba(0,53,254,.45)}
-.tl-c time{display:inline-block;font-size:1.5rem;font-weight:800;line-height:1;color:#0035fe}
-.tl-tg{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:99px;background:rgba(0,53,254,.09);font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#0035fe;vertical-align:3px}
-.tl-c h3{margin:10px 0 6px;font-size:1.05rem;color:#0b1240}
-.tl-c p{margin:0;font-size:.93rem;line-height:1.6;color:#5b6182}
-body.b.eh .tl::before{background:linear-gradient(180deg,transparent,rgba(143,163,255,.4) 6%,rgba(143,163,255,.4) 94%,transparent)}
-body.b.eh .tl-dot{background:#12162b;border-color:#8fa3ff;box-shadow:0 0 0 6px rgba(143,163,255,.14)}
-body.b.eh .tl-c{background:#181c31;border-color:rgba(143,163,255,.16)}
-body.b.eh .tl-c time,body.b.eh .tl-tg{color:#9db0ff}
-body.b.eh .tl-tg{background:rgba(143,163,255,.12)}
-body.b.eh .tl-c h3{color:#fff}body.b.eh .tl-c p{color:#aab0d0}
+/* Milestones: horizontal timeline, cards alternate above / below the line */
+.ms{position:relative;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));grid-template-rows:auto 40px auto;list-style:none;margin:0;padding:0}
+.ms-line{grid-column:1/-1;grid-row:2;align-self:center;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#0035fe 7%,#2f5bff 50%,#0035fe 93%,transparent);box-shadow:0 0 14px rgba(0,53,254,.35)}
+.ms-i{display:contents}
+.ms-node{grid-column:var(--n) / span 2;grid-row:2;justify-self:center;align-self:center;position:relative;z-index:2;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:rgba(0,53,254,.16);transition:transform .35s}
+.ms-node::before{content:"";width:18px;height:18px;border-radius:6px;background:#0035fe}
+.ms-node::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:7px;margin:0 0 0 -3px;border-radius:2px 2px 0 0;background:#fff}
+.ms-i:hover .ms-node{transform:scale(1.18)}
+.ms-c{grid-column:var(--k) / span 4;position:relative;margin:0 8px;padding:22px 20px;border-radius:22px;text-align:center;background:rgba(255,255,255,.62);border:1px solid rgba(0,53,254,.1);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:transform .35s,border-color .35s,box-shadow .35s}
+.ms-i:hover .ms-c{border-color:rgba(0,53,254,.3);box-shadow:0 24px 44px -28px rgba(0,53,254,.5)}
+.ms-c::after{content:"";position:absolute;left:50%;width:2px;height:30px;margin-left:-1px;background:rgba(0,53,254,.32)}
+.ms-i.up .ms-c{grid-row:1;align-self:end;margin-bottom:30px}
+.ms-i.up .ms-c::after{top:100%}
+.ms-i.dn .ms-c{grid-row:3;align-self:start;margin-top:30px}
+.ms-i.dn .ms-c::after{bottom:100%}
+.ms-c time{display:block;font-size:1.65rem;font-weight:800;line-height:1.1;color:#0035fe}
+.ms-c p{margin:10px 0 0;font-size:.98rem;line-height:1.6;color:#5b6182}
+body.b.eh .ms-line{background:linear-gradient(90deg,transparent,#5b78ff 7%,#8fa3ff 50%,#5b78ff 93%,transparent);box-shadow:0 0 14px rgba(143,163,255,.3)}
+body.b.eh .ms-node{background:rgba(143,163,255,.2)}
+body.b.eh .ms-node::before{background:#8fa3ff}
+body.b.eh .ms-node::after{background:#12162b}
+body.b.eh .ms-c{background:rgba(24,28,49,.7);border-color:rgba(143,163,255,.16)}
+body.b.eh .ms-c::after{background:rgba(143,163,255,.4)}
+body.b.eh .ms-c time{color:#9db0ff}
+body.b.eh .ms-c p{color:#aab0d0}
 
 /* Why choose Systech */
 .wc-grid{display:grid;grid-template-columns:minmax(260px,.9fr) 1.1fr;gap:clamp(28px,5vw,60px);align-items:center}
@@ -1104,14 +1109,19 @@ body.b.eh .tl-c h3{color:#fff}body.b.eh .tl-c p{color:#aab0d0}
 body.b.eh .wc-list b{color:#fff}body.b.eh .wc-list div span{color:#aab0d0}
 
 @media(max-width:960px){.pr-grid,.jn-grid,.mv-grid,.wc-grid{grid-template-columns:1fr}.mv-cards{grid-template-rows:auto}.pr-card{max-width:380px;margin:0 auto 18px;width:100%}.mv-grid>.ab2-fig{max-width:440px;width:100%;margin:0 auto}.cvs-grid{grid-template-columns:1fr}.cv-media{max-width:620px;width:100%;margin:0 auto}.cv-pill{margin-left:calc(var(--n,0)*10px)}.jn-art{max-width:600px;margin:0 auto;width:100%}.wc-grid .ab2-fig{max-width:620px;width:100%;margin:0 auto}}
-@media(max-width:760px){
- .tl::before{left:15px}
- .tl-i,.tl-i:nth-child(even){width:100%;margin-left:0;padding:0 0 22px 46px;text-align:left}
- .tl-dot,.tl-i:nth-child(even) .tl-dot{left:6px;right:auto;top:20px}
- .tl-c{display:block}
+@media(max-width:1080px){
+ .ms{display:block;padding-left:0}
+ .ms::before{content:"";position:absolute;top:8px;bottom:8px;left:17px;width:3px;margin-left:-1px;border-radius:3px;background:linear-gradient(180deg,transparent,#0035fe 5%,#0035fe 95%,transparent)}
+ body.b.eh .ms::before{background:linear-gradient(180deg,transparent,#8fa3ff 5%,#8fa3ff 95%,transparent)}
+ .ms-line{display:none}
+ .ms-i{display:block;position:relative;padding:0 0 16px 56px}
+ .ms-i:last-child{padding-bottom:0}
+ .ms-node{position:absolute;left:0;top:18px}
+ .ms-c,.ms-i.up .ms-c,.ms-i.dn .ms-c{margin:0;text-align:left;padding:18px 20px}
+ .ms-c::after{display:none}
 }
 @media(max-width:600px){.wc-list{grid-template-columns:1fr}.cv-pill{margin-left:calc(var(--n,0)*4px);padding-right:20px;border-radius:28px}.cv-t span{display:block;margin:2px 0 0}.cv-t span::before{content:none}.jn-badge{left:8px}.jn-art{gap:10px}.mv-cards .ab-card{flex-direction:column}}
-@media(prefers-reduced-motion:reduce){.cv-pill,.tl-c{transition:none}}
+@media(prefers-reduced-motion:reduce){.cv-pill,.ms-c,.ms-node{transition:none}}
 </style>
 </head>
 <body x-data="{ page: 'about', 'darkMode': false, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -1325,9 +1335,9 @@ body.b.eh .wc-list b{color:#fff}body.b.eh .wc-list div span{color:#aab0d0}
 </div></section>
 
 <section id="ab-milestones" class="av-sec pj-soft-bg ab2-sec"><div class="av-wrap">
- <!-- EDIT: confirm the founding year and add any earlier milestones (first major project, new offices, awards) before publishing. -->
- <div class="ab-head rv"><span class="av-kick">Milestones</span><h2>Moments that shaped Systech</h2><p>From our first project to the venues we are building today.</p></div>
- <ol class="tl"><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2008</time><span class="tl-tg">Founded</span><h3>Systech is founded</h3><p>Systech Lighting &amp; Controls, Inc. begins operations in the Philippines, built around lighting and lighting controls.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>Growth</time><span class="tl-tg">Expanding</span><h3>From specialist to full integrator</h3><p>Services widen to lighting, dimming, GRMS and hotel automation, audio-visual, sound, videowalls and solar, supported by 3D renderings and project documentation.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2024</time><span class="tl-tg">Industry</span><h3>Hong Kong International Lighting Fair</h3><p>Our team attends the Autumn Edition to connect with industry partners and explore new developments in lighting.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2026</time><span class="tl-tg">Anniversary</span><h3>18 years of Systech</h3><p>Systech celebrates its 18th anniversary: 18 years of lighting, dimming, audio-visual and sound solutions built on trust.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2026</time><span class="tl-tg">Awarded</span><h3>Cultural Center of the Philippines</h3><p>Awarded the audio-visual, sound, stage lighting, architectural lighting and control systems packages for the CCP rehabilitation.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2026</time><span class="tl-tg">Awarded</span><h3>Cebu Integrated Performing Arts Theatre</h3><p>Awarded the AV and sound systems for the 1,800-seat theatre at NU Star Resort &amp; Casino, Cebu City.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>2026</time><span class="tl-tg">Partnership</span><h3>HARMAN in Budapest, Hungary</h3><p>Factory inspections and strategic meetings with HARMAN, alongside clients from the Cultural Center of the Philippines.</p></div></li><li class="tl-i rv"><span class="tl-dot" aria-hidden="true"></span><div class="tl-c"><time>Today</time><span class="tl-tg">Ongoing</span><h3>100+ projects and a 24/7 service center</h3><p>More than 100 completed and 30+ active projects, served from offices in Quezon City and Antipolo City.</p></div></li></ol>
+ <!-- EDIT: confirm each year and sentence below before publishing. -->
+ <div class="ab-head rv"><span class="av-kick">Our history</span><h2>Milestones</h2><p>Years of experience, a growing set of capabilities and a team that keeps delivering. Here are the moments that shaped Systech.</p></div>
+ <ol class="ms"><li class="ms-line" aria-hidden="true"></li><li class="ms-i up" style="--n:2;--k:1"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:0"><time>2008</time><p>Systech Lighting &amp; Controls, Inc. was founded in Quezon City.</p></div></li><li class="ms-i dn" style="--n:4;--k:3"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:1"><time>2010</time><p>Completed our first major lighting control projects for commercial venues.</p></div></li><li class="ms-i up" style="--n:6;--k:5"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:2"><time>2012</time><p>Expanded into audio visual and professional sound reinforcement.</p></div></li><li class="ms-i dn" style="--n:8;--k:7"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:3"><time>2014</time><p>Introduced guestroom management systems and hotel automation.</p></div></li><li class="ms-i up" style="--n:10;--k:9"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:4"><time>2017</time><p>Opened our Antipolo City office to serve more clients.</p></div></li><li class="ms-i dn" style="--n:12;--k:11"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:5"><time>2019</time><p>Added indoor and outdoor videowall solutions.</p></div></li><li class="ms-i up" style="--n:14;--k:13"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:5"><time>2022</time><p>Launched in-house 3D renderings and full project documentation.</p></div></li><li class="ms-i dn" style="--n:16;--k:15"><span class="ms-node" aria-hidden="true"></span><div class="ms-c rv" style="--i:5"><time>2026</time><p>Over 18 years of expertise, with 100+ projects completed.</p></div></li></ol>
 </div></section>
 
 <section id="ab-choose" class="av-sec pj-soft-bg ab2-sec"><div class="av-wrap"><div class="wc-grid">

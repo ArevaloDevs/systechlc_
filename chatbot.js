@@ -139,14 +139,14 @@
 
   /* ---------- interface ---------- */
   var css = '' +
-    '#scb-btn{position:fixed;right:18px;bottom:84px;z-index:9985;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 6px;border:0;border-radius:99px;background:#0035fe;color:#fff;font:600 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,53,254,.6)}' +
+    '#scb-btn{position:fixed;right:18px;bottom:22px;z-index:9985;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 6px;border:0;border-radius:99px;background:#0035fe;color:#fff;font:600 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,53,254,.6)}' +
     '#scb-btn svg{width:22px;height:22px}' +
     '.scb-face{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.9)}' +
     '.scb-face img{display:block;width:100%;height:100%;object-fit:cover}' +
     '.scb-face svg{color:#0035fe}' +
     '#scb-btn:hover{background:#0a45ff}#scb-btn[aria-expanded=true]{display:none}' +
     '#scb-btn:focus-visible,#scb-panel button:focus-visible,#scb-panel input:focus-visible,#scb-panel a:focus-visible{outline:3px solid #f2b705;outline-offset:2px}' +
-    '#scb-panel{position:fixed;right:18px;bottom:22px;z-index:9986;display:flex;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(600px,calc(100vh - 150px));height:min(600px,calc(100dvh - 150px));min-height:320px;border-radius:18px;overflow:hidden;background:#fff;color:#0b1240;border:1px solid rgba(11,18,64,.14);box-shadow:0 30px 70px -20px rgba(11,18,64,.45);font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+    '#scb-panel{position:fixed;right:18px;bottom:22px;z-index:9995;display:flex;flex-direction:column;width:min(440px,calc(100vw - 24px));height:min(780px,calc(100vh - 178px));height:min(780px,calc(100dvh - 178px));min-height:360px;border-radius:18px;overflow:hidden;background:#fff;color:#0b1240;border:1px solid rgba(11,18,64,.14);box-shadow:0 30px 70px -20px rgba(11,18,64,.45);font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
     '#scb-panel[hidden]{display:none}' +
     '#scb-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#0b1240;color:#fff}' +
     '.scb-hd{display:flex;align-items:center;gap:12px;min-width:0}.scb-hd .scb-face{width:44px;height:44px}' +
@@ -180,8 +180,10 @@
     'body.b.eh #scb-in{background:#181c31;color:#f4f4f2;border-color:rgba(255,255,255,.3)}' +
     'body.b.eh #scb-note{color:#dfe3f1}' +
     'html.nv-m #scb-btn{bottom:calc(148px + env(safe-area-inset-bottom))}' +
-    'html.nv-m #scb-panel{bottom:calc(90px + env(safe-area-inset-bottom));height:min(560px,calc(100vh - 190px));height:min(560px,calc(100dvh - 190px))}' +
-    '@media(max-width:560px){#scb-btn>span:not(.scb-face){display:none}#scb-btn{padding:0;width:60px;justify-content:center}#scb-panel,html.nv-m #scb-panel{left:10px;right:10px;width:auto;top:92px;bottom:calc(90px + env(safe-area-inset-bottom));height:auto;min-height:0}}' +
+    'html.nv-m #scb-panel{bottom:calc(14px + env(safe-area-inset-bottom));height:min(780px,calc(100vh - 112px));height:min(780px,calc(100dvh - 112px))}' +
+    'html:not(.nv-m) #proTop{bottom:92px!important}' +
+    '#scb-sug.scb-compact{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px;scrollbar-width:thin}#scb-sug.scb-compact button{flex:none;white-space:nowrap}' +
+    '@media(max-width:560px){#scb-btn>span:not(.scb-face){display:none}#scb-btn{padding:0;width:60px;justify-content:center}#scb-panel,html.nv-m #scb-panel{left:10px;right:10px;width:auto;top:84px;bottom:calc(10px + env(safe-area-inset-bottom));height:auto;min-height:0}}' +
     '@media(prefers-reduced-motion:no-preference){#scb-panel{animation:scbIn .25s ease-out}@keyframes scbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}';
 
   function el(tag, attrs, text) {
@@ -237,7 +239,7 @@
     }
     function ask(q) {
       q = (q || '').replace(/\s+/g, ' ').trim(); if (!q) return;
-      addMsg(q, 'me');
+      addMsg(q, 'me'); sug.classList.add('scb-compact');
       var r = answer(q);
       setTimeout(function () { addMsg(r.a, 'bot', r.l); }, 250);
     }

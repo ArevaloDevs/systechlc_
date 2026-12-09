@@ -27,6 +27,9 @@
     email: 'sales@systechlc.com', form: 'CONTACT.html#av-apply'
   };
 
+  var AVATAR = 'systech-bot-avatar.png'; /* keep this file next to the pages */
+  var CHAT_ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.5A8 8 0 1 1 21 12z"/></svg>';
+
   var LINK_INQUIRE = { t: 'Send an inquiry', h: CONTACT.form };
   var LINK_CALL = { t: 'Call ' + CONTACT.phone, h: CONTACT.tel };
   var LINK_MAIL = { t: 'Email ' + CONTACT.email, h: 'mailto:' + CONTACT.email };
@@ -136,18 +139,25 @@
 
   /* ---------- interface ---------- */
   var css = '' +
-    '#scb-btn{position:fixed;right:18px;bottom:22px;z-index:9985;display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 20px 0 16px;border:0;border-radius:99px;background:#0035fe;color:#fff;font:600 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,53,254,.6)}' +
+    '#scb-btn{position:fixed;right:18px;bottom:148px;z-index:9985;display:inline-flex;align-items:center;gap:10px;height:60px;padding:0 20px 0 6px;border:0;border-radius:99px;background:#0035fe;color:#fff;font:600 .95rem/1 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;cursor:pointer;box-shadow:0 14px 30px -10px rgba(0,53,254,.6)}' +
     '#scb-btn svg{width:22px;height:22px}' +
+    '.scb-face{display:grid;place-items:center;flex:none;width:48px;height:48px;border-radius:50%;background:#fff;overflow:hidden;box-shadow:0 0 0 2px rgba(255,255,255,.9)}' +
+    '.scb-face img{display:block;width:100%;height:100%;object-fit:cover}' +
+    '.scb-face svg{color:#0035fe}' +
     '#scb-btn:hover{background:#0a45ff}' +
     '#scb-btn:focus-visible,#scb-panel button:focus-visible,#scb-panel input:focus-visible,#scb-panel a:focus-visible{outline:3px solid #f2b705;outline-offset:2px}' +
-    '#scb-panel{position:fixed;right:18px;bottom:86px;z-index:9986;display:flex;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(560px,calc(100vh - 110px));border-radius:18px;overflow:hidden;background:#fff;color:#0b1240;border:1px solid rgba(11,18,64,.14);box-shadow:0 30px 70px -20px rgba(11,18,64,.45);font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
+    '#scb-panel{position:fixed;right:18px;bottom:218px;z-index:9986;display:flex;flex-direction:column;width:min(380px,calc(100vw - 24px));height:min(540px,calc(100vh - 240px));border-radius:18px;overflow:hidden;background:#fff;color:#0b1240;border:1px solid rgba(11,18,64,.14);box-shadow:0 30px 70px -20px rgba(11,18,64,.45);font:400 .95rem/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}' +
     '#scb-panel[hidden]{display:none}' +
     '#scb-panel header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:#0b1240;color:#fff}' +
+    '.scb-hd{display:flex;align-items:center;gap:12px;min-width:0}.scb-hd .scb-face{width:44px;height:44px}' +
     '#scb-panel header b{display:block;font-size:1rem}#scb-panel header span{display:block;font-size:.78rem;color:#dfe3f1}' +
     '#scb-x{display:grid;place-items:center;width:36px;height:36px;border:0;border-radius:50%;background:rgba(255,255,255,.14);color:#fff;font-size:1.3rem;line-height:1;cursor:pointer}' +
     '#scb-log{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;background:#f6f8fd}' +
+    '.scb-row{display:flex;align-items:flex-end;gap:8px;align-self:flex-start;max-width:94%}' +
+    '.scb-row .scb-face{width:30px;height:30px;box-shadow:none;border:1px solid rgba(11,18,64,.14)}' +
     '.scb-m{max-width:88%;padding:10px 14px;border-radius:14px;white-space:pre-wrap;word-wrap:break-word}' +
-    '.scb-bot{align-self:flex-start;background:#fff;border:1px solid rgba(11,18,64,.12);color:#0b1240;border-bottom-left-radius:4px}' +
+    '.scb-row .scb-m{max-width:none}' +
+    '.scb-bot{background:#fff;border:1px solid rgba(11,18,64,.12);color:#0b1240;border-bottom-left-radius:4px}' +
     '.scb-me{align-self:flex-end;background:#0035fe;color:#fff;border-bottom-right-radius:4px}' +
     '.scb-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}' +
     '.scb-links a{display:inline-block;padding:7px 12px;border-radius:99px;border:1px solid #0035fe;color:#0035fe;background:#fff;font-weight:600;font-size:.84rem;text-decoration:none}' +
@@ -169,7 +179,7 @@
     'body.b.eh #scb-sug button:hover{border-color:#f2b705;color:#f2b705}' +
     'body.b.eh #scb-in{background:#181c31;color:#f4f4f2;border-color:rgba(255,255,255,.3)}' +
     'body.b.eh #scb-note{color:#dfe3f1}' +
-    '@media(max-width:560px){#scb-btn span{display:none}#scb-btn{padding:0;width:52px;justify-content:center}#scb-panel{right:12px;bottom:86px}}' +
+    '@media(max-width:560px){#scb-btn>span:not(.scb-face){display:none}#scb-btn{padding:0;width:60px;justify-content:center}#scb-panel{right:12px;bottom:218px}}' +
     '@media(prefers-reduced-motion:no-preference){#scb-panel{animation:scbIn .25s ease-out}@keyframes scbIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}}';
 
   function el(tag, attrs, text) {
@@ -179,15 +189,24 @@
     return e;
   }
 
+  function face() {
+    var f = el('span', { 'class': 'scb-face' });
+    var im = el('img', { src: AVATAR, alt: '', width: '48', height: '48', decoding: 'async' });
+    im.addEventListener('error', function () { f.innerHTML = CHAT_ICON; });
+    f.appendChild(im);
+    return f;
+  }
+
   function build() {
     var st = el('style'); st.id = 'scb-css'; st.textContent = css; document.head.appendChild(st);
 
     var btn = el('button', { id: 'scb-btn', type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'scb-panel', 'aria-label': 'Chat with the Systech assistant' });
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-4.5A8 8 0 1 1 21 12z"/></svg><span>Ask Systech</span>';
+    btn.appendChild(face()); btn.appendChild(el('span', null, 'Ask Systech'));
 
     var panel = el('section', { id: 'scb-panel', role: 'dialog', 'aria-labelledby': 'scb-title', hidden: '' });
     var head = el('header');
-    var ht = el('div'); ht.appendChild(el('b', { id: 'scb-title' }, 'Systech assistant')); ht.appendChild(el('span', null, 'General questions and routing'));
+    var ht = el('div', { 'class': 'scb-hd' }); ht.appendChild(face());
+    var htt = el('div'); htt.appendChild(el('b', { id: 'scb-title' }, 'Systech assistant')); htt.appendChild(el('span', null, 'General questions and routing')); ht.appendChild(htt);
     var x = el('button', { id: 'scb-x', type: 'button', 'aria-label': 'Close chat' }, '×');
     head.appendChild(ht); head.appendChild(x);
 
@@ -204,13 +223,15 @@
 
     function addMsg(text, who, links) {
       var m = el('div', { 'class': 'scb-m ' + (who === 'me' ? 'scb-me' : 'scb-bot') });
+      var row = null;
       m.appendChild(document.createTextNode(text));
       if (links && links.length) {
         var box = el('div', { 'class': 'scb-links' });
         links.forEach(function (l) { box.appendChild(el('a', { href: l.h }, l.t)); });
         m.appendChild(box);
       }
-      log.appendChild(m); log.scrollTop = log.scrollHeight;
+      if (who === 'me') { log.appendChild(m); } else { row = el('div', { 'class': 'scb-row' }); row.appendChild(face()); row.appendChild(m); log.appendChild(row); }
+      log.scrollTop = log.scrollHeight;
     }
     function ask(q) {
       q = (q || '').replace(/\s+/g, ' ').trim(); if (!q) return;

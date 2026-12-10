@@ -119,7 +119,7 @@
     a: 'Sorry, I do not have an answer for that. Our team can help: send us a message, call us, or email us and we will get back to you.',
     l: [LINK_INQUIRE, LINK_CALL, LINK_MAIL]
   };
-  var GREETING = 'Hi, I am Lumi, the Systech assistant. I can answer general questions about our company and services, and point you to the right team. I cannot give quotes, prices or technical advice.';
+  var GREETING = 'Hi, I am Marky, the Systech assistant. I can answer general questions about our company and services, and point you to the right team. I cannot give quotes, prices or technical advice.';
 
   /* ---------- matching ---------- */
   function norm(s) { return ' ' + s.toLowerCase().replace(/[^a-z0-9\-\s]/g, ' ').replace(/\s+/g, ' ').trim() + ' '; }
@@ -204,13 +204,13 @@
   function build() {
     var st = el('style'); st.id = 'scb-css'; st.textContent = css; document.head.appendChild(st);
 
-    var btn = el('button', { id: 'scb-btn', type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'scb-panel', 'aria-label': 'Chat with Lumi, the Systech assistant' });
-    btn.appendChild(face()); btn.appendChild(el('span', null, 'Ask Lumi'));
+    var btn = el('button', { id: 'scb-btn', type: 'button', 'aria-haspopup': 'dialog', 'aria-expanded': 'false', 'aria-controls': 'scb-panel', 'aria-label': 'Chat with Marky, the Systech assistant' });
+    btn.appendChild(face()); btn.appendChild(el('span', null, 'Ask Marky'));
 
-    var panel = el('section', { id: 'scb-panel', role: 'dialog', 'aria-label': 'Lumi, the Systech assistant', hidden: '' });
+    var panel = el('section', { id: 'scb-panel', role: 'dialog', 'aria-label': 'Marky, the Systech assistant', hidden: '' });
     var head = el('header');
     var ht = el('div', { 'class': 'scb-hd' }); ht.appendChild(face());
-    var htt = el('div'); htt.appendChild(el('b', { id: 'scb-title' }, 'Lumi')); htt.appendChild(el('span', null, 'Systech assistant \u00b7 general questions')); ht.appendChild(htt);
+    var htt = el('div'); htt.appendChild(el('b', { id: 'scb-title' }, 'Marky')); htt.appendChild(el('span', null, 'Systech assistant \u00b7 general questions')); ht.appendChild(htt);
     var x = el('button', { id: 'scb-x', type: 'button', 'aria-label': 'Close chat' }, '×');
     head.appendChild(ht); head.appendChild(x);
 

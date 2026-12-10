@@ -1795,37 +1795,37 @@ body.b.eh #stats .sp-stat span{color:#dfe3f1}
 @media(max-width:1000px){#stats .sp-stats{gap:16px}#stats .sp-stat{flex-direction:column;align-items:flex-start;gap:18px}}
 @media(max-width:640px){#stats .sp-stats{grid-template-columns:minmax(0,1fr);gap:14px}#stats .sp-stat{flex-direction:row;align-items:center;gap:18px;padding:22px}#stats .sp-stat b{font-size:2.8rem}}
 
-/* ===================== TEAM section ===================== */
-#team{position:relative;padding:clamp(40px,5.5vw,84px) 0!important;overflow:hidden}
-#team .tm-wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 24px}
-#team .tm-head{text-align:center;margin:0 auto clamp(30px,4.2vw,58px);max-width:980px}
-#team .tm-eyebrow{display:block;margin:0 0 10px;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#0035fe}
-#team .tm-h{margin:0 auto;width:auto;max-width:none;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#2b2f45;text-align:center}
-#team .tm-cols{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,6vw,92px);align-items:start}
-#team .tm-txt p{margin:0 0 1.15em!important;width:auto!important;max-width:none!important;font-size:clamp(.95rem,1.05vw,1.02rem)!important;line-height:1.7!important;color:#2c3563!important;text-align:justify!important;text-justify:inter-word;hyphens:none}
-#team .tm-txt p:last-child{margin-bottom:0!important}
-#team .tm-txt p.tm-line{display:block;text-align:left!important}
-#team .tm-pt{display:inline-block;margin-right:.35em;font-size:1.15em;line-height:1}
-#team .tm-txt a{color:#0035fe;font-weight:500;text-decoration:none}
-#team .tm-txt a:hover{text-decoration:underline;text-underline-offset:3px}
-#team .tm-photo{position:relative;margin:0;aspect-ratio:7/5;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0b1240,#0035fe);box-shadow:0 26px 50px -30px rgba(5,9,32,.55)}
-#team .tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-#team .tm-dots{position:absolute;left:18px;top:0;width:270px;height:140px;pointer-events:none;z-index:0;
+/* ===================== WHY SYSTECH section ===================== */
+#whysys{position:relative;padding:clamp(40px,5.5vw,84px) 0!important;overflow:hidden}
+#whysys .tm-wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 24px}
+#whysys .tm-head{text-align:center;margin:0 auto clamp(30px,4.2vw,58px);max-width:980px}
+#whysys .tm-eyebrow{display:block;margin:0 0 10px;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#0035fe}
+#whysys .tm-h{margin:0 auto;width:auto;max-width:none;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#2b2f45;text-align:center}
+#whysys .tm-cols{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,6vw,92px);align-items:start}
+#whysys .tm-txt p{margin:0 0 1.15em!important;width:auto!important;max-width:none!important;font-size:clamp(.95rem,1.05vw,1.02rem)!important;line-height:1.7!important;color:#2c3563!important;text-align:justify!important;text-justify:inter-word;hyphens:none}
+#whysys .tm-txt p:last-child{margin-bottom:0!important}
+#whysys .tm-txt p.tm-line{display:block;text-align:left!important}
+#whysys .tm-pt{display:inline-block;margin-right:.35em;font-size:1.15em;line-height:1}
+#whysys .tm-txt a{color:#0035fe;font-weight:500;text-decoration:none}
+#whysys .tm-txt a:hover{text-decoration:underline;text-underline-offset:3px}
+#whysys .tm-photo{position:relative;margin:0;aspect-ratio:7/5;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0b1240,#0035fe);box-shadow:0 26px 50px -30px rgba(5,9,32,.55)}
+#whysys .tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#whysys .tm-dots{position:absolute;left:18px;top:0;width:270px;height:140px;pointer-events:none;z-index:0;
   background:radial-gradient(circle,rgba(78,107,255,.2) 0 8px,transparent 9px) 0 0/30px 30px;
   -webkit-mask-image:linear-gradient(135deg,#000 0,#000 38%,transparent 70%);mask-image:linear-gradient(135deg,#000 0,#000 38%,transparent 70%)}
-#team .tm-dots::after{content:"";position:absolute;left:120px;top:0;width:150px;height:140px;background:radial-gradient(circle,rgba(1,1,1,.07) 0 8px,transparent 9px) 0 0/30px 30px}
-#team .tm-head,#team .tm-txt,#team .tm-photo{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-#team .tm-txt{transition-delay:.08s}#team .tm-photo{transition-delay:.16s}
-.tm-ready #team:not(.tm-in) .tm-head,.tm-ready #team:not(.tm-in) .tm-txt,.tm-ready #team:not(.tm-in) .tm-photo{opacity:0;transform:translateY(22px)}
-body.b.eh #team .tm-eyebrow{color:#8fa3ff}
-body.b.eh #team .tm-h{color:#fff}
-body.b.eh #team .tm-txt p{color:#dfe3f1!important}
-body.b.eh #team .tm-txt a{color:#8fa3ff}
-body.b.eh #team .tm-dots{background:radial-gradient(circle,rgba(143,163,255,.2) 0 8px,transparent 9px) 0 0/30px 30px}
-body.b.eh #team .tm-dots::after{background:radial-gradient(circle,rgba(255,255,255,.07) 0 8px,transparent 9px) 0 0/30px 30px}
-@media(max-width:900px){#team .tm-cols{grid-template-columns:minmax(0,1fr);gap:26px}#team .tm-photo{order:-1}#team .tm-dots{width:190px;height:100px;left:8px}#team .tm-dots::after{left:90px;width:100px;height:100px}}
-@media(max-width:560px){#team .tm-txt p{text-align:left!important;hyphens:none}}
-@media(prefers-reduced-motion:reduce){.tm-ready #team .tm-head,.tm-ready #team .tm-txt,.tm-ready #team .tm-photo{opacity:1!important;transform:none!important;transition:none}}
+#whysys .tm-dots::after{content:"";position:absolute;left:120px;top:0;width:150px;height:140px;background:radial-gradient(circle,rgba(1,1,1,.07) 0 8px,transparent 9px) 0 0/30px 30px}
+#whysys .tm-head,#whysys .tm-txt,#whysys .tm-photo{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+#whysys .tm-txt{transition-delay:.08s}#whysys .tm-photo{transition-delay:.16s}
+.tm-ready #whysys:not(.tm-in) .tm-head,.tm-ready #whysys:not(.tm-in) .tm-txt,.tm-ready #whysys:not(.tm-in) .tm-photo{opacity:0;transform:translateY(22px)}
+body.b.eh #whysys .tm-eyebrow{color:#8fa3ff}
+body.b.eh #whysys .tm-h{color:#fff}
+body.b.eh #whysys .tm-txt p{color:#dfe3f1!important}
+body.b.eh #whysys .tm-txt a{color:#8fa3ff}
+body.b.eh #whysys .tm-dots{background:radial-gradient(circle,rgba(143,163,255,.2) 0 8px,transparent 9px) 0 0/30px 30px}
+body.b.eh #whysys .tm-dots::after{background:radial-gradient(circle,rgba(255,255,255,.07) 0 8px,transparent 9px) 0 0/30px 30px}
+@media(max-width:900px){#whysys .tm-cols{grid-template-columns:minmax(0,1fr);gap:26px}#whysys .tm-photo{order:-1}#whysys .tm-dots{width:190px;height:100px;left:8px}#whysys .tm-dots::after{left:90px;width:100px;height:100px}}
+@media(max-width:560px){#whysys .tm-txt p{text-align:left!important;hyphens:none}}
+@media(prefers-reduced-motion:reduce){.tm-ready #whysys .tm-head,.tm-ready #whysys .tm-txt,.tm-ready #whysys .tm-photo{opacity:1!important;transform:none!important;transition:none}}
 
 /* ===================== BRAND PARTNERS: plain logo strip, scrolling left ===================== */
 #partners .bp-marquee{position:relative;margin:clamp(26px,3.4vw,46px) 0 0;padding:clamp(22px,2.8vw,38px) 0;background:#fff;border-top:1px solid rgba(0,53,254,.08);border-bottom:1px solid rgba(0,53,254,.08);overflow:hidden}
@@ -1970,7 +1970,7 @@ body.b.eh #partners .bp-name{color:#0a2a8f}
 </div>
 </section>
 <section id="stats" class="pj-soft-bg" aria-label="Systech at a glance"><div class="st-wrap"><div class="sp-stats"><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><div class="st-tx"><b>30+</b><span>Active projects</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><div class="st-tx"><b data-completed-count>103</b><span>Projects completed</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div class="st-tx"><b>24/7</b><span>Service center support</span></div></div></div></div></section>
-<section id="team" class="pj-soft-bg"><i class="tm-dots" aria-hidden="true"></i><div class="tm-wrap"><header class="tm-head"><span class="tm-eyebrow">Our Team</span><h2 class="tm-h">Meet the team behind every Systech project</h2></header><div class="tm-cols"><div class="tm-txt"><p>The people behind every Systech project plan, supply, install and support lighting, dimming, audio-visual and sound systems across the Philippines.</p><p>New team members learn from senior engineers and grow on real projects, so the same care goes into every installation, from first design to long after handover.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Meet the people and teams behind every project on our <a href="About.html#ab-team">About page</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> See the work we have delivered in our <a href="#completed">completed projects</a>.</p></div><figure class="tm-photo"><img src="team_systech.jpg" alt="The Systech Lighting &amp; Controls, Inc. team" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></figure></div></div></section>
+<section id="whysys" class="pj-soft-bg"><i class="tm-dots" aria-hidden="true"></i><div class="tm-wrap"><header class="tm-head"><span class="tm-eyebrow">Why Systech</span><h2 class="tm-h">From first drawing to final switch-on, we stay with you</h2></header><div class="tm-cols"><div class="tm-txt"><p>Since 2008, Systech Lighting &amp; Controls, Inc. has planned, supplied and installed lighting, controls, audio-visual and sound systems across the Philippines. You see the result first in 3D renderings, so the finished space matches what you approved.</p><p>Our work does not end at handover. A dedicated Customer Care department and a 24/7 service center keep every installation running, from hotels and resorts to landmark theatres.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Explore everything we offer in our <a href="#services">services</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Browse our <a href="#completed">completed projects</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Planning a project? <a href="CONTACT.html">Talk to us</a> early.</p></div><figure class="tm-photo"><img src="team_systech.jpg" alt="Systech Lighting &amp; Controls, Inc. delivering lighting and audio-visual projects" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></figure></div></div></section>
 <section id="progress" class="pg pj vp mr oj wp nr pj-soft-bg">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e6bff"/><stop offset="1" stop-color="#0035fe"/></linearGradient></defs></svg>
@@ -2707,7 +2707,7 @@ document.addEventListener('click',function(e){
     (function f(t){t0=t0||t;var k=Math.min((t-t0)/dur,1);draw(ease(k));if(k<1)requestAnimationFrame(f);else b.textContent=fin})(performance.now());
   }
   function init(){
-    var stats=[].slice.call(document.querySelectorAll('#stats .sp-stat')),team=document.getElementById('team');
+    var stats=[].slice.call(document.querySelectorAll('#stats .sp-stat')),team=document.getElementById('whysys');
     function go(el){
       el.classList.add('on');var b=el.querySelector('b');if(b&&!reduce)count(b);
     }

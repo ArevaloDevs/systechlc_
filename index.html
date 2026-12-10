@@ -983,6 +983,11 @@ html.ab-js .ab-panel.on{display:flex}
 @media(max-width:560px){.ab-svcs{grid-template-columns:1fr}.ab-svc{padding-right:0}.ab-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ab-tab{flex:none}}
 </style>
 <style id="fb-css">
+/* section intro text: black in light mode, white in dark mode */
+body main h2+p:not(.lk){color:#010101!important}
+body.b.eh main h2+p:not(.lk){color:#fff!important}
+html body main .av-band h2+p{color:#fff!important}
+
 /* ===== Feedback layer (Dec 2026): one clean colour scheme, no gray body text, no gradient text ===== */
 .av-grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:#0035fe!important;animation:none!important}
 body.b.eh .av-grad{color:#8fa3ff!important}

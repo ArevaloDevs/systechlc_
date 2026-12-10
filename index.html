@@ -1520,6 +1520,126 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
 #partners::before{background:repeating-radial-gradient(circle at 50% 48%,rgba(0,53,254,.06) 0 1px,transparent 1px 54px),radial-gradient(45% 55% at 50% 48%,rgba(78,107,255,.2),transparent 70%)}
 #support::before{background:radial-gradient(45% 55% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 55% at 0% 100%,rgba(255,110,170,.15),transparent 70%)}
 </style>
+<style id="ue-css">
+/* ===================== FEATURES — enhanced cards ===================== */
+#features-section .features-container{max-width:1240px}
+#features-section .features-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;align-items:stretch}
+@media(max-width:960px){#features-section .features-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}}
+@media(max-width:600px){#features-section .features-grid{grid-template-columns:1fr;gap:16px}}
+
+#features-section .feature-card{position:relative;display:flex;flex-direction:column;padding:26px 26px 18px;border-radius:22px;background:#fff;border:1px solid rgba(1,1,1,.08);box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 34px -24px rgba(0,53,254,.28);overflow:hidden;isolation:isolate;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent;transition:border-color .4s,box-shadow .4s,transform .45s cubic-bezier(.2,.8,.2,1),opacity .7s cubic-bezier(.2,.8,.2,1)}
+/* soft glow in the corner + accent line across the top */
+#features-section .feature-card::before{content:"";position:absolute;right:-70px;top:-70px;width:210px;height:210px;border-radius:50%;background:radial-gradient(circle,rgba(78,107,255,.18),transparent 70%);z-index:-1;transition:transform .7s cubic-bezier(.2,.8,.2,1),opacity .4s;opacity:.8}
+#features-section .feature-card::after{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#0035fe,#4e6bff 55%,#00b4d8);transform:scaleX(0);transform-origin:left;transition:transform .55s cubic-bezier(.2,.8,.2,1)}
+#features-section .feature-card:hover,#features-section .feature-card:focus-visible,#features-section .feature-card.expanded{border-color:#4e6bff;box-shadow:0 2px 4px rgba(16,24,40,.04),0 26px 44px -26px rgba(0,53,254,.42)}
+#features-section .feature-card:hover::before,#features-section .feature-card.expanded::before{transform:scale(1.45);opacity:1}
+#features-section .feature-card:hover::after,#features-section .feature-card:focus-visible::after,#features-section .feature-card.expanded::after{transform:scaleX(1)}
+#features-section .feature-card:focus-visible{outline:3px solid rgba(0,53,254,.35);outline-offset:2px}
+.js #features-section .feature-card.sp-in:hover{transform:translateY(-6px)}
+
+#features-section .card-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 22px}
+#features-section .icon-badge{width:60px;height:60px;border-radius:18px;background:linear-gradient(140deg,#4e6bff,#0035fe);box-shadow:0 12px 22px -10px rgba(0,53,254,.65),inset 0 1px 0 rgba(255,255,255,.4);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+#features-section .icon-badge svg{width:28px;height:28px;fill:#fff}
+#features-section .feature-card:hover .icon-badge{transform:scale(1.07) rotate(-5deg)}
+#features-section .fc-num{font-size:2.7rem;font-weight:800;line-height:1;letter-spacing:-.02em;color:transparent;-webkit-text-stroke:1.5px rgba(0,53,254,.2);font-variant-numeric:tabular-nums;transition:-webkit-text-stroke-color .4s}
+#features-section .feature-card:hover .fc-num,#features-section .feature-card.expanded .fc-num{-webkit-text-stroke-color:rgba(0,53,254,.55)}
+
+#features-section .card-title{margin:0 0 10px;font-size:1.25rem;font-weight:800;line-height:1.25;letter-spacing:-.005em;color:#010101}
+#features-section .card-title::after{content:"";display:block;width:28px;height:3px;margin-top:10px;border-radius:3px;background:linear-gradient(90deg,#0035fe,#4e6bff);transition:width .5s cubic-bezier(.2,.8,.2,1)}
+#features-section .feature-card:hover .card-title::after,#features-section .feature-card.expanded .card-title::after{width:56px}
+#features-section .card-teaser{margin:0;font-size:.97rem;line-height:1.65;color:#2c3563}
+
+/* full description: smooth height, no layout jump */
+#features-section .card-full-desc{display:grid;grid-template-rows:0fr;max-height:none;overflow:visible;margin-top:0;transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1),margin-top .45s cubic-bezier(.2,.8,.2,1)}
+#features-section .feature-card.expanded .card-full-desc{grid-template-rows:1fr;max-height:none;margin-top:16px}
+#features-section .feature-card:hover:not(.expanded) .card-full-desc{max-height:none}
+#features-section .fd-in{overflow:hidden;min-height:0}
+#features-section .card-full-desc p{margin:0;padding:16px 0 2px;border-top:1px dashed rgba(0,53,254,.28);font-size:.92rem;line-height:1.7;color:#2c3563;opacity:0;transform:translateY(-6px);transition:opacity .35s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#features-section .feature-card.expanded .card-full-desc p{opacity:1;transform:none;transition-delay:.12s}
+
+/* footer: stays at the bottom of every card so the grid lines up */
+#features-section .fc-foot{display:flex;align-items:center;justify-content:space-between;margin-top:auto;padding-top:20px}
+#features-section .card-teaser+.card-full-desc+.fc-foot{margin-top:auto}
+#features-section .fc-more{font-size:.86rem;font-weight:700;letter-spacing:.02em;color:#0035fe}
+#features-section .fc-more .t-less{display:none}
+#features-section .feature-card.expanded .fc-more .t-more{display:none}
+#features-section .feature-card.expanded .fc-more .t-less{display:inline}
+#features-section .toggle-icon{display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:50%;border:1.5px solid rgba(0,53,254,.28);color:#0035fe;background:transparent;transition:background-color .3s,color .3s,border-color .3s}
+#features-section .toggle-icon svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#features-section .feature-card:hover .toggle-icon,#features-section .feature-card.expanded .toggle-icon{background:#0035fe;border-color:#0035fe;color:#fff}
+#features-section .feature-card:hover .toggle-icon svg{transform:none}
+#features-section .feature-card.expanded .toggle-icon svg{transform:rotate(180deg)}
+
+/* dark mode */
+body.b.eh #features-section .feature-card{background:#181c31;border-color:rgba(255,255,255,.12);box-shadow:0 18px 36px -26px rgba(0,0,0,.8)}
+body.b.eh #features-section .feature-card:hover,body.b.eh #features-section .feature-card.expanded{border-color:#4e6bff;box-shadow:0 26px 46px -26px rgba(78,107,255,.5)}
+body.b.eh #features-section .feature-card::before{background:radial-gradient(circle,rgba(78,107,255,.3),transparent 70%)}
+body.b.eh #features-section .card-title{color:#fff}
+body.b.eh #features-section .card-title::after{background:linear-gradient(90deg,#4e6bff,#8fa3ff)}
+body.b.eh #features-section .card-teaser,body.b.eh #features-section .card-full-desc p{color:#dfe3f1}
+body.b.eh #features-section .card-full-desc p{border-top-color:rgba(143,163,255,.35)}
+body.b.eh #features-section .fc-num{-webkit-text-stroke-color:rgba(143,163,255,.3)}
+body.b.eh #features-section .feature-card:hover .fc-num,body.b.eh #features-section .feature-card.expanded .fc-num{-webkit-text-stroke-color:rgba(143,163,255,.7)}
+body.b.eh #features-section .fc-more{color:#8fa3ff}
+body.b.eh #features-section .toggle-icon{border-color:rgba(143,163,255,.4);color:#8fa3ff}
+body.b.eh #features-section .feature-card:hover .toggle-icon,body.b.eh #features-section .feature-card.expanded .toggle-icon{background:#4e6bff;border-color:#4e6bff;color:#fff}
+
+/* ===================== SERVICES — one-line heading ===================== */
+#services .animate_top{text-align:center;margin-left:auto;margin-right:auto}
+#services .animate_top h2{width:100%!important;max-width:none!important;margin-left:auto;margin-right:auto;text-align:center;white-space:nowrap;font-size:clamp(1.3rem,3.1vw,2.6rem);line-height:1.15;letter-spacing:-.01em}
+#services .animate_top h2+p{width:auto!important;max-width:720px!important;margin-left:auto;margin-right:auto;text-align:center}
+body.b.eh #services .animate_top h2{color:#fff}
+@media(max-width:620px){#services .animate_top h2{white-space:normal;text-wrap:balance;font-size:1.7rem}}
+
+/* ===================== SERVICES — enhanced cards ===================== */
+#services .sv-grid{counter-reset:sv;align-items:stretch;gap:24px;max-width:1320px}
+#services .sv-card{counter-increment:sv;position:relative;display:flex;flex-direction:column;padding:0;overflow:hidden;border-radius:22px;background:#fff;border:1px solid rgba(1,1,1,.08);box-shadow:0 1px 2px rgba(16,24,40,.04),0 16px 34px -24px rgba(0,53,254,.28)}
+#services .sv-card:hover{transform:translateY(-8px);border-color:#4e6bff;box-shadow:0 2px 4px rgba(16,24,40,.04),0 30px 50px -26px rgba(0,53,254,.45)}
+#services .sv-media{border-radius:0;aspect-ratio:16/11;flex:none}
+/* number chip on the photo */
+#services .sv-media::before{content:counter(sv,decimal-leading-zero);position:absolute;top:14px;left:14px;z-index:3;padding:6px 12px;border-radius:999px;font-size:.72rem;font-weight:800;letter-spacing:.16em;line-height:1;color:#fff;background:rgba(4,10,40,.5);border:1px solid rgba(255,255,255,.32);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+/* hover arrow button on the photo */
+#services .sv-overlay{justify-content:flex-end;align-items:flex-end;padding:16px;background:linear-gradient(to top,rgba(4,10,40,.7),transparent 55%)}
+#services .sv-cta{font-size:0;gap:0;width:48px;height:48px;padding:0;justify-content:center;border-radius:50%}
+#services .sv-cta svg{width:22px;height:22px}
+/* text block */
+#services .sv-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 22px}
+#services .sv-num{display:none}
+#services .sv-body h3{display:block;min-height:0;margin:0 0 12px;font-size:1.22rem;font-weight:800;line-height:1.25;letter-spacing:0;color:#010101}
+#services .sv-body h3::after{margin-top:12px;width:34px}
+#services .sv-card:hover .sv-body h3::after{width:68px}
+#services .sv-body p{margin:0 0 20px;font-size:.95rem;line-height:1.7;color:#2c3563}
+#services .sv-more{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(1,1,1,.09);font-size:.92rem;font-weight:700;color:#0035fe;text-decoration:none}
+#services .sv-go{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;border-radius:50%;background:rgba(0,53,254,.09);transition:background-color .3s,color .3s,transform .4s cubic-bezier(.2,.8,.2,1)}
+#services .sv-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#services .sv-card:hover .sv-go,#services .sv-more:focus-visible .sv-go{background:#0035fe;color:#fff;transform:translateX(4px)}
+#services .sv-more:focus-visible{outline:3px solid rgba(0,53,254,.35);outline-offset:4px;border-radius:6px}
+/* line the photo, title, text and link up across all four cards */
+@supports (grid-template-rows:subgrid){
+  #services .sv-grid{row-gap:24px}
+  @media(min-width:601px){
+    #services .sv-card{display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:0}
+    #services .sv-body{display:contents}
+    #services .sv-body h3,#services .sv-body p,#services .sv-more{margin-left:26px;margin-right:26px}
+    #services .sv-body h3{margin-top:24px}
+    #services .sv-body p{margin-bottom:20px}
+    #services .sv-more{margin-top:0;margin-bottom:22px;align-self:end}
+  }
+}
+/* dark mode */
+body.b.eh #services .sv-card{background:#181c31;border-color:rgba(255,255,255,.12);box-shadow:0 18px 36px -26px rgba(0,0,0,.8)}
+body.b.eh #services .sv-card:hover{border-color:#4e6bff;box-shadow:0 30px 50px -26px rgba(78,107,255,.5)}
+body.b.eh #services .sv-body h3{color:#fff}
+body.b.eh #services .sv-body h3::after{background:linear-gradient(90deg,#4e6bff,#8fa3ff)}
+body.b.eh #services .sv-body p{color:#dfe3f1}
+body.b.eh #services .sv-more{color:#8fa3ff;border-top-color:rgba(255,255,255,.12)}
+body.b.eh #services .sv-go{background:rgba(143,163,255,.16)}
+body.b.eh #services .sv-card:hover .sv-go{background:#4e6bff;color:#fff}
+/* touch screens: arrow button always visible on the photo */
+@media(hover:none){#services .sv-overlay{background:linear-gradient(to top,rgba(4,10,40,.55),transparent 45%)}}
+@media(prefers-reduced-motion:reduce){#features-section .feature-card,#features-section .card-full-desc,#features-section .card-full-desc p,#services .sv-card{transition:none}.js #features-section .feature-card.sp-in:hover,#services .sv-card:hover{transform:none}}
+</style>
+
 <main>
 <section id="av-hero" class="hf-hero">
   <div class="hf-stage" aria-hidden="true">
@@ -1565,95 +1685,65 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
 
   <div class="features-container">
     <div class="features-grid">
-      <div class="feature-card" style="--i:0" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:0" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3zm9 11v-1a4 4 0 00-4-4h-2v2h2a2 2 0 012 2v1h2zm-12-1v-1a2 2 0 012-2h2v-2h-2a4 4 0 00-4 4v1h2zm13-8h-3v-2h3v2zm-1 4h-2v-2h2v2z"/></svg>
-          </div>
-          <h4 class="card-title">24/7 Support</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a5 5 0 105 5 5 5 0 00-5-5zm0 8a3 3 0 113-3 3 3 0 01-3 3zm9 11v-1a4 4 0 00-4-4h-2v2h2a2 2 0 012 2v1h2zm-12-1v-1a2 2 0 012-2h2v-2h-2a4 4 0 00-4 4v1h2zm13-8h-3v-2h3v2zm-1 4h-2v-2h2v2z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">01</span>
         </div>
+        <h4 class="card-title">24/7 Support</h4>
         <p class="card-teaser">Round-the-clock technical assistance and immediate service support covering all installed systems.</p>
-        <div class="card-full-desc">
-          <p>Our Service Center provides 24/7 technical and after-sales support covering all aspects of the installed systems. We assure our clients that they receive immediate attention and the highest level of service support.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>Our Service Center provides 24/7 technical and after-sales support covering all aspects of the installed systems. We assure our clients that they receive immediate attention and the highest level of service support.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
-      <div class="feature-card" style="--i:1" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:1" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.59 1.91 3.96h-3.82c.43-1.37 1.08-2.76 1.91-3.96zM4.26 14a7.82 7.82 0 010-4h3.38a16.6 16.6 0 00-.14 2 16.6 16.6 0 00.14 2zm.81 2h2.95a15.65 15.65 0 001.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 013.33-3.56A15.65 15.65 0 007.02 8zM12 19.96c-.83-1.2-1.48-2.59-1.91-3.96h3.82c-.43 1.37-1.08 2.76-1.91 3.96zM9.82 14a14.7 14.7 0 010-4h4.36a14.7 14.7 0 010 4zm4.8 5.56a15.65 15.65 0 001.38-3.56h2.95a8.03 8.03 0 01-3.33 3.56zM16.36 14a16.6 16.6 0 00.14-2 16.6 16.6 0 00-.14-2h3.38a7.82 7.82 0 010 4z"/></svg>
-          </div>
-          <h4 class="card-title">Take Ownership</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1010 10A10 10 0 0012 2zm6.93 6h-2.95a15.65 15.65 0 00-1.38-3.56A8.03 8.03 0 0118.93 8zM12 4.04c.83 1.2 1.48 2.59 1.91 3.96h-3.82c.43-1.37 1.08-2.76 1.91-3.96zM4.26 14a7.82 7.82 0 010-4h3.38a16.6 16.6 0 00-.14 2 16.6 16.6 0 00.14 2zm.81 2h2.95a15.65 15.65 0 001.38 3.56A8.03 8.03 0 015.07 16zm2.95-8H5.07a8.03 8.03 0 013.33-3.56A15.65 15.65 0 007.02 8zM12 19.96c-.83-1.2-1.48-2.59-1.91-3.96h3.82c-.43 1.37-1.08 2.76-1.91 3.96zM9.82 14a14.7 14.7 0 010-4h4.36a14.7 14.7 0 010 4zm4.8 5.56a15.65 15.65 0 001.38-3.56h2.95a8.03 8.03 0 01-3.33 3.56zM16.36 14a16.6 16.6 0 00.14-2 16.6 16.6 0 00-.14-2h3.38a7.82 7.82 0 010 4z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">02</span>
         </div>
+        <h4 class="card-title">Take Ownership</h4>
         <p class="card-teaser">Working hand-in-hand with design teams to eliminate guesswork during construction, saving time and money.</p>
-        <div class="card-full-desc">
-          <p>This essential service works hand-in-hand with the design team or facility owner in planning lighting and audio visual systems accompanying construction to eliminate guesswork during the design phase, thereby saving time and money.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>This essential service works hand-in-hand with the design team or facility owner in planning lighting and audio visual systems accompanying construction to eliminate guesswork during the design phase, thereby saving time and money.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
-      <div class="feature-card" style="--i:2" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:2" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg>
-          </div>
-          <h4 class="card-title">Team Work</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">03</span>
         </div>
+        <h4 class="card-title">Team Work</h4>
         <p class="card-teaser">Experienced technical and sales staff continuously trained by leading global manufacturers.</p>
-        <div class="card-full-desc">
-          <p>Systech is comprised of experienced technical and sales staff. Our team receives regular training from the manufacturers we represent and attends industry association seminars to stay up-to-date with the latest trends and technology.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>Systech is comprised of experienced technical and sales staff. Our team receives regular training from the manufacturers we represent and attends industry association seminars to stay up-to-date with the latest trends and technology.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
-      <div class="feature-card" style="--i:3" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:3" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4 8h2v4H8v-4zm8 4h-2v-4h2v4zm2-6H6v-2h12v2z"/></svg>
-          </div>
-          <h4 class="card-title">Facade Illumination & Controls</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4 8h2v4H8v-4zm8 4h-2v-4h2v4zm2-6H6v-2h12v2z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">04</span>
         </div>
+        <h4 class="card-title">Facade Illumination & Controls</h4>
         <p class="card-teaser">Comprehensive project planning, design development, equipment supply, and installation.</p>
-        <div class="card-full-desc">
-          <p>Systech is a full-service lighting, lighting controls, audio visual, and sound reinforcement integration company providing complete services from initial project planning to equipment supply and final installation.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>Systech is a full-service lighting, lighting controls, audio visual, and sound reinforcement integration company providing complete services from initial project planning to equipment supply and final installation.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
-      <div class="feature-card" style="--i:4" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:4" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M12 3v18c-4.97 0-9-4.03-9-9s4.03-9 9-9zm2 3.29c2.83.48 5 2.94 5 5.71s-2.17 5.23-5 5.71v-2.05c1.72-.44 3-1.99 3-3.66s-1.28-3.22-3-3.66V6.29z"/></svg>
-          </div>
-          <h4 class="card-title">Audiovisual System Design & Build</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M12 3v18c-4.97 0-9-4.03-9-9s4.03-9 9-9zm2 3.29c2.83.48 5 2.94 5 5.71s-2.17 5.23-5 5.71v-2.05c1.72-.44 3-1.99 3-3.66s-1.28-3.22-3-3.66V6.29z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">05</span>
         </div>
+        <h4 class="card-title">Audiovisual System Design & Build</h4>
         <p class="card-teaser">Direct technical support and assistance to architects, interior designers, and facility owners.</p>
-        <div class="card-full-desc">
-          <p>Systech provides technical support and assistance to architects, interior designers, professional consultants, and facility owners during the initial design phase to ensure flawless integration across all systems.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>Systech provides technical support and assistance to architects, interior designers, professional consultants, and facility owners during the initial design phase to ensure flawless integration across all systems.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
-      <div class="feature-card" style="--i:5" onclick="toggleFeatureCard(this)">
+      <div class="feature-card" style="--i:5" role="button" tabindex="0" aria-expanded="false" onclick="toggleFeatureCard(this)">
         <div class="card-header">
-          <div class="icon-badge">
-            <svg viewBox="0 0 24 24"><path d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 16c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg>
-          </div>
-          <h4 class="card-title">Sound Reinforcement & Acoustics</h4>
-          <span class="toggle-icon">
-            <svg viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6z"/></svg>
-          </span>
+          <div class="icon-badge"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24"><path d="M17 2H7c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h10c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-5 2c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm0 16c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div>
+          <span class="fc-num" aria-hidden="true">06</span>
         </div>
+        <h4 class="card-title">Sound Reinforcement & Acoustics</h4>
         <p class="card-teaser">Computer-aided software to describe lighting illumination, sound levels, and coverage beforehand.</p>
-        <div class="card-full-desc">
-          <p>Our design team assists clients using CAD software to describe illumination, sound levels, and space coverage beforehand, providing 3D renderings and drawings to guide facility owners throughout installation.</p>
-        </div>
+        <div class="card-full-desc"><div class="fd-in"><p>Our design team assists clients using CAD software to describe illumination, sound levels, and space coverage beforehand, providing 3D renderings and drawings to guide facility owners throughout installation.</p></div></div>
+        <div class="fc-foot"><span class="fc-more"><span class="t-more">Read more</span><span class="t-less">Show less</span></span><span class="toggle-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></span></div>
       </div>
     </div>
   </div>
@@ -1666,10 +1756,10 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
 
 <div x-data="{ sectionTitle: `We Offer The Best Quality Service for You`, sectionTitleText: `Discover our specialized solutions engineered to meet your exact lighting, dimming, and audiovisual needs.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
 <div class="sv-grid">
-<article class="sv-card" style="--i:0"><a class="sv-media" href="Audiovisual.html" aria-label="Explore Audiovisual"><img src="audiovisual.jpg" alt="Audiovisual" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Audiovisual<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>AUDIOVISUAL</h3><p>Integrated high-performance sound reinforcement, video display systems, and acoustic solutions designed for seamless immersive experiences.</p></div></article>
-<article class="sv-card" style="--i:1"><a class="sv-media" href="Lightings.html" aria-label="Explore Lightings"><img src="lightings.jpg" alt="Lightings" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Lightings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>LIGHTINGS</h3><p>Architectural lighting, facade illumination, and dynamic fixture designs tailored to enhance aesthetics and operational efficiency.</p></div></article>
-<article class="sv-card" style="--i:2"><a class="sv-media" href="Dimmings.html" aria-label="Explore Dimming Systems and GRMS"><img src="dimming-system.jpg" alt="Dimming System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Dimming Systems and GRMS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Dimming Systems and GRMS</h3><p>Advanced lighting control, automated dimming, and scene management software built for complete space adaptability and energy savings.</p></div></article>
-<article class="sv-card" style="--i:3"><a class="sv-media" href="Solar.html" aria-label="Explore Solar Power System"><img src="newport-solar.jpg" alt="Solar Power System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Solar Power System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Solar Power System</h3><p>Solar power systems from leading manufacturers for homes, hotels and commercial properties, planned, installed and supported by one team.</p></div></article>
+<article class="sv-card" style="--i:0"><a class="sv-media" href="Audiovisual.html" aria-label="Explore Audiovisual"><img src="audiovisual.jpg" alt="Audiovisual" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Audiovisual<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>AUDIOVISUAL</h3><p>Integrated high-performance sound reinforcement, video display systems, and acoustic solutions designed for seamless immersive experiences.</p><a class="sv-more" href="Audiovisual.html" aria-label="Explore AUDIOVISUAL"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+<article class="sv-card" style="--i:1"><a class="sv-media" href="Lightings.html" aria-label="Explore Lightings"><img src="lightings.jpg" alt="Lightings" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Lightings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>LIGHTINGS</h3><p>Architectural lighting, facade illumination, and dynamic fixture designs tailored to enhance aesthetics and operational efficiency.</p><a class="sv-more" href="Lightings.html" aria-label="Explore LIGHTINGS"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+<article class="sv-card" style="--i:2"><a class="sv-media" href="Dimmings.html" tabindex="-1" aria-hidden="true"><img src="dimming-system.jpg" alt="Dimming System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Dimming Systems and GRMS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Dimming Systems and GRMS</h3><p>Advanced lighting control, automated dimming, and scene management software built for complete space adaptability and energy savings.</p><a class="sv-more" href="Dimmings.html" aria-label="Explore Dimming Systems and GRMS"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+<article class="sv-card" style="--i:3"><a class="sv-media" href="Solar.html" tabindex="-1" aria-hidden="true"><img src="newport-solar.jpg" alt="Solar Power System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Solar Power System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Solar Power System</h3><p>Solar power systems from leading manufacturers for homes, hotels and commercial properties, planned, installed and supported by one team.</p><a class="sv-more" href="Solar.html" aria-label="Explore Solar Power System"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
 </div>
 </section>
 <section id="progress" class="pg pj vp mr oj wp nr pj-soft-bg">
@@ -1992,7 +2082,8 @@ window.CC_INFO = window.CC_INFO || {
     </svg>
   </button>
 <script>
-function toggleFeatureCard(c){c.classList.toggle('expanded')}
+function toggleFeatureCard(c){var o=c.classList.toggle('expanded');c.setAttribute('aria-expanded',o?'true':'false')}
+document.addEventListener('keydown',function(e){var c=e.target;if(c&&c.classList&&c.classList.contains('feature-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleFeatureCard(c)}});
 (function(){
   var v=document.getElementById('scroll-autoplay-video');
   if(!v)return;

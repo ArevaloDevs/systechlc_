@@ -1005,9 +1005,10 @@ html body main>section#av-hero.hf-hero{position:relative;isolation:isolate;overf
 #av-hero .hf-stage{position:absolute;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#0b1240,#10236b)}
 #av-hero .hf-slide{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
 #av-hero .hf-slide.on{opacity:1}
-#av-hero .hf-slide.on,#av-hero .hf-slide.out{animation:hfZoom 10s linear forwards}
+#av-hero .hf-slide.on{animation:none}
 @keyframes hfZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
-#av-hero .hf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,32,.78) 0,rgba(5,9,32,.35) 150px,rgba(5,9,32,0) 280px),linear-gradient(90deg,rgba(5,9,32,.84) 0%,rgba(5,9,32,.56) 46%,rgba(5,9,32,.16) 100%),linear-gradient(0deg,rgba(5,9,32,.55),transparent 36%)}
+#av-hero .hf-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,32,.78) 0,rgba(5,9,32,.35) 150px,rgba(5,9,32,0) 280px),linear-gradient(90deg,rgba(5,9,32,.74) 0%,rgba(5,9,32,.5) 46%,rgba(5,9,32,.1) 100%),linear-gradient(0deg,rgba(5,9,32,.5),transparent 34%)}
+@media(max-width:760px){#av-hero .hf-slide{object-position:36% 50%}}
 #av-hero .hf-content{position:static;width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
 #av-hero .hf-content .ix-in{max-width:720px}
 #av-hero h1{color:#fff!important;text-shadow:0 2px 26px rgba(0,0,0,.4)}
@@ -1653,15 +1654,16 @@ body.b.eh #services .sv-card:hover .sv-go{background:#4e6bff;color:#fff}
 #services .sv-more:focus-visible{outline:none}
 
 @media(min-width:1024px) and (hover:hover){
-  #services .sv-grid{display:flex;gap:12px;height:clamp(460px,60vh,560px);align-items:stretch;grid-template-columns:none}
-  #services .sv-card{--sv-ink:#0a0f2c;--sv-bg:#edf0fb;flex:1 1 0;min-width:0;display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;border-radius:20px;cursor:pointer;transition:flex-grow .75s cubic-bezier(.22,.8,.2,1),border-color .5s,box-shadow .5s}
+  #services .sv-grid{display:flex;gap:8px;width:100%;max-width:none;margin:0;padding:0;height:clamp(540px,72vh,680px);align-items:stretch;grid-template-columns:none}
+  #services{padding-left:0!important;padding-right:0!important}
+  #services .sv-card{--sv-ink:#0a0f2c;--sv-bg:#edf0fb;flex:1 1 0;min-width:0;display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;border-radius:0;border:0;cursor:pointer;transition:flex-grow .75s cubic-bezier(.22,.8,.2,1),border-color .5s,box-shadow .5s}
   body.b.eh #services .sv-card{--sv-ink:#ffffff;--sv-bg:#20264a}
   #services .sv-card:hover,#services .sv-card:focus-within{flex-grow:2.5;transform:none;border-color:var(--ac);box-shadow:0 34px 60px -30px var(--ac);--sv-ink:var(--ac-ink);--sv-bg:var(--ac)}
   body.b.eh #services .sv-card:hover,body.b.eh #services .sv-card:focus-within{--sv-ink:var(--ac-ink);--sv-bg:var(--ac)}
 
   /* photo grows when its panel opens */
-  #services .sv-media{flex:0 0 50%;aspect-ratio:auto;transition:flex-basis .75s cubic-bezier(.22,.8,.2,1)}
-  #services .sv-card:hover .sv-media,#services .sv-card:focus-within .sv-media{flex-basis:60%}
+  #services .sv-media{flex:0 0 72%;aspect-ratio:auto;transition:flex-basis .75s cubic-bezier(.22,.8,.2,1)}
+  #services .sv-card:hover .sv-media,#services .sv-card:focus-within .sv-media{flex-basis:56%}
   #services .sv-overlay{display:none}
 
   /* text block */
@@ -1681,24 +1683,14 @@ body.b.eh #services .sv-card:hover .sv-go{background:#4e6bff;color:#fff}
   body.b.eh #services .sv-card:hover .sv-go,body.b.eh #services .sv-card:focus-within .sv-go{background:var(--sv-ink);color:var(--ac)}
   body.b.eh #services .sv-more{border-top-color:color-mix(in srgb,var(--sv-ink) 28%,transparent)}
 }
+@media(min-width:900px){#services .animate_top h2+p{width:100%!important;max-width:none!important;white-space:nowrap;font-size:clamp(.85rem,1.2vw,1.15rem)!important;overflow-wrap:normal}}
 @media(prefers-reduced-motion:reduce){#services .sv-card,#services .sv-media,#services .sv-body,#services .sv-body p,#services .sv-body h3::after,#services .sv-more{transition:none!important}}
 </style>
 
 <main>
 <section id="av-hero" class="hf-hero">
   <div class="hf-stage" aria-hidden="true">
-    <img class="hf-slide on" src="S.SOLAIR.jpg" fetchpriority="high" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.SAMAL.jpeg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.SHANG.png" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.COPETON.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.AURELIA.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.LAYA.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.GATEWAY.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.LANSON.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.NEWPORT.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.ROCKWELL.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.PANGLAO.jpg" alt="" aria-hidden="true" decoding="async">
-    <img class="hf-slide" data-src="S.MARCOS.jpg" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide on" src="image_hero.jpg" fetchpriority="high" alt="" aria-hidden="true" decoding="async">
     <div class="hf-shade" aria-hidden="true"></div>
   </div>
   <div class="av-wrap hf-content">
@@ -3059,25 +3051,6 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
   /* at the top the header floats over the photo in its light look; scrolled, it goes back to the normal bar */
   function top(){var on=(window.pageYOffset||root.scrollTop||0)<=20;root.classList.toggle('hf-top',on);if(hd)hd.classList.toggle('b',on)}
   top();window.addEventListener('scroll',top,{passive:true});
-  /* slideshow: fade in / fade out */
-  var slides=[].slice.call(hero.querySelectorAll('.hf-slide')),N=slides.length,cur=0,timer=0,HOLD=6500;
-  var still=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  function load(n,cb){var im=slides[n];
-    if(im.getAttribute('data-state')==='ok'){cb(true);return}
-    if(im.getAttribute('data-state')==='bad'){cb(false);return}
-    if(!im.getAttribute('src'))im.src=im.getAttribute('data-src');
-    if(im.complete&&im.naturalWidth){im.setAttribute('data-state','ok');cb(true);return}
-    im.addEventListener('load',function(){im.setAttribute('data-state','ok');cb(true)},{once:true});
-    im.addEventListener('error',function(){im.setAttribute('data-state','bad');cb(false)},{once:true})}
-  function schedule(){clearTimeout(timer);if(!still&&!document.hidden)timer=setTimeout(function(){go((cur+1)%N)},HOLD)}
-  function go(n){clearTimeout(timer);var tries=0;
-    (function attempt(k){load(k,function(ok){
-      if(!ok&&tries++<N){attempt((k+1)%N);return}
-      if(ok&&k!==cur){var o=slides[cur];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},1600);
-        slides[k].classList.remove('out');slides[k].classList.add('on');cur=k}
-      load((cur+1)%N,function(){});schedule()})})(n)}
-  document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else schedule()});
-  load(0,function(){});load(1%N,function(){});schedule();
 })();
 </script>
 <script src="chatbot.js" defer></script>

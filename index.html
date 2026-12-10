@@ -1796,31 +1796,64 @@ body.b.eh #stats .sp-stat span{color:#dfe3f1}
 @media(max-width:640px){#stats .sp-stats{grid-template-columns:minmax(0,1fr);gap:14px}#stats .sp-stat{flex-direction:row;align-items:center;gap:18px;padding:22px}#stats .sp-stat b{font-size:2.8rem}}
 
 /* ===================== TEAM section ===================== */
-#team{padding:clamp(36px,5vw,76px) 0!important}
-#team .tm-wrap{max-width:1200px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-#team .tm-h{margin:0 0 18px;font-size:clamp(1.65rem,3vw,2.5rem);font-weight:700;line-height:1.18;letter-spacing:-.02em;color:#010101;text-align:left;width:auto;max-width:none}
-#team .tm-txt p{margin:0 0 14px!important;width:auto!important;max-width:none!important;font-size:clamp(.97rem,1.1vw,1.06rem)!important;line-height:1.75!important;color:#2c3563!important;text-align:left!important}
-#team .tm-links{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
-#team .tm-links a{display:inline-flex;align-items:center;gap:12px;font-weight:600;font-size:.98rem;line-height:1.4;color:#0035fe;text-decoration:none}
-#team .tm-links i{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:50%;color:#fff;background:linear-gradient(135deg,#4e6bff,#0035fe);box-shadow:0 10px 18px -10px rgba(0,53,254,.8);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
-#team .tm-links i svg{width:15px;height:15px}
-#team .tm-links a:hover i{transform:translateX(4px)}
-#team .tm-links a:hover span{text-decoration:underline;text-underline-offset:4px}
-#team .tm-photo{position:relative;margin:0;isolation:isolate}
-#team .tm-photo::before{content:"";position:absolute;inset:16px -16px -16px 16px;z-index:-1;border-radius:26px;background:linear-gradient(135deg,rgba(78,107,255,.28),rgba(0,53,254,.1))}
-#team .tm-photo img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:24px;background:linear-gradient(135deg,#0b1240,#0035fe);box-shadow:0 34px 56px -30px rgba(5,9,32,.65)}
-#team .tm-plate{position:absolute;left:18px;bottom:18px;display:grid;gap:2px;padding:12px 18px;border-radius:16px;color:#fff;background:rgba(5,9,32,.58);border:1px solid rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
-#team .tm-plate b{font-size:.95rem;font-weight:700}
-#team .tm-plate span{font-size:.78rem;opacity:.85}
-#team .tm-txt,#team .tm-photo{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
-#team .tm-photo{transition-delay:.12s}
-.tm-ready #team:not(.tm-in) .tm-txt,.tm-ready #team:not(.tm-in) .tm-photo{opacity:0;transform:translateY(22px)}
+#team{position:relative;padding:clamp(40px,5.5vw,84px) 0!important;overflow:hidden}
+#team .tm-wrap{position:relative;max-width:1180px;margin:0 auto;padding:0 24px}
+#team .tm-head{text-align:center;margin:0 auto clamp(30px,4.2vw,58px);max-width:980px}
+#team .tm-eyebrow{display:block;margin:0 0 10px;font-size:clamp(1.9rem,3.6vw,2.7rem);font-weight:700;line-height:1.15;letter-spacing:-.01em;color:#0035fe}
+#team .tm-h{margin:0 auto;width:auto;max-width:none;font-size:clamp(1.3rem,2.4vw,2rem);font-weight:600;line-height:1.3;letter-spacing:-.01em;color:#2b2f45;text-align:center}
+#team .tm-cols{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(30px,6vw,92px);align-items:start}
+#team .tm-txt p{margin:0 0 1.15em!important;width:auto!important;max-width:none!important;font-size:clamp(.95rem,1.05vw,1.02rem)!important;line-height:1.7!important;color:#2c3563!important;text-align:justify!important;text-justify:inter-word;hyphens:none}
+#team .tm-txt p:last-child{margin-bottom:0!important}
+#team .tm-txt p.tm-line{display:block;text-align:left!important}
+#team .tm-pt{display:inline-block;margin-right:.35em;font-size:1.15em;line-height:1}
+#team .tm-txt a{color:#0035fe;font-weight:500;text-decoration:none}
+#team .tm-txt a:hover{text-decoration:underline;text-underline-offset:3px}
+#team .tm-photo{position:relative;margin:0;aspect-ratio:7/5;border-radius:16px;overflow:hidden;background:linear-gradient(135deg,#0b1240,#0035fe);box-shadow:0 26px 50px -30px rgba(5,9,32,.55)}
+#team .tm-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+#team .tm-dots{position:absolute;left:18px;top:0;width:270px;height:140px;pointer-events:none;z-index:0;
+  background:radial-gradient(circle,rgba(78,107,255,.2) 0 8px,transparent 9px) 0 0/30px 30px;
+  -webkit-mask-image:linear-gradient(135deg,#000 0,#000 38%,transparent 70%);mask-image:linear-gradient(135deg,#000 0,#000 38%,transparent 70%)}
+#team .tm-dots::after{content:"";position:absolute;left:120px;top:0;width:150px;height:140px;background:radial-gradient(circle,rgba(1,1,1,.07) 0 8px,transparent 9px) 0 0/30px 30px}
+#team .tm-head,#team .tm-txt,#team .tm-photo{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+#team .tm-txt{transition-delay:.08s}#team .tm-photo{transition-delay:.16s}
+.tm-ready #team:not(.tm-in) .tm-head,.tm-ready #team:not(.tm-in) .tm-txt,.tm-ready #team:not(.tm-in) .tm-photo{opacity:0;transform:translateY(22px)}
+body.b.eh #team .tm-eyebrow{color:#8fa3ff}
 body.b.eh #team .tm-h{color:#fff}
 body.b.eh #team .tm-txt p{color:#dfe3f1!important}
-body.b.eh #team .tm-links a{color:#8fa3ff}
-body.b.eh #team .tm-photo::before{background:linear-gradient(135deg,rgba(78,107,255,.3),rgba(0,53,254,.08))}
-@media(max-width:900px){#team .tm-wrap{grid-template-columns:minmax(0,1fr);gap:34px}#team .tm-photo{order:-1}#team .tm-photo::before{inset:12px -10px -12px 10px}}
-@media(prefers-reduced-motion:reduce){.tm-ready #team .tm-txt,.tm-ready #team .tm-photo{opacity:1!important;transform:none!important;transition:none}#stats .sp-stat,#stats .sp-stat::before{transition:none}}
+body.b.eh #team .tm-txt a{color:#8fa3ff}
+body.b.eh #team .tm-dots{background:radial-gradient(circle,rgba(143,163,255,.2) 0 8px,transparent 9px) 0 0/30px 30px}
+body.b.eh #team .tm-dots::after{background:radial-gradient(circle,rgba(255,255,255,.07) 0 8px,transparent 9px) 0 0/30px 30px}
+@media(max-width:900px){#team .tm-cols{grid-template-columns:minmax(0,1fr);gap:26px}#team .tm-photo{order:-1}#team .tm-dots{width:190px;height:100px;left:8px}#team .tm-dots::after{left:90px;width:100px;height:100px}}
+@media(max-width:560px){#team .tm-txt p{text-align:left!important;hyphens:none}}
+@media(prefers-reduced-motion:reduce){.tm-ready #team .tm-head,.tm-ready #team .tm-txt,.tm-ready #team .tm-photo{opacity:1!important;transform:none!important;transition:none}}
+
+/* ===================== BRAND PARTNERS: plain logo strip, scrolling left ===================== */
+#partners .bp-marquee{position:relative;margin:clamp(26px,3.4vw,46px) 0 0;padding:clamp(22px,2.8vw,38px) 0;background:#fff;border-top:1px solid rgba(0,53,254,.08);border-bottom:1px solid rgba(0,53,254,.08);overflow:hidden}
+#partners .bp-marquee::before,#partners .bp-marquee::after{content:"";position:absolute;top:0;bottom:0;width:clamp(36px,10vw,170px);z-index:2;pointer-events:none}
+#partners .bp-marquee::before{left:0;background:linear-gradient(90deg,#fff 8%,rgba(255,255,255,0))}
+#partners .bp-marquee::after{right:0;background:linear-gradient(270deg,#fff 8%,rgba(255,255,255,0))}
+#partners .bp-track{display:flex;align-items:center;justify-content:center;width:100%}
+#partners .bp-g{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:20px clamp(40px,6vw,92px);list-style:none;margin:0;padding:0}
+.js #partners .bp-track{justify-content:flex-start;width:max-content}
+.js #partners .bp-g{flex-wrap:nowrap;justify-content:flex-start;gap:0}
+.js #partners .bp-item{margin-right:clamp(44px,6vw,92px)}
+#partners .bp-item{flex:none;margin:0;padding:0;list-style:none}
+#partners .bp-item a{display:block;line-height:0;text-decoration:none}
+#partners .bp-item img{display:block;height:clamp(46px,5.4vw,78px);width:auto;max-width:none;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#partners .bp-item a:hover img,#partners .bp-item a:focus-visible img{transform:scale(1.08)}
+#partners .bp-item a:focus-visible{outline:2px solid #4e6bff;outline-offset:6px;border-radius:6px}
+#partners .bp-name{display:none;line-height:1.2;font-size:1.3rem;font-weight:800;letter-spacing:.12em;color:#0a2a8f}
+#partners .bp-item img:not([src]) ~ .bp-name{display:block}
+#partners .bp-item a:not(:has(img)) .bp-name{display:block}
+#partners .bp-track.run{animation:bpLeft var(--bp-dur,40s) linear infinite;will-change:transform}
+#partners .bp-marquee:hover .bp-track,#partners .bp-marquee:focus-within .bp-track{animation-play-state:paused}
+@keyframes bpLeft{to{transform:translateX(-50%)}}
+body.b.eh #partners .bp-marquee{background:#181c31;border-color:rgba(143,163,255,.16)}
+body.b.eh #partners .bp-marquee::before{background:linear-gradient(90deg,#181c31 8%,rgba(24,28,49,0))}
+body.b.eh #partners .bp-marquee::after{background:linear-gradient(270deg,#181c31 8%,rgba(24,28,49,0))}
+body.b.eh #partners .bp-item a{padding:10px 18px;border-radius:14px;background:#fff}
+body.b.eh #partners .bp-name{color:#0a2a8f}
+@media(prefers-reduced-motion:reduce){#partners .bp-track.run{animation:none}}
 </style>
 
 
@@ -1937,7 +1970,7 @@ body.b.eh #team .tm-photo::before{background:linear-gradient(135deg,rgba(78,107,
 </div>
 </section>
 <section id="stats" class="pj-soft-bg" aria-label="Systech at a glance"><div class="st-wrap"><div class="sp-stats"><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><div class="st-tx"><b>30+</b><span>Active projects</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><div class="st-tx"><b data-completed-count>103</b><span>Projects completed</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div class="st-tx"><b>24/7</b><span>Service center support</span></div></div></div></div></section>
-<section id="team" class="pj-soft-bg"><div class="tm-wrap"><div class="tm-txt"><span class="av-kick"><i></i>Our people</span><h2 class="tm-h">Meet the team behind every Systech project</h2><p>The people behind every Systech project plan, supply, install and support lighting, dimming, audio-visual and sound systems across the Philippines.</p><p>New team members learn from senior engineers and grow on real projects, so the same care goes into every installation, from first design to long after handover.</p><ul class="tm-links"><li><a href="About.html#ab-team"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>Meet our people and the teams that deliver each project</span></a></li><li><a href="#completed"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i><span>See the projects we have delivered</span></a></li></ul></div><figure class="tm-photo"><img src="team_systech.jpg" alt="The Systech Lighting &amp; Controls, Inc. team" loading="lazy" decoding="async" onerror="this.remove()"><figcaption class="tm-plate"><b>The Systech team</b><span>Systech Lighting &amp; Controls, Inc.</span></figcaption></figure></div></section>
+<section id="team" class="pj-soft-bg"><i class="tm-dots" aria-hidden="true"></i><div class="tm-wrap"><header class="tm-head"><span class="tm-eyebrow">Our Team</span><h2 class="tm-h">Meet the team behind every Systech project</h2></header><div class="tm-cols"><div class="tm-txt"><p>The people behind every Systech project plan, supply, install and support lighting, dimming, audio-visual and sound systems across the Philippines.</p><p>New team members learn from senior engineers and grow on real projects, so the same care goes into every installation, from first design to long after handover.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Meet the people and teams behind every project on our <a href="About.html#ab-team">About page</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> See the work we have delivered in our <a href="#completed">completed projects</a>.</p></div><figure class="tm-photo"><img src="team_systech.jpg" alt="The Systech Lighting &amp; Controls, Inc. team" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></figure></div></div></section>
 <section id="progress" class="pg pj vp mr oj wp nr pj-soft-bg">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e6bff"/><stop offset="1" stop-color="#0035fe"/></linearGradient></defs></svg>
@@ -2115,7 +2148,7 @@ window.CC_INFO = window.CC_INFO || {
 <section id="partners" class="pg pj vp mr oj wp nr aw-section pj-soft-bg">
 
 <div x-data="{ sectionTitle: `Our Brand Partners`, sectionTitleText: `World-class audiovisual, lightings, dimming systems and automation brands behind the systems we design, integrate, and install.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
-<div class="aw-carousel" aria-roledescription="carousel" aria-label="Our brand partners"><button class="aw-arrow aw-prev" aria-label="Previous partner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><ul class="aw-stage"><li class="aw-slide"><div class="aw-card" data-site="https://www.crestron.com"><span class="aw-photo"><img src="CRESTRON.jpeg" data-remote="http://www.systechlc.com/img/crestron.jpeg" alt="Crestron logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">CRESTRON</span></span><span class="aw-issuer">System Automation</span><span class="aw-name">CRESTRON</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.extron.com"><span class="aw-photo"><img src="EXTRON.jpeg" data-remote="http://www.systechlc.com/img/extron.jpeg" alt="Extron logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">EXTRON</span></span><span class="aw-issuer">System Automation</span><span class="aw-name">EXTRON</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.kramerav.com"><span class="aw-photo"><img src="KRAMER.jpeg" data-remote="http://www.systechlc.com/img/kremer.jpeg" alt="Kramer logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">KRAMER</span></span><span class="aw-issuer">System Automation</span><span class="aw-name">KRAMER</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.panasonic.com"><span class="aw-photo"><img src="PANASONIC.jpeg" data-remote="http://www.systechlc.com/img/panasonic.jpeg" alt="Panasonic logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">PANASONIC</span></span><span class="aw-issuer">Broadcast and Professional AV</span><span class="aw-name">PANASONIC</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.epson.com"><span class="aw-photo"><img src="EPSON.png" data-remote="http://www.systechlc.com/img/epson.png" alt="Epson logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">EPSON</span></span><span class="aw-issuer">Projection and Professional AV</span><span class="aw-name">EPSON</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.draperinc.com"><span class="aw-photo"><img src="DRAPER.jpeg" data-remote="http://www.systechlc.com/img/draper.jpeg" alt="Draper logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">DRAPER</span></span><span class="aw-issuer">Projection Screen</span><span class="aw-name">DRAPER</span></div></li><li class="aw-slide"><div class="aw-card" data-site="https://www.grandviewscreen.com"><span class="aw-photo"><img src="GRANDVIEW.jpg" data-remote="http://www.systechlc.com/img/GV.jpg" alt="Grandview logo" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="aw-fallback">GRANDVIEW</span></span><span class="aw-issuer">Projection Screen</span><span class="aw-name">GRANDVIEW</span></div></li></ul><button class="aw-arrow aw-next" aria-label="Next partner"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="aw-dots"><button class="aw-dot" aria-label="Show partner 1"></button><button class="aw-dot" aria-label="Show partner 2"></button><button class="aw-dot" aria-label="Show partner 3"></button><button class="aw-dot" aria-label="Show partner 4"></button><button class="aw-dot" aria-label="Show partner 5"></button><button class="aw-dot" aria-label="Show partner 6"></button><button class="aw-dot" aria-label="Show partner 7"></button></div></div>
+<div class="bp-marquee" role="region" aria-label="Our brand partners"><div class="bp-track"><ul class="bp-g"><li class="bp-item"><a href="https://www.crestron.com" target="_blank" rel="noopener" aria-label="Crestron, System Automation (opens the brand website)"><img src="CRESTRON.jpeg" data-remote="http://www.systechlc.com/img/crestron.jpeg" alt="Crestron logo" width="181" height="75" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">CRESTRON</span></a></li><li class="bp-item"><a href="https://www.extron.com" target="_blank" rel="noopener" aria-label="Extron, System Automation (opens the brand website)"><img src="EXTRON.jpeg" data-remote="http://www.systechlc.com/img/extron.jpeg" alt="Extron logo" width="181" height="75" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">EXTRON</span></a></li><li class="bp-item"><a href="https://www.kramerav.com" target="_blank" rel="noopener" aria-label="Kramer, System Automation (opens the brand website)"><img src="KRAMER.jpeg" data-remote="http://www.systechlc.com/img/kremer.jpeg" alt="Kramer logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">KRAMER</span></a></li><li class="bp-item"><a href="https://www.panasonic.com" target="_blank" rel="noopener" aria-label="Panasonic, Broadcast and Professional AV (opens the brand website)"><img src="PANASONIC.jpeg" data-remote="http://www.systechlc.com/img/panasonic.jpeg" alt="Panasonic logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">PANASONIC</span></a></li><li class="bp-item"><a href="https://www.epson.com" target="_blank" rel="noopener" aria-label="Epson, Projection and Professional AV (opens the brand website)"><img src="EPSON.png" data-remote="http://www.systechlc.com/img/epson.png" alt="Epson logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">EPSON</span></a></li><li class="bp-item"><a href="https://www.draperinc.com" target="_blank" rel="noopener" aria-label="Draper, Projection Screen (opens the brand website)"><img src="DRAPER.jpeg" data-remote="http://www.systechlc.com/img/draper.jpeg" alt="Draper logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">DRAPER</span></a></li><li class="bp-item"><a href="https://www.grandviewscreen.com" target="_blank" rel="noopener" aria-label="Grandview, Projection Screen (opens the brand website)"><img src="GRANDVIEW.jpg" data-remote="http://www.systechlc.com/img/GV.jpg" alt="Grandview logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">GRANDVIEW</span></a></li></ul></div></div>
 </section>
     <!-- SECTION: Contact -->
 <section id="support" class="i pg fh rm ji gp uq">
@@ -2296,7 +2329,6 @@ document.addEventListener('keydown',function(e){var c=e.target;if(c&&c.classList
 })();
 
 </script>
-<div class="aw-modal" id="awModal" hidden role="dialog" aria-modal="true" aria-labelledby="awMTitle"><div class="aw-m-panel"><button class="aw-m-close" aria-label="Close">&times;</button><div class="aw-m-img"><img alt=""></div><div class="aw-m-text"><span id="awMIssuer"></span><h3 id="awMTitle"></h3><a id="awMLink" class="aw-m-link" target="_blank" rel="noopener" hidden></a></div></div></div>
 <script>
 (function(){
   var hd=document.querySelector('header'),bar=document.querySelector('.pj-progress i'),last=0,tick=false;
@@ -2307,42 +2339,6 @@ document.addEventListener('keydown',function(e){var c=e.target;if(c&&c.classList
     last=y;tick=false;
   }
   addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
-  /* awards carousel */
-  var stg=document.querySelector('.aw-stage');if(!stg)return;
-  var sl=[].slice.call(stg.querySelectorAll('.aw-slide')),dots=[].slice.call(document.querySelectorAll('.aw-dot')),n=sl.length,cur=0,paused=false,
-      reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches,
-      md=document.getElementById('awModal'),mi=md.querySelector('img'),opener=null;
-  sl.forEach(function(s){var im=s.querySelector('img');if(im&&im.complete&&!im.naturalWidth)window.pjImg(im)});
-  function render(){
-    sl.forEach(function(s,i){var o=((i-cur)%n+n)%n;if(o>n/2)o-=n;var a=Math.abs(o);
-      s.style.setProperty('--o',o);s.style.setProperty('--d',Math.min(a,3));s.style.zIndex=10-a;
-      s.classList.toggle('is-active',o===0);s.classList.toggle('is-far',a>2);s.tabIndex=o===0?0:-1;s.setAttribute('aria-hidden',o===0?'false':'true')});
-    dots.forEach(function(d,i){d.classList.toggle('on',i===cur)});
-  }
-  function go(k){cur=((k%n)+n)%n;render()}
-  function open(){var s=sl[cur],im=s.querySelector('img');opener=s;
-    mi.hidden=!im||!im.complete||!im.naturalWidth;if(!mi.hidden)mi.src=im.src;
-    document.getElementById('awMIssuer').textContent=s.querySelector('.aw-issuer').textContent;
-    md.querySelector('.aw-m-panel').classList.toggle('no-img',mi.hidden);
-    var site=s.querySelector('.aw-card').dataset.site,lk=document.getElementById('awMLink');
-    if(site){lk.href=site;lk.textContent='Visit '+site.replace(/^https?:\/\/(www\.)?/,'')+' \u2197';lk.hidden=false}else lk.hidden=true;
-    document.getElementById('awMTitle').textContent=s.querySelector('.aw-name').textContent;
-    md.hidden=false;paused=true;document.body.style.overflow='hidden';md.querySelector('.aw-m-close').focus()}
-  function close(){md.hidden=true;paused=false;document.body.style.overflow='';if(opener)opener.focus()}
-  sl.forEach(function(s,i){s.addEventListener('click',function(){i===cur?open():go(i)});
-    s.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})});
-  document.querySelector('.aw-prev').addEventListener('click',function(){go(cur-1)});
-  document.querySelector('.aw-next').addEventListener('click',function(){go(cur+1)});
-  dots.forEach(function(d,i){d.addEventListener('click',function(){go(i)})});
-  md.addEventListener('click',function(e){if(e.target===md||e.target.closest('.aw-m-close'))close()});
-  addEventListener('keydown',function(e){if(!md.hidden){if(e.key==='Escape')close();return}
-    var r=stg.getBoundingClientRect();if(r.top<innerHeight&&r.bottom>0){if(e.key==='ArrowLeft')go(cur-1);if(e.key==='ArrowRight')go(cur+1)}});
-  var sx=null;stg.addEventListener('pointerdown',function(e){sx=e.clientX});
-  stg.addEventListener('pointerup',function(e){if(sx!==null&&Math.abs(e.clientX-sx)>45){go(cur+(e.clientX<sx?1:-1));stg.dataset.sw=1;setTimeout(function(){delete stg.dataset.sw},50)}sx=null});
-  stg.addEventListener('click',function(e){if(stg.dataset.sw)e.stopPropagation()},true);
-  var car=document.querySelector('.aw-carousel');car.addEventListener('mouseenter',function(){paused=true});car.addEventListener('mouseleave',function(){paused=!md.hidden});
-  if(!reduce)setInterval(function(){if(!paused&&!document.hidden)go(cur+1)},4500);
-  render();
 })();
 </script>
 <script src="cc-config.js"></script>
@@ -2724,6 +2720,30 @@ document.addEventListener('click',function(e){
     if(team){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){team.classList.add('tm-in');io2.disconnect()}})},{threshold:.2});io2.observe(team)}
   }
   init(); /* the sections above are already parsed, so no need to wait for the page to finish loading */
+})();
+</script>
+<script>
+/* Brand Partners: logos scroll to the left in a seamless loop; pauses on hover/focus */
+(function(){
+  var m=document.querySelector('#partners .bp-marquee');if(!m)return;
+  var track=m.querySelector('.bp-track'),first=track.querySelector('.bp-g');if(!first)return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  var orig=first.innerHTML,n=first.children.length,lastW=0,tm;
+  function hide(ul,from){[].slice.call(ul.children).forEach(function(li,i){if(i>=from){li.setAttribute('aria-hidden','true');var a=li.querySelector('a');if(a)a.tabIndex=-1}})}
+  function build(){
+    track.classList.remove('run');track.innerHTML='<ul class="bp-g">'+orig+'</ul>';
+    var g=track.firstElementChild,w=g.getBoundingClientRect().width,vw=m.clientWidth;lastW=vw;
+    if(!w||!vw)return;
+    var rep=Math.max(1,Math.ceil(vw/w)),html=orig,i;for(i=1;i<rep;i++)html+=orig;
+    g.innerHTML=html;hide(g,n);
+    var g2=g.cloneNode(true);g2.setAttribute('aria-hidden','true');[].slice.call(g2.querySelectorAll('a')).forEach(function(a){a.tabIndex=-1});
+    track.appendChild(g2);
+    var gw=g.getBoundingClientRect().width;
+    track.style.setProperty('--bp-dur',Math.max(18,gw/55).toFixed(1)+'s');
+    track.classList.add('run');
+  }
+  build();
+  window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(function(){if(Math.abs(m.clientWidth-lastW)>40)build()},250)});
 })();
 </script>
 <div id="pgModal" hidden role="dialog" aria-modal="true" aria-labelledby="pgTitle" aria-hidden="true">

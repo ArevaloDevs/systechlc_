@@ -1638,6 +1638,50 @@ body.b.eh #services .sv-card:hover .sv-go{background:#4e6bff;color:#fff}
 /* touch screens: arrow button always visible on the photo */
 @media(hover:none){#services .sv-overlay{background:linear-gradient(to top,rgba(4,10,40,.55),transparent 45%)}}
 @media(prefers-reduced-motion:reduce){#features-section .feature-card,#features-section .card-full-desc,#features-section .card-full-desc p,#services .sv-card{transition:none}.js #features-section .feature-card.sp-in:hover,#services .sv-card:hover{transform:none}}
+
+/* ===================== SERVICES — expanding panels (desktop with a mouse) =====================
+   Four panels side by side. Hover (or Tab to) one and it opens wide, fills with its colour and
+   shows the description; the other three narrow down. Touch screens and small windows keep the
+   stacked cards above. */
+#services .sv-card:nth-child(1){--ac:#4e6bff;--ac-ink:#ffffff}
+#services .sv-card:nth-child(2){--ac:#ffc83d;--ac-ink:#1c1500}
+#services .sv-card:nth-child(3){--ac:#35c7ea;--ac-ink:#04222c}
+#services .sv-card:nth-child(4){--ac:#ff9f45;--ac-ink:#2b1500}
+/* the whole card is one big link (works at every size) */
+#services .sv-more::after{content:"";position:absolute;inset:0;z-index:5}
+#services .sv-card:has(.sv-more:focus-visible){outline:3px solid var(--ac);outline-offset:3px}
+#services .sv-more:focus-visible{outline:none}
+
+@media(min-width:1024px) and (hover:hover){
+  #services .sv-grid{display:flex;gap:12px;height:clamp(460px,60vh,560px);align-items:stretch;grid-template-columns:none}
+  #services .sv-card{--sv-ink:#0a0f2c;--sv-bg:#edf0fb;flex:1 1 0;min-width:0;display:flex;flex-direction:column;grid-row:auto;grid-template-rows:none;border-radius:20px;cursor:pointer;transition:flex-grow .75s cubic-bezier(.22,.8,.2,1),border-color .5s,box-shadow .5s}
+  body.b.eh #services .sv-card{--sv-ink:#ffffff;--sv-bg:#20264a}
+  #services .sv-card:hover,#services .sv-card:focus-within{flex-grow:2.5;transform:none;border-color:var(--ac);box-shadow:0 34px 60px -30px var(--ac);--sv-ink:var(--ac-ink);--sv-bg:var(--ac)}
+  body.b.eh #services .sv-card:hover,body.b.eh #services .sv-card:focus-within{--sv-ink:var(--ac-ink);--sv-bg:var(--ac)}
+
+  /* photo grows when its panel opens */
+  #services .sv-media{flex:0 0 50%;aspect-ratio:auto;transition:flex-basis .75s cubic-bezier(.22,.8,.2,1)}
+  #services .sv-card:hover .sv-media,#services .sv-card:focus-within .sv-media{flex-basis:60%}
+  #services .sv-overlay{display:none}
+
+  /* text block */
+  #services .sv-body{display:flex;flex-direction:column;flex:1;min-height:0;padding:22px 22px 20px;background:var(--sv-bg);transition:background-color .6s}
+  #services .sv-body h3{display:block;margin:0;min-height:0;font-size:clamp(1.05rem,1.55vw,1.85rem);font-weight:600;line-height:1.15;letter-spacing:-.01em;overflow-wrap:anywhere}
+  #services .sv-body h3::after{content:"\2192";display:inline-block;width:auto;height:auto;margin:0 0 0 .4em;background:none;border-radius:0;opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .6s cubic-bezier(.22,.8,.2,1)}
+  #services .sv-card:hover .sv-body h3::after,#services .sv-card:focus-within .sv-body h3::after{width:auto;opacity:1;transform:none;transition-delay:.15s}
+  #services .sv-body p{margin:0;max-height:0;opacity:0;overflow:hidden;transform:translateY(10px);font-size:clamp(.9rem,1.05vw,1.05rem);line-height:1.6;transition:max-height .6s ease,opacity .35s,transform .6s cubic-bezier(.22,.8,.2,1),margin .6s}
+  #services .sv-card:hover .sv-body p,#services .sv-card:focus-within .sv-body p{max-height:11em;margin-top:14px;opacity:1;transform:none;transition-delay:.18s,.22s,.22s,.18s}
+  #services .sv-more{margin:auto 0 0;align-self:stretch;padding-top:14px;opacity:0;visibility:hidden;border-top:1px solid color-mix(in srgb,var(--sv-ink) 28%,transparent);transition:opacity .4s,visibility 0s .4s}
+  #services .sv-card:hover .sv-more,#services .sv-card:focus-within .sv-more{opacity:1;visibility:visible;transition:opacity .45s .3s,visibility 0s}
+  body.b.eh #services .sv-body h3::after{background:none}
+  html body #services .sv-grid .sv-card .sv-body :is(h3,p,.sv-more){color:var(--sv-ink)}
+  #services .sv-go{background:color-mix(in srgb,var(--sv-ink) 16%,transparent);color:var(--sv-ink)}
+  #services .sv-card:hover .sv-go,#services .sv-card:focus-within .sv-go{background:var(--sv-ink);color:var(--ac);transform:translateX(4px)}
+  body.b.eh #services .sv-go{background:color-mix(in srgb,var(--sv-ink) 16%,transparent)}
+  body.b.eh #services .sv-card:hover .sv-go,body.b.eh #services .sv-card:focus-within .sv-go{background:var(--sv-ink);color:var(--ac)}
+  body.b.eh #services .sv-more{border-top-color:color-mix(in srgb,var(--sv-ink) 28%,transparent)}
+}
+@media(prefers-reduced-motion:reduce){#services .sv-card,#services .sv-media,#services .sv-body,#services .sv-body p,#services .sv-body h3::after,#services .sv-more{transition:none!important}}
 </style>
 
 <main>
@@ -1756,8 +1800,8 @@ body.b.eh #services .sv-card:hover .sv-go{background:#4e6bff;color:#fff}
 
 <div x-data="{ sectionTitle: `We Offer The Best Quality Service for You`, sectionTitleText: `Discover our specialized solutions engineered to meet your exact lighting, dimming, and audiovisual needs.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
 <div class="sv-grid">
-<article class="sv-card" style="--i:0"><a class="sv-media" href="Audiovisual.html" aria-label="Explore Audiovisual"><img src="audiovisual.jpg" alt="Audiovisual" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Audiovisual<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>AUDIOVISUAL</h3><p>Integrated high-performance sound reinforcement, video display systems, and acoustic solutions designed for seamless immersive experiences.</p><a class="sv-more" href="Audiovisual.html" aria-label="Explore AUDIOVISUAL"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
-<article class="sv-card" style="--i:1"><a class="sv-media" href="Lightings.html" aria-label="Explore Lightings"><img src="lightings.jpg" alt="Lightings" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Lightings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>LIGHTINGS</h3><p>Architectural lighting, facade illumination, and dynamic fixture designs tailored to enhance aesthetics and operational efficiency.</p><a class="sv-more" href="Lightings.html" aria-label="Explore LIGHTINGS"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+<article class="sv-card" style="--i:0"><a class="sv-media" href="Audiovisual.html" aria-label="Explore Audiovisual"><img src="audiovisual.jpg" alt="Audiovisual" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Audiovisual<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Audiovisual</h3><p>Integrated high-performance sound reinforcement, video display systems, and acoustic solutions designed for seamless immersive experiences.</p><a class="sv-more" href="Audiovisual.html" aria-label="Explore Audiovisual"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
+<article class="sv-card" style="--i:1"><a class="sv-media" href="Lightings.html" aria-label="Explore Lightings"><img src="lightings.jpg" alt="Lightings" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Lightings<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Lightings</h3><p>Architectural lighting, facade illumination, and dynamic fixture designs tailored to enhance aesthetics and operational efficiency.</p><a class="sv-more" href="Lightings.html" aria-label="Explore Lightings"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
 <article class="sv-card" style="--i:2"><a class="sv-media" href="Dimmings.html" tabindex="-1" aria-hidden="true"><img src="dimming-system.jpg" alt="Dimming System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Dimming Systems and GRMS<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Dimming Systems and GRMS</h3><p>Advanced lighting control, automated dimming, and scene management software built for complete space adaptability and energy savings.</p><a class="sv-more" href="Dimmings.html" aria-label="Explore Dimming Systems and GRMS"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
 <article class="sv-card" style="--i:3"><a class="sv-media" href="Solar.html" tabindex="-1" aria-hidden="true"><img src="newport-solar.jpg" alt="Solar Power System" loading="lazy" decoding="async" onerror="this.remove()"><span class="sv-overlay"><span class="sv-cta">Explore Solar Power System<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><div class="sv-body"><span class="sv-num"></span><h3>Solar Power System</h3><p>Solar power systems from leading manufacturers for homes, hotels and commercial properties, planned, installed and supported by one team.</p><a class="sv-more" href="Solar.html" aria-label="Explore Solar Power System"><span>Learn more</span><i class="sv-go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></i></a></div></article>
 </div>

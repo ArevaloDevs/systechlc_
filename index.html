@@ -1814,7 +1814,7 @@ body.b.eh #stats .sp-stat span{color:#dfe3f1}
 #team .tm-plate span{font-size:.78rem;opacity:.85}
 #team .tm-txt,#team .tm-photo{transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
 #team .tm-photo{transition-delay:.12s}
-.tm-ready #team:not(.in) .tm-txt,.tm-ready #team:not(.in) .tm-photo{opacity:0;transform:translateY(22px)}
+.tm-ready #team:not(.tm-in) .tm-txt,.tm-ready #team:not(.tm-in) .tm-photo{opacity:0;transform:translateY(22px)}
 body.b.eh #team .tm-h{color:#fff}
 body.b.eh #team .tm-txt p{color:#dfe3f1!important}
 body.b.eh #team .tm-links a{color:#8fa3ff}
@@ -2715,13 +2715,13 @@ document.addEventListener('click',function(e){
     function go(el){
       el.classList.add('on');var b=el.querySelector('b');if(b&&!reduce)count(b);
     }
-    if(!('IntersectionObserver' in window)||reduce){stats.forEach(function(el){el.classList.add('on')});if(team)team.classList.add('in');return}
+    if(!('IntersectionObserver' in window)||reduce){stats.forEach(function(el){el.classList.add('on')});if(team)team.classList.add('tm-in');return}
     if(team){document.documentElement.classList.add('tm-ready');
-      window.addEventListener('load',function(){setTimeout(function(){team.classList.add('in')},2500)})}
+      window.addEventListener('load',function(){setTimeout(function(){team.classList.add('tm-in')},2500)})}
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){
       var i=stats.indexOf(e.target);setTimeout(function(){go(e.target)},i*140);io.unobserve(e.target)}})},{threshold:.45});
     stats.forEach(function(el){io.observe(el)});
-    if(team){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){team.classList.add('in');io2.disconnect()}})},{threshold:.2});io2.observe(team)}
+    if(team){var io2=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){team.classList.add('tm-in');io2.disconnect()}})},{threshold:.2});io2.observe(team)}
   }
   init(); /* the sections above are already parsed, so no need to wait for the page to finish loading */
 })();

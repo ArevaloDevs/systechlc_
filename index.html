@@ -982,7 +982,7 @@ html.ab-js .ab-panel.on{display:flex}
 @media(max-width:900px){.ab-svcs{grid-template-columns:1fr 1fr}}
 @media(max-width:560px){.ab-svcs{grid-template-columns:1fr}.ab-svc{padding-right:0}.ab-tabs{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none}.ab-tab{flex:none}}
 </style>
-<style id="fb-css">#av-hero{padding-top:clamp(140px,17.5vh,175px)!important}@media(max-width:900px){#av-hero{padding-top:clamp(122px,15vh,140px)!important}}
+<style id="fb-css">
 /* ===== Feedback layer (Dec 2026): one clean colour scheme, no gray body text, no gradient text ===== */
 .av-grad{background:none!important;-webkit-background-clip:border-box!important;background-clip:border-box!important;-webkit-text-fill-color:currentColor!important;color:#0035fe!important;animation:none!important}
 body.b.eh .av-grad{color:#8fa3ff!important}
@@ -991,6 +991,51 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
 .ix-chip{font-size:1rem!important;padding:10px 20px 10px 10px!important}
 .ix-chip .ix-ic{width:36px!important;height:36px!important}
 @media(max-width:900px){.ix-chip{font-size:.8rem!important;padding:7px 14px 7px 7px!important}.ix-chip .ix-ic{width:26px!important;height:26px!important}}
+</style>
+<style id="hf-css">
+/* Full-screen hero: photos fade in and out behind the headline */
+:root{--hdr:112px}
+html body main>section#av-hero.hf-hero{position:relative;isolation:isolate;overflow:hidden;display:flex;align-items:center;box-sizing:border-box;min-height:100vh!important;min-height:100svh!important;padding:var(--hdr) 0 clamp(72px,10vh,104px)!important;background:none!important}
+#av-hero.hf-hero::before,#av-hero.hf-hero::after{display:none!important}
+#av-hero .hf-stage{position:absolute;left:0;right:0;top:var(--hdr);bottom:0;z-index:-1;overflow:hidden;background:linear-gradient(135deg,#0b1240,#10236b)}
+#av-hero .hf-slide{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;opacity:0;transition:opacity 1.4s ease;will-change:opacity,transform}
+#av-hero .hf-slide.on{opacity:1}
+#av-hero .hf-slide.on,#av-hero .hf-slide.out{animation:hfZoom 10s linear forwards}
+@keyframes hfZoom{from{transform:scale(1)}to{transform:scale(1.08)}}
+#av-hero.is-paused .hf-slide{animation-play-state:paused}
+#av-hero .hf-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,9,32,.86) 0%,rgba(5,9,32,.6) 46%,rgba(5,9,32,.2) 100%),linear-gradient(0deg,rgba(5,9,32,.65),transparent 40%)}
+#av-hero .hf-content{position:static;width:100%;max-width:1320px;margin:0 auto;padding:0 24px}
+#av-hero .hf-content .ix-in{max-width:720px}
+#av-hero h1{color:#fff!important;text-shadow:0 2px 26px rgba(0,0,0,.4)}
+#av-hero .av-grad,body.b.eh #av-hero .av-grad{color:#a9bcff!important;-webkit-text-fill-color:currentColor!important}
+#av-hero .hf-content p{color:rgba(255,255,255,.92)!important;text-shadow:0 1px 14px rgba(0,0,0,.45)}
+#av-hero .av-btn.ghost,body.b.eh #av-hero .av-btn.ghost{color:#fff!important;background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+#av-hero .av-btn.ghost:hover{background:rgba(255,255,255,.18)}
+.hf-chips{position:absolute;right:max(24px,calc((100% - 1320px) / 2 + 24px));top:calc(var(--hdr) + clamp(24px,5vh,56px));display:flex;flex-direction:column;align-items:flex-end;gap:14px;z-index:2}
+.hf-chips>*{animation:ixUp .9s var(--pj-ease,ease) both;animation-delay:calc(.45s + var(--i,0) * 110ms)}
+.hf-chip{display:inline-flex;align-items:center;gap:12px;padding:8px 22px 8px 8px;border:1px solid rgba(255,255,255,.26);border-radius:99px;background:rgba(8,13,42,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#fff!important;font:700 1.02rem/1.15 inherit;font-family:inherit;text-decoration:none;text-align:left;cursor:pointer;box-shadow:0 14px 34px -14px rgba(0,0,0,.65);transition:transform .25s,background .25s,border-color .25s}
+.hf-chip:hover{background:rgba(0,53,254,.6);border-color:rgba(255,255,255,.55);transform:translateX(-4px)}
+.hf-chip:focus-visible,.hf-pp:focus-visible,.hf-dots button:focus-visible,.hf-cap a:focus-visible{outline:3px solid #f2b705;outline-offset:3px}
+.hf-ic{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:50%;background:linear-gradient(135deg,#4e6bff,#0035fe)}
+.hf-ic svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hf-chip small{display:block;margin-top:2px;font-size:.68rem;font-weight:600;opacity:.85}
+.hf-chip[aria-pressed=true]{background:rgba(0,53,254,.65);border-color:rgba(255,255,255,.6)}
+.hf-bar{position:absolute;left:0;right:0;bottom:clamp(16px,3vh,28px);z-index:2}
+.hf-bar-in{display:flex;align-items:center;gap:16px;max-width:1320px;margin:0 auto;padding:0 24px;color:#fff}
+.hf-pp{display:grid;place-items:center;flex:none;width:40px;height:40px;padding:0;border:1.5px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(8,13,42,.5);color:#fff;cursor:pointer}
+.hf-pp svg{width:16px;height:16px;fill:currentColor}
+.hf-pp .i-play,.hf-pp[data-paused=true] .i-pause{display:none}.hf-pp[data-paused=true] .i-play{display:block}
+.hf-cap{min-width:0}
+.hf-cap small{display:block;font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;opacity:.8}
+.hf-cap a{color:#fff;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.45)}
+.hf-count{font-size:.85rem;font-weight:600;opacity:.85;font-variant-numeric:tabular-nums}
+.hf-dots{display:flex;align-items:center}
+.hf-dots button{box-sizing:content-box;width:8px;height:8px;padding:8px 3px;border:0;border-radius:99px;background:rgba(255,255,255,.45);background-clip:content-box;cursor:pointer;transition:width .35s,background-color .35s}
+.hf-dots button[aria-current=true]{width:26px;background-color:#fff}
+html.nv-m .hf-bar{bottom:calc(88px + env(safe-area-inset-bottom))}html.nv-m body main>section#av-hero.hf-hero{padding-bottom:calc(168px + env(safe-area-inset-bottom))!important}
+@media(max-width:1099px),(max-height:640px){.hf-chips{display:none}}
+@media(max-width:760px){.hf-dots{display:none}#av-hero .hf-shade{background:linear-gradient(0deg,rgba(5,9,32,.82),rgba(5,9,32,.5) 60%,rgba(5,9,32,.62))}}
+@media(prefers-reduced-motion:reduce){#av-hero .hf-slide.on,#av-hero .hf-slide.out{animation:none}.hf-chips>*{animation:none}}
 </style>
 </head>
 <body x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
@@ -1489,22 +1534,41 @@ body.b.eh .pj-soft-bg::before,body.b.eh .pj-clear::before,body.b.eh #support::be
 #support::before{background:radial-gradient(45% 55% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 55% at 0% 100%,rgba(255,110,170,.15),transparent 70%)}
 </style>
 <main>
-<section id="av-hero" class="av-sec pj-soft-bg">
-  <div class="av-wrap av-hero-grid">
+<section id="av-hero" class="hf-hero" aria-roledescription="carousel" aria-label="Featured completed projects">
+  <div class="hf-stage" aria-hidden="false">
+    <img class="hf-slide on" src="S.SOLAIR.jpg" fetchpriority="high" data-name="Solaire North Resort &amp; Casino" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.SAMAL.jpeg" data-name="Samal Shores Hotel &amp; Resort" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.SHANG.png" data-name="Shang Residences at Wack-Wack" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.COPETON.jpg" data-name="Copeton Baysuites" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.AURELIA.jpg" data-name="Aurelia Residences" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.LAYA.jpg" data-name="LAYA Sales Gallery" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.GATEWAY.jpg" data-name="Gateway Mall 2 &amp; IBIS Hotel" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.LANSON.jpg" data-name="Lanson Place" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.NEWPORT.jpg" data-name="Newport Performing Arts Theater" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.ROCKWELL.jpg" data-name="Rockwell Performing Arts Theater" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.PANGLAO.jpg" data-name="South Palms Resort Panglao" alt="" aria-hidden="true" decoding="async">
+    <img class="hf-slide" data-src="S.MARCOS.jpg" data-name="FEM Memorial Stadium" alt="" aria-hidden="true" decoding="async">
+    <div class="hf-shade" aria-hidden="true"></div>
+  </div>
+  <div class="av-wrap hf-content">
     <div class="ix-in">
       <h1 style="--i:1">We make you appreciate Light and Sounds through <span class="av-grad">SYSTECH EXPERTISE</span></h1>
       <p style="--i:2">Systech Lighting &amp; Controls Inc. is a lighting, dimming, audio visual and sound system company that primarily focuses on project planning, installation, technical support services and system design development.</p>
       <div class="av-cta" style="--i:3"><a class="av-btn" href="CONTACT.html#av-form">Inquire now</a><a class="av-btn ghost" href="tel:+63283749938">Call us +632-8374-9938</a></div>
     </div>
-    <div class="ix-stage" id="ixStage" role="region" aria-label="Completed projects">
-      <div class="ix-rail"></div>
-      <div class="ix-ray" style="--x:20%;--w:30cqw;--h:46cqw;--r:-13deg;--sw:7s;--dl:-1s;--lc:#ffd27a"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf20" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf20)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:50%;--w:30cqw;--h:40cqw;--r:0deg;--sw:8.5s;--dl:-4s;--lc:#8fb4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf50" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf50)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div><div class="ix-ray" style="--x:80%;--w:30cqw;--h:46cqw;--r:13deg;--sw:6.5s;--dl:-2.5s;--lc:#c7a4ff"><svg class="ix-fix" viewBox="0 0 40 56" aria-hidden="true"><defs><linearGradient id="ixf80" x1="0" x2="1"><stop offset="0" stop-color="#8d97e6"/><stop offset=".5" stop-color="#2a3077"/><stop offset="1" stop-color="#121642"/></linearGradient></defs><rect x="19" y="0" width="2" height="9" fill="#5b64b4"/><rect x="11" y="8" width="18" height="6" rx="2" fill="#39408a"/><path d="M9 15h22l2 24q0 3-3 3H10q-3 0-3-3z" fill="url(#ixf80)"/><rect x="9" y="22" width="22" height="1.5" fill="rgba(255,255,255,.2)"/><ellipse class="lens" cx="20" cy="42" rx="11" ry="3.4"/></svg><span class="ix-beam"><i></i></span></div>
-      <div class="ix-floor"></div>
-      <div class="ix-win"><div class="ix-clip"><div class="ix-track" id="ixTrack"><a class="ix-card" href="#completed" tabindex="-1" aria-label="Solaire North Resort &amp; Casino - view completed projects"><img src="S.SOLAIR.jpg" alt="Solaire North Resort &amp; Casino" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Samal Shores Hotel &amp; Resort - view completed projects"><img src="S.SAMAL.jpeg" alt="Samal Shores Hotel &amp; Resort" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Shang Residences at Wack-Wack - view completed projects"><img src="S.SHANG.png" alt="Shang Residences at Wack-Wack" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Copeton Baysuites - view completed projects"><img src="S.COPETON.jpg" alt="Copeton Baysuites" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Aurelia Residences - view completed projects"><img src="S.AURELIA.jpg" alt="Aurelia Residences" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="LAYA Sales Gallery - view completed projects"><img src="S.LAYA.jpg" alt="LAYA Sales Gallery" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Gateway Mall 2 &amp; IBIS Hotel - view completed projects"><img src="S.GATEWAY.jpg" alt="Gateway Mall 2 &amp; IBIS Hotel" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Lanson Place - view completed projects"><img src="S.LANSON.jpg" alt="Lanson Place" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Newport Performing Arts Theater - view completed projects"><img src="S.NEWPORT.jpg" alt="Newport Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="Rockwell Performing Arts Theater - view completed projects"><img src="S.ROCKWELL.jpg" alt="Rockwell Performing Arts Theater" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="South Palms Resort Panglao - view completed projects"><img src="S.PANGLAO.jpg" alt="South Palms Resort Panglao" decoding="async" onerror="this.remove()"></a><a class="ix-card" href="#completed" tabindex="-1" aria-label="FEM Memorial Stadium - view completed projects"><img src="S.MARCOS.jpg" alt="FEM Memorial Stadium" decoding="async" onerror="this.remove()"></a></div><div class="ix-eq" id="ixEq" aria-hidden="true"></div><div class="ix-sheen" aria-hidden="true"></div></div></div>
-      <div class="ix-chip c1"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b>Lighting</div>
-      <div class="ix-chip c2"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></b>Dimming<span class="ix-dim"><i></i></span><em id="ixPct">0%</em></div>
-      <div class="ix-chip c3"><b class="ix-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></b>Audio Visual</div>
-      <button type="button" class="ix-chip c4" id="ixSound" aria-pressed="false" aria-label="Play Systech audio"><b class="ix-ic"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" style="fill:#fff;stroke-width:1.2"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 6v12M15.5 6v12" style="stroke-width:3"/></svg></b><span class="ix-lbl">Sound Systems<small id="ixSndHint">Tap to play</small></span></button>
+    <div class="hf-chips" role="group" aria-label="Our disciplines">
+      <a class="hf-chip" style="--i:1" href="Lightings.html"><b class="hf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg></b> Lighting</a>
+      <a class="hf-chip" style="--i:2" href="Dimmings.html"><b class="hf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/></svg></b> Dimming</a>
+      <a class="hf-chip" style="--i:3" href="Audiovisual.html"><b class="hf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/></svg></b> Audio Visual</a>
+      <button type="button" class="hf-chip" style="--i:4" id="ixSound" aria-pressed="false" aria-label="Play Systech audio"><b class="hf-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 5L6 9H3v6h3l5 4V5zM15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></b> <span>Sound Systems<small id="ixSndHint">Tap to play</small></span></button>
+    </div>
+  </div>
+  <div class="hf-bar">
+    <div class="hf-bar-in">
+      <button type="button" class="hf-pp" id="hfPP" aria-label="Pause slideshow"><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM13 5h3v14h-3z"/></svg><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></button>
+      <div class="hf-cap"><small>Completed project</small><a href="#completed" id="hfCap">Solaire North Resort &amp; Casino</a></div>
+      <span class="hf-count" id="hfCnt" aria-hidden="true">01 / 12</span>
+      <div class="hf-dots" id="hfDots" role="group" aria-label="Choose a project"></div>
     </div>
   </div>
 </section>
@@ -2287,43 +2351,6 @@ var POSITIONS = [
 })();
 </script>
 <script>
-(function(){
-  var st=document.getElementById('ixStage'),track=document.getElementById('ixTrack');if(!st||!track)return;
-  var cards=[].slice.call(track.children),N=cards.length,i=-1,lv=0,hold=false,busy=false,raf=0,pct=document.getElementById('ixPct');
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  cards.forEach(function(c){var im=c.querySelector('img');if(im)im.loading='eager'});
-  /* sound: equalizer bars */
-  var eq=document.getElementById('ixEq');for(var k=0;k<22;k++){var b=document.createElement('i');b.style.setProperty('--d',(.55+Math.random()*.9).toFixed(2)+'s');b.style.setProperty('--dl','-'+(Math.random()*1.2).toFixed(2)+'s');eq.appendChild(b)}
-  /* dimmer: every light, beam and photo follows one level */
-  function setLv(v){lv=v;st.style.setProperty('--lv',v.toFixed(3));pct.textContent=Math.round(v*100)+'%'}
-  function ease(t){return t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2}
-  function tween(to,ms,done){cancelAnimationFrame(raf);var from=lv,t0=performance.now();
-    if(reduce){setLv(to);if(done)done();return}
-    (function f(t){var k=Math.min((t-t0)/ms,1);setLv(from+(to-from)*ease(k));if(k<1)raf=requestAnimationFrame(f);else if(done)done()})(t0)}
-  function swap(n){cards.forEach(function(c,k){c.classList.toggle('on',k===n);c.setAttribute('aria-hidden',k===n?'false':'true')});i=n}
-  function next(){if(busy)return;busy=true;tween(0,900,function(){swap((i+1)%N);setTimeout(function(){tween(1,1500,function(){busy=false})},120)})}
-  /* sound chip: tap to play / pause systech_audio.mp3 */
-  var AUDIO_SRC='systech_audio.mp3';   /* <-- path to your audio file (e.g. 'systech_audio.mp3') */
-  var snd=document.getElementById('ixSound'),hint=document.getElementById('ixSndHint'),au=null;
-  function setSnd(on,msg){st.classList.toggle('snd',on);snd.setAttribute('aria-pressed',on?'true':'false');snd.setAttribute('aria-label',on?'Pause Systech audio':'Play Systech audio');hint.textContent=msg||(on?'Playing \u00b7 tap to pause':'Tap to play')}
-  if(snd)snd.addEventListener('click',function(){
-    if(!au){au=new Audio(AUDIO_SRC);au.preload='auto';
-      au.addEventListener('ended',function(){setSnd(false)});
-      au.addEventListener('error',function(){setSnd(false,'Audio file not found')})}
-    if(au.paused){setSnd(true);var p=au.play();if(p&&p.catch)p.catch(function(){setSnd(false,au.error?'Audio file not found':'Tap to retry')})}
-    else{au.pause();setSnd(false)}
-  });
-  swap(0);setLv(0);setTimeout(function(){busy=true;tween(1,1900,function(){busy=false})},350); /* lights come on */
-  if(!reduce)setInterval(function(){if(!hold&&!document.hidden)next()},6500);
-  st.addEventListener('mouseenter',function(){hold=true});
-  /* depth: the window and chips drift with the pointer */
-  if(window.matchMedia&&matchMedia('(hover:hover)').matches){
-    st.addEventListener('mousemove',function(e){var r=st.getBoundingClientRect();st.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));st.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))});
-    st.addEventListener('mouseleave',function(){hold=false;st.style.setProperty('--mx',0);st.style.setProperty('--my',0)});
-  }
-})();
-</script>
-<script>
 /* Inline editor for the project cards + stats.
    Open the page with  ?edit  (or press Ctrl+Shift+E) to get the edit bar.
    Edits are kept in this browser (localStorage); "Download HTML" saves a copy with the edits baked in. */
@@ -2911,6 +2938,51 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
   /* Projects completed = number of projects listed in the Completed Projects section */
   var names={},n=0;document.querySelectorAll('#completed .ccx-card[data-name]').forEach(function(c){var k=c.getAttribute('data-name');if(!names[k]){names[k]=1;n++}});
   if(n)document.querySelectorAll('[data-completed-count]').forEach(function(e){e.textContent=n;if(e.hasAttribute('data-count'))e.setAttribute('data-count',n)});
+})();
+</script>
+<script>
+(function(){
+  var hero=document.getElementById('av-hero');if(!hero||!hero.classList.contains('hf-hero'))return;
+  /* the photo starts under the site header, whatever its height */
+  var hd=document.querySelector('body>header'),root=document.documentElement;
+  function hdr(){if(hd&&hd.offsetHeight)root.style.setProperty('--hdr',hd.offsetHeight+'px')}
+  hdr();window.addEventListener('load',hdr);window.addEventListener('resize',hdr);window.addEventListener('orientationchange',hdr);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(hdr);
+  /* slideshow: fade in / fade out */
+  var slides=[].slice.call(hero.querySelectorAll('.hf-slide')),N=slides.length,cur=0,timer=0,paused=false,HOLD=6500;
+  var cap=document.getElementById('hfCap'),cnt=document.getElementById('hfCnt'),box=document.getElementById('hfDots'),pp=document.getElementById('hfPP');
+  slides.forEach(function(s,k){var b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Show '+s.getAttribute('data-name'));b.addEventListener('click',function(){go(k)});box.appendChild(b)});
+  var dots=[].slice.call(box.children);
+  function pad(n){return n<10?'0'+n:''+n}
+  function mark(n){dots.forEach(function(d,k){if(k===n)d.setAttribute('aria-current','true');else d.removeAttribute('aria-current')});cap.textContent=slides[n].getAttribute('data-name');cnt.textContent=pad(n+1)+' / '+pad(N)}
+  function load(n,cb){var im=slides[n];
+    if(im.getAttribute('data-state')==='ok'){cb(true);return}
+    if(im.getAttribute('data-state')==='bad'){cb(false);return}
+    if(!im.getAttribute('src'))im.src=im.getAttribute('data-src');
+    if(im.complete&&im.naturalWidth){im.setAttribute('data-state','ok');cb(true);return}
+    im.addEventListener('load',function(){im.setAttribute('data-state','ok');cb(true)},{once:true});
+    im.addEventListener('error',function(){im.setAttribute('data-state','bad');cb(false)},{once:true})}
+  function schedule(){clearTimeout(timer);if(!paused&&!document.hidden)timer=setTimeout(function(){go((cur+1)%N)},HOLD)}
+  function go(n){clearTimeout(timer);var tries=0;
+    (function attempt(k){load(k,function(ok){
+      if(!ok&&tries++<N){attempt((k+1)%N);return}
+      if(ok&&k!==cur){var o=slides[cur];o.classList.remove('on');o.classList.add('out');setTimeout(function(){o.classList.remove('out')},1600);
+        slides[k].classList.remove('out');slides[k].classList.add('on');cur=k;mark(k)}
+      load((cur+1)%N,function(){});schedule()})})(n)}
+  pp.addEventListener('click',function(){paused=!paused;hero.classList.toggle('is-paused',paused);pp.setAttribute('data-paused',paused?'true':'false');pp.setAttribute('aria-label',paused?'Play slideshow':'Pause slideshow');if(paused)clearTimeout(timer);else schedule()});
+  document.addEventListener('visibilitychange',function(){if(document.hidden)clearTimeout(timer);else schedule()});
+  mark(0);load(0,function(){});load(1%N,function(){});schedule();
+  /* sound chip: tap to play / pause systech_audio.mp3 */
+  var AUDIO_SRC='systech_audio.mp3';   /* <-- path to your audio file */
+  var snd=document.getElementById('ixSound'),hint=document.getElementById('ixSndHint'),au=null;
+  function setSnd(on,msg){snd.setAttribute('aria-pressed',on?'true':'false');snd.setAttribute('aria-label',on?'Pause Systech audio':'Play Systech audio');hint.textContent=msg||(on?'Playing · tap to pause':'Tap to play')}
+  if(snd)snd.addEventListener('click',function(){
+    if(!au){au=new Audio(AUDIO_SRC);au.preload='auto';
+      au.addEventListener('ended',function(){setSnd(false)});
+      au.addEventListener('error',function(){setSnd(false,'Audio file not found')})}
+    if(au.paused){setSnd(true);var p=au.play();if(p&&p.catch)p.catch(function(){setSnd(false,au.error?'Audio file not found':'Tap to retry')})}
+    else{au.pause();setSnd(false)}
+  });
 })();
 </script>
 <script src="chatbot.js" defer></script>

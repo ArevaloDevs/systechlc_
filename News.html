@@ -1211,8 +1211,8 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
       </nav>
       <div class="tc wf ig pb no">
         <div class="pc h io pa ra" :class="navigationOpen ? '!-ud-visible' : 'd'">
-          <label class="rc ab i">
-            <input type="checkbox" :value="darkMode" @change="darkMode = !darkMode" class="pf vd yc uk h r za ab" />
+          <label class="rc ab i" :title="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
+            <input type="checkbox" :value="darkMode" @change="darkMode = !darkMode" aria-label="Toggle day and night mode" class="pf vd yc uk h r za ab" />
             <svg :class="{ 'wn' : page === 'home', 'xh' : page === 'home' && stickyMenu }" class="th om" width="25"
               height="25" viewBox="0 0 25 25" fill="none" xmlns="http://www.w3.org/2000/svg">
               <path
@@ -1223,7 +1223,7 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
           </label>
         </div>
         <a href="CONTACT.html" :class="{ 'hh/[0.15]' : page === 'home', 'sh' : page === 'home' && stickyMenu }"
-          class="lk gh dk rg tc wf xf _l gi hi">Talk to Expert</a>
+          class="lk gh dk rg tc wf xf _l gi hi" data-contact-modal data-contact-topic="expert">Talk to Expert</a>
       </div>
     </div>
   </div>
@@ -2259,6 +2259,7 @@ var POSITIONS = [
 t.forEach(function(b){b.addEventListener('click',function(){var i=b.getAttribute('data-t');t.forEach(function(x){var on=x===b;x.classList.toggle('on',on);x.setAttribute('aria-selected',on)});
 document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('on',p.getAttribute('data-p')===i)})})})})();
 </script>
+<script src="contact-modal.js" defer></script>
 <script src="chatbot.js" defer></script>
 </body>
 </html>

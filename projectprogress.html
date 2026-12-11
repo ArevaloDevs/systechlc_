@@ -1571,9 +1571,9 @@ body.b.eh .pj-soft-bg .sv-card,body.b.eh .pj-soft-bg .sp-card,body.b.eh .pj-soft
 #progress .animate_top{margin-bottom:0!important;padding-bottom:0!important;row-gap:0!important}
 #progress .animate_top h2{margin-top:0!important;margin-bottom:6px!important;padding-bottom:0!important;line-height:1.15}
 #progress .animate_top h2+p{margin-top:0!important;margin-bottom:0!important;padding-top:0!important;padding-bottom:0!important;line-height:1.5}
-#progress .sp-wrap{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;width:100%;max-width:none;margin:clamp(34px,4vw,56px) 0 0;padding:0;overflow:hidden}
+#progress .sp-wrap{display:grid;grid-template-columns:repeat(var(--ppx-cols,var(--ppx-base,4)),minmax(0,1fr));gap:0;width:100%;max-width:none;margin:clamp(34px,4vw,56px) 0 0;padding:0;overflow:hidden}
 #progress .sp-grid,#progress .sp-grid-feat{display:contents}
-#progress .sp-card.pg-tile,.js #progress .sp-card.pg-tile.sp-in,#progress .sp-card.pg-tile:hover,.js #progress .sp-card.pg-tile.sp-in:hover{transform:none!important}
+#progress .sp-card.pg-tile,.js #progress .sp-card.pg-tile.sp-in,#progress .sp-card.pg-tile:hover,.js #progress .sp-card.pg-tile.sp-in:hover{transform:none}
 #progress .sp-card.pg-tile{position:relative;grid-column:auto!important;padding:0;margin:0;border:0!important;border-radius:0;background:#0b1240;box-shadow:none!important;overflow:hidden;isolation:isolate;aspect-ratio:1/1}
 #progress .pg-tile .sp-media{position:absolute;inset:0}
 #progress .pg-tile .pj-img{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto!important;border-radius:0;background:linear-gradient(135deg,#0b1240,#0035fe)}
@@ -1605,12 +1605,6 @@ body.b.eh .pj-soft-bg .sv-card,body.b.eh .pj-soft-bg .sp-card,body.b.eh .pj-soft
 #progress .pg-cta:hover .pg-cta-go svg{transform:translateX(4px)}
 #progress .pg-cta2{background:linear-gradient(145deg,#050920 0%,#181c31 100%)}
 #progress .pg-cta2::before{background:radial-gradient(circle,rgba(78,107,255,.4),rgba(78,107,255,0) 68%)}
-#progress .pg-cta.pg-cta2{display:none}
-@media(max-width:1179px){#progress .sp-wrap{grid-template-columns:repeat(5,minmax(0,1fr))}#progress .pg-cta.pg-cta2{display:flex}
-#progress .pg-name{font-size:clamp(.78rem,1.3vw,.95rem)}#progress .pg-cap{padding-right:clamp(44px,5vw,52px)}}
-@media(max-width:899px){#progress .sp-wrap{grid-template-columns:repeat(3,minmax(0,1fr))}#progress .pg-name{font-size:clamp(.8rem,2vw,1rem)}}
-@media(max-width:560px){#progress .sp-wrap{grid-template-columns:repeat(2,minmax(0,1fr))}#progress .pg-cta.pg-cta2{display:none}#progress .pg-name{font-size:.82rem}#progress .pg-loc{font-size:.64rem}#progress .pg-cap{padding:0 40px 10px 10px}#progress .pg-plus{width:28px;height:28px;right:8px;bottom:9px}#progress .pg-cta{padding:14px}#progress .pg-cta strong{font-size:1rem}}
-
 /* ---- popup ---- */
 html.pg-lock{overflow:hidden}
 #pgModal{position:fixed;inset:0;z-index:100004;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(5,9,32,.68);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;transition:opacity .22s ease}
@@ -1662,36 +1656,44 @@ body.b.eh #pgModal .sp-svc li i{background:none!important;border:0!important;box
 </style>
 <style id="ppx-css">
 /* ===================== PROJECT PROGRESS — full page ===================== */
-#progress.pp-page{padding-top:clamp(140px,19vh,190px)!important}
+#progress.pp-page{padding-top:clamp(142px,18vh,176px)!important}
 #progress.pp-page::after{display:none!important}
-#progress.pp-page::before{background:radial-gradient(55% 80% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 70% at 0% 30%,rgba(0,207,255,.1),transparent 70%)!important}
+#progress.pp-page::before{inset:0 0 auto 0!important;height:min(100%,900px)!important;background:radial-gradient(55% 80% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 70% at 0% 30%,rgba(0,207,255,.1),transparent 70%)!important;animation:ppxDrift 26s ease-in-out infinite alternate}
+@keyframes ppxDrift{from{transform:translate3d(0,0,0) scale(1)}to{transform:translate3d(-2.5%,2%,0) scale(1.08)}}
+@keyframes ppxUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 .ppx-wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,40px);box-sizing:border-box}
 .ppx-head{position:relative}
 .ppx-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:26px 48px}
 .ppx-ttl{flex:1 1 520px;min-width:0}
-.ppx-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0035fe}
+.ppx-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0035fe;animation:ppxUp .7s cubic-bezier(.2,.8,.2,1) backwards}
 .ppx-eyebrow i{position:relative;display:block;width:9px;height:9px;border-radius:50%;background:#00cfff;flex:none}
 .ppx-eyebrow i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #00cfff;opacity:0;animation:ppxPulse 2.2s ease-out infinite}
 @keyframes ppxPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
-#progress .ppx-h{margin:0 0 12px!important;width:auto!important;max-width:none!important;text-align:left!important;font-size:clamp(2.3rem,4.6vw,3.8rem)!important;font-weight:700;line-height:1.04!important;letter-spacing:-.025em;color:#0b1020}
-#progress .ppx-sub{margin:0!important;width:auto!important;max-width:580px!important;text-align:left!important;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.6;color:#2c3563}
+#progress .ppx-h{margin:0 0 12px!important;width:auto!important;max-width:none!important;text-align:left!important;font-size:clamp(2.3rem,4.6vw,3.8rem)!important;font-weight:700;line-height:1.04!important;letter-spacing:-.025em;color:#0b1020;animation:ppxUp .9s .08s cubic-bezier(.2,.8,.2,1) backwards}
+#progress .ppx-sub{margin:0!important;width:auto!important;max-width:760px!important;text-align:left!important;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.6;color:#2c3563;animation:ppxUp .9s .18s cubic-bezier(.2,.8,.2,1) backwards}
 .ppx-stats{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex:none}
-.ppx-stats li{min-width:124px;margin:0;padding:15px 22px 14px;border-radius:18px;background:#fff;border:1px solid rgba(44,53,99,.1);box-shadow:0 20px 40px -28px rgba(0,53,254,.55)}
+.ppx-stats li{min-width:124px;margin:0;padding:15px 22px 14px;border-radius:18px;background:#fff;border:1px solid rgba(44,53,99,.1);box-shadow:0 20px 40px -28px rgba(0,53,254,.55);animation:ppxUp .8s calc(.26s + var(--k,0) * .09s) cubic-bezier(.2,.8,.2,1) backwards;transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}
+.ppx-stats li:nth-child(2){--k:1}.ppx-stats li:nth-child(3){--k:2}
+.ppx-stats li:hover{transform:translateY(-4px);box-shadow:0 26px 44px -26px rgba(0,53,254,.7)}
 .ppx-stats b{display:block;font-size:clamp(1.8rem,2.5vw,2.3rem);font-weight:700;line-height:1;letter-spacing:-.02em;color:#0035fe;font-variant-numeric:tabular-nums}
 .ppx-stats span{display:block;margin-top:7px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a6286}
 
 /* toolbar */
-.ppx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(24px,2.6vw,36px)}
+.ppx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(20px,2vw,28px);animation:ppxUp .8s .4s cubic-bezier(.2,.8,.2,1) backwards}
 .ppx-chips{display:flex;flex-wrap:wrap;gap:8px}
-.ppx-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(44,53,99,.16);background:#fff;color:#2c3563;font:inherit;font-size:.88rem;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s}
-.ppx-chip em{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,53,254,.08);color:#0035fe;font-style:normal;font-size:.72rem;font-weight:700}
+.ppx-chip{position:relative;display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(44,53,99,.16);background:#fff;color:#2c3563;font:inherit;font-size:.88rem;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .3s,border-color .3s,color .3s,box-shadow .3s,transform .25s cubic-bezier(.2,.8,.2,1)}
+.ppx-chip em{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,53,254,.08);color:#0035fe;font-style:normal;font-size:.72rem;font-weight:700;transition:background-color .3s,color .3s}
 .ppx-chip:hover{border-color:rgba(0,53,254,.45);color:#0035fe}
+.ppx-chip:active{transform:scale(.965)}
 .ppx-chip[aria-pressed="true"]{background:#0035fe;border-color:#0035fe;color:#fff;box-shadow:0 12px 24px -14px rgba(0,53,254,.9)}
 .ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.2);color:#fff}
 .ppx-chip:focus-visible,.ppx-clear:focus-visible{outline:2px solid #4e6bff;outline-offset:3px}
-.ppx-seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,53,254,.06);border:1px solid rgba(44,53,99,.1)}
-.ppx-seg .ppx-chip{height:34px;padding:0 14px;border:0;background:transparent}
-.ppx-seg .ppx-chip[aria-pressed="true"]{background:#fff;color:#0035fe;box-shadow:0 6px 14px -8px rgba(0,53,254,.6)}
+.ppx-seg{position:relative;display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,53,254,.06);border:1px solid rgba(44,53,99,.1)}
+.ppx-seg[hidden]{display:none}
+.ppx-ind{position:absolute;left:0;top:4px;bottom:4px;width:var(--w,0px);transform:translateX(var(--x,0px));border-radius:999px;background:#fff;box-shadow:0 8px 16px -8px rgba(0,53,254,.6);pointer-events:none;transition:transform .5s cubic-bezier(.2,.8,.2,1),width .5s cubic-bezier(.2,.8,.2,1)}
+.ppx-seg .ppx-chip{z-index:1;height:34px;padding:0 14px;border:0;background:transparent;box-shadow:none}
+.ppx-seg .ppx-chip:hover{border:0}
+.ppx-seg .ppx-chip[aria-pressed="true"]{background:transparent;color:#0035fe;box-shadow:none}
 .ppx-seg .ppx-chip[aria-pressed="true"] em{background:rgba(0,53,254,.1);color:#0035fe}
 .ppx-search{position:relative;display:block;margin:0 0 0 auto;flex:0 1 310px;min-width:210px}
 .ppx-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8a90ab;pointer-events:none;transition:color .25s}
@@ -1700,30 +1702,98 @@ body.b.eh #pgModal .sp-svc li i{background:none!important;border:0!important;box
 .ppx-search input::placeholder{color:#9aa1bd;opacity:1}
 .ppx-search input:hover{border-color:rgba(0,53,254,.38)}
 .ppx-search input:focus{border-color:#0035fe;box-shadow:0 0 0 4px rgba(0,53,254,.14)}
-.ppx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:42px;margin-top:14px;font-size:.88rem;color:#5a6286}
-.ppx-meta b{color:#0b1020;font-weight:700}
+.ppx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:42px;margin-top:10px;font-size:.88rem;color:#5a6286;animation:ppxUp .8s .48s cubic-bezier(.2,.8,.2,1) backwards}
+.ppx-meta b{display:inline-block;color:#0b1020;font-weight:700}
+.ppx-meta b.bump{animation:ppxUp .5s cubic-bezier(.2,.8,.2,1)}
 .ppx-clear{padding:0;border:0;background:none;font:inherit;font-size:.88rem;font-weight:700;color:#0035fe;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .ppx-clear[hidden]{display:none}
-#progress.pp-page .sp-wrap{margin-top:clamp(12px,1.4vw,20px)}
 
-/* tiles: type label, service chips on hover, dimmed when filtered out */
-#progress .pg-loc{display:flex;align-items:center;max-width:100%;min-width:0}
+/* ===================== PHOTO GRID: big tiles, real filtering ===================== */
+#progress .sp-wrap{--ppx-base:4;grid-template-columns:repeat(var(--ppx-cols,var(--ppx-base)),minmax(0,1fr));overflow:visible;margin-top:clamp(12px,1.4vw,20px)}
+@media(min-width:2200px){#progress .sp-wrap{--ppx-base:5}}
+@media(max-width:1179px){#progress .sp-wrap{--ppx-base:3}}
+@media(max-width:899px){#progress .sp-wrap{--ppx-base:2}}
+@media(max-width:519px){#progress .sp-wrap{--ppx-base:1}}
+#progress .pg-tile[hidden],#progress .pg-cta[hidden],#progress .ppx-empty[hidden]{display:none!important}
+#progress .sp-card.pg-tile{transform:none;transition:none}
+#progress .sp-card.pg-tile:hover{transform:none}
+
+/* tile reveal (also replays when a tile comes back after filtering) */
+.js #progress .pg-tile:not(.sp-in){opacity:0}
+.js #progress .pg-tile.sp-in{opacity:1;animation:ppxTileIn 1s var(--ppx-d,0ms) cubic-bezier(.2,.8,.2,1) backwards}
+.js #progress .pg-cta:not(.sp-in){opacity:0}
+.js #progress .pg-cta.sp-in{animation:ppxTileIn 1s var(--ppx-d,0ms) cubic-bezier(.2,.8,.2,1) backwards}
+.js #progress .pg-tile.sp-in .pj-img img{animation:ppxImgIn 1.5s var(--ppx-d,0ms) cubic-bezier(.2,.8,.2,1) backwards}
+.js #progress .pg-tile.sp-in .pg-cap{animation:ppxCapIn .85s calc(var(--ppx-d,0ms) + .22s) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes ppxTileIn{from{opacity:0;clip-path:inset(12% 12% 12% 12%);transform:scale(.965)}to{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes ppxImgIn{from{transform:scale(1.22)}to{transform:scale(1)}}
+@keyframes ppxCapIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* image emphasis */
+#progress .pg-tile .pj-img img{transition:transform 1.3s cubic-bezier(.2,.8,.2,1),filter .6s ease}
+#progress .pg-tile:hover .pj-img img,#progress .pg-tile:focus-within .pj-img img{transform:scale(1.08)}
+@media(hover:hover){
+  #progress .sp-wrap:hover .pg-tile:not(:hover) .pj-img img{filter:brightness(.6) saturate(.8)}
+}
+#progress .pg-tile::after{content:"";position:absolute;inset:clamp(10px,1vw,16px);z-index:3;border:1px solid rgba(255,255,255,0);pointer-events:none;transition:inset .6s cubic-bezier(.2,.8,.2,1),border-color .5s}
+#progress .pg-tile:hover::after,#progress .pg-tile:has(:focus-visible)::after{inset:clamp(14px,1.4vw,22px);border-color:rgba(255,255,255,.5)}
+
+/* caption: bigger type for bigger tiles */
+#progress .pg-cap{--cap-l:clamp(14px,1.5vw,26px);--cap-r:clamp(58px,4.6vw,78px);padding:0 var(--cap-r) clamp(14px,1.5vw,26px) var(--cap-l)}
+#progress .pg-loc{display:flex;align-items:center;gap:6px;max-width:100%;min-width:0;margin-bottom:clamp(5px,.5vw,9px);font-size:clamp(.72rem,.78vw,.9rem)}
+#progress .pg-loc svg{width:clamp(12px,.9vw,15px);height:clamp(12px,.9vw,15px)}
 #progress .pg-loc>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #progress .pg-loc>span:first-of-type{flex:none;max-width:100%}
 #progress .pg-ty{flex:0 1 auto;color:#c9d3ff;opacity:.9}
-#progress .pg-ty::before{content:"\00b7";margin:0 6px 0 5px;opacity:.75}
+#progress .pg-ty::before{content:"\00b7";margin:0 7px 0 2px;opacity:.75}
+#progress .pg-name{font-size:clamp(1.08rem,1.55vw,1.65rem);line-height:1.2;letter-spacing:-.012em;-webkit-line-clamp:3}
+#progress .pg-plus{right:clamp(12px,1.3vw,22px);bottom:clamp(14px,1.5vw,26px);width:clamp(34px,2.6vw,48px);height:clamp(34px,2.6vw,48px)}
+#progress .pg-plus svg{width:clamp(14px,1.1vw,19px);height:clamp(14px,1.1vw,19px)}
+#progress .pg-tile .sp-badge{top:clamp(12px,1.2vw,20px);left:clamp(12px,1.2vw,20px);padding:clamp(4px,.38vw,6px) clamp(9px,.85vw,14px);font-size:clamp(.66rem,.7vw,.8rem)}
 #progress .pg-svc{display:none}
 @media(hover:hover){
-  #progress .pg-svc{display:flex;gap:6px;max-height:0;margin:0 -50px 0 0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .4s cubic-bezier(.2,.8,.2,1)}
-  #progress .pg-svc i{flex:0 1 auto;min-width:0;max-width:100%;padding:4px 9px;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:600;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-  #progress .pg-svc i.pg-more{flex:none}
-  #progress .pg-tile:hover .pg-svc,#progress .pg-tile:has(:focus-visible) .pg-svc{max-height:32px;margin:0 -50px 8px 0;opacity:1}
+  #progress .pg-svc{display:flex;gap:7px;max-height:0;margin:0 calc((var(--cap-r) - var(--cap-l)) * -1) 0 0;opacity:0;overflow:hidden;transition:max-height .45s cubic-bezier(.2,.8,.2,1),opacity .35s,margin .45s cubic-bezier(.2,.8,.2,1)}
+  #progress .pg-tile:hover .pg-svc,#progress .pg-tile:has(:focus-visible) .pg-svc{max-height:36px;margin:0 calc((var(--cap-r) - var(--cap-l)) * -1) 10px 0;opacity:1}
 }
-#progress .pg-tile{transition:opacity .45s ease,filter .45s ease}
-#progress .pg-tile.is-dim{opacity:.16;filter:grayscale(1);pointer-events:none}
-body.b.eh #progress .pg-tile.is-dim{opacity:.24}
+@media(hover:none){#progress .pg-svc{display:flex;gap:7px;margin:0 calc((var(--cap-r) - var(--cap-l)) * -1) 10px 0;overflow:hidden}}
+#progress .pg-svc i{flex:0 1 auto;min-width:0;max-width:100%;padding:5px 11px;border-radius:999px;font-style:normal;font-size:clamp(.66rem,.72vw,.8rem);font-weight:600;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#progress .pg-svc i.pg-more{flex:none}
+#progress .pg-svc i.pg-m1{display:none}
+#progress .sp-card.pg-tile{container-type:inline-size;container-name:pgt}
+@container pgt (max-width:450px){#progress .pg-svc i.pg-s2,#progress .pg-svc i.pg-m2{display:none}#progress .pg-svc i.pg-m1{display:block}}
 
-/* dark mode */
+/* call-to-action tiles: they take whatever cells are left in the last row */
+#progress .pg-cta{container-type:inline-size;aspect-ratio:auto;align-self:stretch;padding:clamp(18px,2vw,34px);gap:clamp(6px,.8vw,12px)}
+#progress .pg-cta.is-bar{min-height:clamp(210px,17vw,300px)}
+#progress .pg-cta-k{font-size:clamp(.68rem,.74vw,.82rem)}
+#progress .pg-cta strong{font-size:clamp(1.15rem,8cqi,2.2rem)}
+#progress .pg-cta-p{display:none;max-width:46ch;margin:0;font-size:clamp(.9rem,2.1cqi,1.06rem);line-height:1.5;color:rgba(255,255,255,.84)}
+@container (min-width:540px){#progress .pg-cta-p{display:block}}
+#progress .pg-cta-go{font-size:clamp(.82rem,.9vw,.98rem)}
+
+/* empty state */
+#progress .ppx-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;min-height:clamp(240px,26vw,380px);padding:40px 20px;text-align:center;animation:ppxUp .6s cubic-bezier(.2,.8,.2,1) backwards}
+#progress .ppx-empty strong{font-size:clamp(1.2rem,2vw,1.7rem);font-weight:700;letter-spacing:-.01em;color:#0b1020}
+#progress .ppx-empty span{font-size:1rem;color:#5a6286}
+#progress .ppx-empty .ppx-clear{margin-top:6px;font-size:.95rem}
+
+/* ===================== popup ===================== */
+#pgModal{--pg-h:clamp(230px,46vh,420px)}
+#pgModal .pg-panel{width:min(1000px,100%)}
+#pgModal .pg-hero{height:var(--pg-h)}
+#pgModal .pg-nav{top:calc(var(--pg-h) / 2 - 21px)}
+#pgModal .pg-htxt h3{font-size:clamp(1.4rem,3vw,2.2rem)}
+#pgModal .pg-panel.pg-sw .pg-hero img{animation:ppxHero 1.6s cubic-bezier(.2,.8,.2,1) backwards}
+#pgModal .pg-panel.pg-sw .pg-htxt>*{animation:ppxUp .75s .14s cubic-bezier(.2,.8,.2,1) backwards}
+#pgModal .pg-panel.pg-sw .pg-htxt h3{animation-delay:.22s}
+#pgModal .pg-panel.pg-sw .pg-body>*{animation:ppxUp .7s calc(.26s + var(--n,0) * .09s) cubic-bezier(.2,.8,.2,1) backwards}
+#pgModal .pg-body>:nth-child(2){--n:1}#pgModal .pg-body>:nth-child(3){--n:2}#pgModal .pg-body>:nth-child(4){--n:3}#pgModal .pg-body>:nth-child(5){--n:4}
+@keyframes ppxHero{from{transform:scale(1.14)}to{transform:scale(1)}}
+
+
+.ppx-chip.is-zero:not([aria-pressed="true"]){opacity:.45}
+
+/* ===================== dark mode ===================== */
 body.b.eh .ppx-eyebrow{color:#8fa3ff}
 body.b.eh #progress .ppx-h{color:#fff}
 body.b.eh #progress .ppx-sub{color:#dfe3f1}
@@ -1736,8 +1806,9 @@ body.b.eh .ppx-chip:hover{border-color:rgba(143,163,255,.55);color:#fff}
 body.b.eh .ppx-chip[aria-pressed="true"]{background:#0035fe;border-color:#0035fe;color:#fff}
 body.b.eh .ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.22);color:#fff}
 body.b.eh .ppx-seg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
-body.b.eh .ppx-seg .ppx-chip{background:transparent;border:0}
-body.b.eh .ppx-seg .ppx-chip[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+body.b.eh .ppx-ind{background:rgba(255,255,255,.16);box-shadow:none}
+body.b.eh .ppx-seg .ppx-chip{background:transparent;border:0;box-shadow:none}
+body.b.eh .ppx-seg .ppx-chip[aria-pressed="true"]{background:transparent;color:#fff}
 body.b.eh .ppx-seg .ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.2);color:#fff}
 body.b.eh .ppx-search svg{color:#8a93b8}
 body.b.eh .ppx-search:focus-within svg{color:#8fa3ff}
@@ -1748,9 +1819,11 @@ body.b.eh .ppx-search input:focus{border-color:#4e6bff;box-shadow:0 0 0 4px rgba
 body.b.eh .ppx-meta{color:#aab1d0}
 body.b.eh .ppx-meta b{color:#fff}
 body.b.eh .ppx-clear{color:#8fa3ff}
+body.b.eh #progress .ppx-empty strong{color:#fff}
+body.b.eh #progress .ppx-empty span{color:#aab1d0}
 body.b.eh #progress.pp-page::before{opacity:.7}
 
-/* small screens */
+/* ===================== small screens ===================== */
 @media(max-width:1023px){.ppx-top{align-items:flex-start}.ppx-stats{width:100%}.ppx-stats li{flex:1 1 0;min-width:0}}
 @media(max-width:760px){
   #progress.pp-page{padding-top:clamp(112px,16vh,140px)!important}
@@ -1761,7 +1834,13 @@ body.b.eh #progress.pp-page::before{opacity:.7}
   .ppx-seg{width:100%;box-sizing:border-box}.ppx-seg .ppx-chip{flex:1 1 0;justify-content:center;padding:0 8px}
   .ppx-search{flex:1 1 100%;margin:0}
 }
-@media(prefers-reduced-motion:reduce){.ppx-eyebrow i::after{animation:none}#progress .pg-svc,#progress .pg-tile,.ppx-chip{transition:none}}
+@media(prefers-reduced-motion:reduce){
+  .ppx-eyebrow i::after,#progress.pp-page::before{animation:none}
+  .ppx-eyebrow,#progress .ppx-h,#progress .ppx-sub,.ppx-stats li,.ppx-bar,.ppx-meta,.ppx-meta b.bump,#progress .ppx-empty,#pgModal .pg-panel.pg-sw *{animation:none!important}
+  .js #progress .pg-tile,.js #progress .pg-tile *,.js #progress .pg-cta{animation:none!important}
+  .js #progress .pg-tile:not(.sp-in),.js #progress .pg-cta:not(.sp-in){opacity:1}
+  #progress .pg-svc,#progress .pg-tile .pj-img img,#progress .pg-tile::after,.ppx-chip,.ppx-ind,.ppx-stats li{transition:none}
+}
 </style>
 
 </head>
@@ -1865,40 +1944,45 @@ body.b.eh #progress.pp-page::before{opacity:.7}
 </header>
 <div class="sp-wrap">
 <div class="sp-grid sp-grid-feat">
-<article data-slug="cultural-center-of-the-philippines" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:0"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="ccp.jpg" alt="Sample Theater" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Cultural Center of the Philippines</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Cultural Center of the Philippines"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Performing Arts Theater</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of work and stage lighting systems; supply and installation of lighting controls, control panels, devices, and wiring; installation and testing of lighting systems for the building and stage; supply and installation of sound systems for Tanghalang Nicanor Abelardo; supply of intercom and speaker systems; installation of the necessary wiring and provisions for the systems.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>House &amp; Stage Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Lighting Controls &amp; Panels</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound System</span></li><li style="--k:3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Intercom</span></li><li style="--k:4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Monitor Speakers</span></li></ul></div></div></article>
-<article data-slug="nustar-cebu-integrated-resort-performing-arts-theater" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:6"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="CIR.jpg" alt="Cebu Integrated Resort" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cebu</span></span><h3 class="pg-name">NUSTAR Cebu Integrated Resort (Performing Arts Theater)</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: NUSTAR Cebu Integrated Resort (Performing Arts Theater)"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cebu</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and installation of audio-visual systems; supply and installation of professional audio and video equipment; integration of audio, video, and presentation systems; setup of audio-visual systems for live performances and events.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual System</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Video &amp; Presentation</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Event Production AV</span></li></ul></div></div></article>
-<article data-slug="west-side-resort-manila" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:1"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="WESTSIDE.jpg" alt="Sample Tower" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">West Side Resort Manila</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: West Side Resort Manila"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and installation of audio-visual systems for the casino; supply and installation of audio-visual systems for public areas; supply and installation of audio-visual systems for hotel guestrooms; supply and delivery of atrium lighting; supply and installation of LED video wall systems; installation of atrium lighting fixtures.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual System</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Atrium Lighting</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Videowall</span></li></ul></div></div></article>
+<article data-slug="cultural-center-of-the-philippines" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:0"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="ccp.jpg" alt="Cultural Center of the Philippines" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Cultural Center of the Philippines</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Cultural Center of the Philippines"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Performing Arts Theater</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of work and stage lighting systems; supply and installation of lighting controls, control panels, devices, and wiring; installation and testing of lighting systems for the building and stage; supply and installation of sound systems for Tanghalang Nicanor Abelardo; supply of intercom and speaker systems; installation of the necessary wiring and provisions for the systems.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>House &amp; Stage Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Lighting Controls &amp; Panels</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound System</span></li><li style="--k:3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Intercom</span></li><li style="--k:4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Monitor Speakers</span></li></ul></div></div></article>
+<article data-slug="nustar-cebu-integrated-resort-performing-arts-theater" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:6"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="CIR.jpg" alt="NUSTAR Cebu Integrated Resort (Performing Arts Theater)" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cebu</span></span><h3 class="pg-name">NUSTAR Cebu Integrated Resort (Performing Arts Theater)</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: NUSTAR Cebu Integrated Resort (Performing Arts Theater)"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Cebu</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and installation of audio-visual systems; supply and installation of professional audio and video equipment; integration of audio, video, and presentation systems; setup of audio-visual systems for live performances and events.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual System</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Video &amp; Presentation</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Event Production AV</span></li></ul></div></div></article>
+<article data-slug="west-side-resort-manila" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:1"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="WESTSIDE.jpg" alt="West Side Resort Manila" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">West Side Resort Manila</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: West Side Resort Manila"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and installation of audio-visual systems for the casino; supply and installation of audio-visual systems for public areas; supply and installation of audio-visual systems for hotel guestrooms; supply and delivery of atrium lighting; supply and installation of LED video wall systems; installation of atrium lighting fixtures.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual System</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Atrium Lighting</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Videowall</span></li></ul></div></div></article>
 </div>
 <div class="sp-grid">
-<article data-slug="apollo-theater" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:4"><div class="sp-media"><div class="pj-img"><img src="APOLLO_1.jpg" alt="Apollo Theater" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Apollo Theater</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Apollo Theater"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Performing Arts Theater</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Design and supply of the LED video wall system; installation of LED video wall equipment; setup and integration of the display system; configuration of the system for stage and event use.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Videowall</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Design, Supply &amp; Installation</span></li></ul></div></div></article>
+<article data-slug="apollo-theater" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:4"><div class="sp-media"><div class="pj-img"><img src="APOLLO_1.jpg" alt="Apollo Theater" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Apollo Theater</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Apollo Theater"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Performing Arts Theater</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Design and supply of the LED video wall system; installation of LED video wall equipment; setup and integration of the display system; configuration of the system for stage and event use.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Videowall</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Design, Supply &amp; Installation</span></li></ul></div></div></article>
 <article data-slug="bdo-corporate-center-makati" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:8"><div class="sp-media"><div class="pj-img"><img src="BDO.jpg" alt="BDO Corporate Center, Makati" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></span><h3 class="pg-name">BDO Corporate Center, Makati</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: BDO Corporate Center, Makati"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Corporate Office</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Design and supply of the sound system; supply of professional audio equipment; installation of sound systems for the ballroom and function rooms; setup and integration of audio equipment.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound Reinforcement</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Design &amp; Build</span></li></ul></div></div></article>
-<article data-slug="meralco-theater" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:3"><div class="sp-media"><div class="pj-img"><img src="MERALCO.jpg" alt="Sample Stadium" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Meralco Theater</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Meralco Theater"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Stadium</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Design and supply of the sound system; supply of professional audio equipment; installation of sound systems for the ballroom and function rooms; setup and integration of audio equipment.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound Reinforcement</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Design &amp; Build</span></li></ul></div></div></article>
-<article data-slug="mactan-world-museum" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:2"><div class="sp-media"><div class="pj-img"><img src="mactan.jpg" alt="Sample Resort" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Visayas</span></span><h3 class="pg-name">Mactan World Museum</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Mactan World Museum"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Visayas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of gallery lighting systems; installation of gallery lighting systems; supply and installation of lighting control systems; supply and installation of audio-visual systems; programming and setup of the systems; installation of necessary wiring and cable supports.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Gallery Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Dimming Control</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual Integration</span></li></ul></div></div></article>
+<article data-slug="meralco-theater" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:3"><div class="sp-media"><div class="pj-img"><img src="MERALCO.jpg" alt="Meralco Theater" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Meralco Theater</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Meralco Theater"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Stadium</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Design and supply of the sound system; supply of professional audio equipment; installation of sound systems for the ballroom and function rooms; setup and integration of audio equipment.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound Reinforcement</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Design &amp; Build</span></li></ul></div></div></article>
+<article data-slug="mactan-world-museum" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:2"><div class="sp-media"><div class="pj-img"><img src="mactan.jpg" alt="Mactan World Museum" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Visayas</span></span><h3 class="pg-name">Mactan World Museum</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Mactan World Museum"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Visayas</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of gallery lighting systems; installation of gallery lighting systems; supply and installation of lighting control systems; supply and installation of audio-visual systems; programming and setup of the systems; installation of necessary wiring and cable supports.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Gallery Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Dimming Control</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Audio-Visual Integration</span></li></ul></div></div></article>
 <article data-slug="arcovia-park-place" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:5"><div class="sp-media"><div class="pj-img"><img src="ARCOVIA.png" alt="Arcovia Park Place" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Pasig City</span></span><h3 class="pg-name">Arcovia Park Place</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Arcovia Park Place"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Pasig City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Commercial Development</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of façade lighting fixtures; installation of façade lighting at the Sky Lounge; installation of façade lighting at the upper floors; installation of roofdeck façade lighting for Altea and Benissa; supply and installation of necessary supports; connection and testing of lighting systems.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Facade Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Roofdeck Lighting</span></li></ul></div></div></article>
 <article data-slug="okada-manila" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:7"><div class="sp-media"><div class="pj-img"><img src="OKADA.jpg" alt="Okada Manila" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Parañaque City</span></span><h3 class="pg-name">Okada Manila</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Okada Manila"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Parañaque City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of lighting equipment and fixtures; installation of lighting systems; enhancement and improvement of existing lighting; adjustment of lighting to improve overall appearance.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Lighting Enhancement</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Supply &amp; Installation</span></li></ul></div></div></article>
-<article data-slug="rustan-s-makati" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:9"><div class="sp-media"><div class="pj-img"><img src="RUSTAN.png" alt="Rustan&#x27;s Makati" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></span><h3 class="pg-name">Rustan's Makati</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Rustan&#x27;s Makati"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Retail</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of façade lighting fixtures; installation of façade lighting; setup and connection of lighting fixtures.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Facade Lighting</span></li></ul></div></div></article>
+<article data-slug="rustan-s-makati" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:9"><div class="sp-media"><div class="pj-img"><img src="RUSTAN.png" alt="Rustan's Makati" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></span><h3 class="pg-name">Rustan's Makati</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Rustan&#x27;s Makati"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Retail</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of façade lighting fixtures; installation of façade lighting; setup and connection of lighting fixtures.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Facade Lighting</span></li></ul></div></div></article>
 <article data-slug="mandarin-oriental-hotel-makati" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:10"><div class="sp-media"><div class="pj-img"><img src="MANDARIN.jpg" alt="Mandarin Oriental Hotel Makati" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></span><h3 class="pg-name">Mandarin Oriental Hotel Makati</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Mandarin Oriental Hotel Makati"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Makati City</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of the lighting control system; installation of the lighting control system; setup and configuration of the system.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Dimming System</span></li></ul></div></div></article>
 <article data-slug="crimson-resort-and-spa-mactan" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:11"><div class="sp-media"><div class="pj-img"><img src="CRIMSON.jpg" alt="Crimson Resort and Spa Mactan" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mactan, Cebu</span></span><h3 class="pg-name">Crimson Resort and Spa Mactan</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Crimson Resort and Spa Mactan"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Mactan, Cebu</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Hotel &amp; Resort</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of the guestroom management system; installation of the guestroom management system; setup and configuration of the system.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Guestroom Management System</span></li></ul></div></div></article>
 <article data-slug="jw-marriott-sales-gallery" class="sp-card pg-tile" data-awarded="" data-completed="" style="--i:12"><div class="sp-media"><div class="pj-img"><img src="JW.jpg" alt="JW Marriott Sales Gallery" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">JW Marriott Sales Gallery</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: JW Marriott Sales Gallery"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Sales Gallery</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply of the lighting control system; installation of the lighting control system; setup and configuration of the system.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Dimming System</span></li></ul></div></div></article>
-<a class="pg-cta" href="CONTACT.html"><span class="pg-cta-k">Your project next</span><strong>Have a project in mind?</strong><span class="pg-cta-go">Start a conversation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pg-cta pg-cta2" href="completedprojects.html"><span class="pg-cta-k">Our track record</span><strong>See completed projects</strong><span class="pg-cta-go">Browse the list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
+<a class="pg-cta" href="CONTACT.html"><span class="pg-cta-k">Your project next</span><strong>Have a project in mind?</strong><span class="pg-cta-p">Tell us about your venue, hotel or building and our team will get back to you.</span><span class="pg-cta-go">Start a conversation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pg-cta pg-cta2" href="completedprojects.html"><span class="pg-cta-k">Our track record</span><strong>See completed projects</strong><span class="pg-cta-p">Browse the finished installations behind our work.</span><span class="pg-cta-go">Browse the list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div>
 </section>
 <script>
-/* Project Progress page: type label + service chips on tiles, stats, filters and search.
+/* Project Progress page: real filtering with animated reflow, live stats, type labels and service chips.
    Everything is read from the tiles, so adding a project only means adding its tile. */
 (function(){
   var sec=document.getElementById('progress');if(!sec)return;
-  var tiles=[].slice.call(sec.querySelectorAll('.pg-tile'));if(!tiles.length)return;
+  var wrap=sec.querySelector('.sp-wrap'),tiles=[].slice.call(sec.querySelectorAll('.pg-tile'));if(!wrap||!tiles.length)return;
+  var ctas=[].slice.call(wrap.querySelectorAll('.pg-cta')),cta1=ctas[0],cta2=ctas[1];
+  var reduce=!!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches);
+  var canWAAPI=typeof wrap.animate==='function';
 
   /* ---- EDIT HERE: how project types are shown and grouped ---- */
   var TYPE_SHORT={'Performing Arts Theater':'Theater','Hotel & Resort':'Hotel','Corporate Office':'Office','Stadium':'Venue','Commercial Development':'Commercial','Retail':'Retail','Sales Gallery':'Gallery'};
   var TYPE_GROUP={'Performing Arts Theater':'Theaters & Venues','Stadium':'Theaters & Venues','Hotel & Resort':'Hotels & Resorts','Corporate Office':'Commercial & Retail','Commercial Development':'Commercial & Retail','Retail':'Commercial & Retail','Sales Gallery':'Commercial & Retail'};
   var GROUP_ORDER=['Hotels & Resorts','Theaters & Venues','Commercial & Retail'];
-  function areaOf(loc){return /cebu|visayas|mactan/i.test(loc)?'Cebu & Visayas':'Metro Manila'}
-  var AREA_ORDER=['Metro Manila','Cebu & Visayas'];
+  function areaOf(loc){return /cebu|visayas|mactan/i.test(loc)?'Visayas':'Metro Manila'}
+  var AREA_ORDER=['Metro Manila','Visayas'];
   /* ------------------------------------------------------------ */
 
   function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+
   var data=tiles.map(function(el){
     var loc=(el.querySelector('.pg-loc span')||{}).textContent||'';
     var metas=[].map.call(el.querySelectorAll('.pj-meta li span'),function(x){return x.textContent.trim()});
@@ -1906,69 +1990,159 @@ body.b.eh #progress.pp-page::before{opacity:.7}
     var svc=[].map.call(el.querySelectorAll('.sp-svc li span'),function(x){return x.textContent.trim()}).filter(Boolean);
     var name=(el.querySelector('.pg-name')||{}).textContent||'';
     var scope=(el.querySelector('.sp-scope-p')||{}).textContent||'';
-    var d={el:el,name:name.trim(),loc:loc.trim(),type:type,group:TYPE_GROUP[type]||'Other',area:areaOf(loc),svc:svc,
-      hay:[name,loc,type,svc.join(' '),scope].join(' ').toLowerCase()};
-    /* type next to the place on the tile */
+    var d={el:el,name:name.trim(),loc:loc.trim(),type:type,group:TYPE_GROUP[type]||'Other',area:areaOf(loc),svc:svc,hay:[name,loc,type,svc.join(' '),scope].join(' ').toLowerCase()};
     var locEl=el.querySelector('.pg-loc');
     if(locEl&&type){var t=document.createElement('span');t.className='pg-ty';t.textContent=TYPE_SHORT[type]||type;locEl.appendChild(t)}
-    /* main service + count, shown when the tile is hovered */
     var cap=el.querySelector('.pg-cap');
     if(cap&&svc.length){
       var w=document.createElement('span');w.className='pg-svc';w.setAttribute('aria-hidden','true');
-      w.innerHTML='<i>'+esc(svc[0])+'</i>'+(svc.length>1?'<i class="pg-more">+'+(svc.length-1)+'</i>':'');
+      /* wide tiles: two services + count; narrow tiles: one service + count (switched in CSS) */
+      w.innerHTML='<i>'+esc(svc[0])+'</i>'+(svc.length>1?'<i class="pg-s2">'+esc(svc[1])+'</i>':'')+(svc.length>2?'<i class="pg-more pg-m2">+'+(svc.length-2)+'</i>':'')+(svc.length>1?'<i class="pg-more pg-m1">+'+(svc.length-1)+'</i>':'');
       cap.insertBefore(w,cap.firstChild);
     }
     return d;
   });
 
-  /* ---- stats ---- */
-  function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
-  var stat={count:data.length,locs:uniq(data.map(function(d){return d.loc})).length,types:uniq(data.map(function(d){return d.type})).length};
-  var statEls={};[].forEach.call(document.querySelectorAll('[data-ppx]'),function(b){statEls[b.getAttribute('data-ppx')]=b;b.textContent=stat[b.getAttribute('data-ppx')]});
-  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce&&'IntersectionObserver' in window){
-    var host=document.querySelector('.ppx-stats');
-    if(host){
-      Object.keys(statEls).forEach(function(k){statEls[k].textContent='0'});
-      var run=function(){var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/900),e=1-Math.pow(1-p,3);Object.keys(statEls).forEach(function(k){statEls[k].textContent=Math.round(stat[k]*e)});if(p<1)requestAnimationFrame(f)})(t0)};
-      new IntersectionObserver(function(es,io){if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.4}).observe(host);
-      setTimeout(function(){Object.keys(statEls).forEach(function(k){if(statEls[k].textContent==='0')statEls[k].textContent=stat[k]})},4000);
-    }
+  /* empty state (sits in the grid, before the call-to-action tiles) */
+  var empty=document.createElement('div');empty.className='ppx-empty';empty.hidden=true;empty.setAttribute('role','status');
+  empty.innerHTML='<strong>No projects match your filters</strong><span>Try a different type or region, or clear the search.</span><button type="button" class="ppx-clear" data-ppx-clear>Clear filters</button>';
+  (cta1?cta1.parentNode:wrap).insertBefore(empty,cta1||null);
+  var allEls=tiles.concat(ctas,[empty]);
+
+  /* ---- stats (follow the current selection) ---- */
+  var statEls={};[].forEach.call(document.querySelectorAll('[data-ppx]'),function(b){statEls[b.getAttribute('data-ppx')]=b});
+  var KEYS=['count','locs','types'],shownStats={count:0,locs:0,types:0},sTok=0;
+  KEYS.forEach(function(k){if(statEls[k])statEls[k].textContent='0'});
+  function setStats(ok,first){
+    var tgt={count:ok.length,locs:uniq(ok.map(function(d){return d.loc})).length,types:uniq(ok.map(function(d){return d.type})).length};
+    var from={count:shownStats.count,locs:shownStats.locs,types:shownStats.types},tok=++sTok;
+    function put(v){KEYS.forEach(function(k){shownStats[k]=v[k];if(statEls[k])statEls[k].textContent=v[k]})}
+    if(reduce||document.hidden){put(tgt);return}
+    var t0=performance.now(),dur=first?1000:560;
+    (function f(now){if(tok!==sTok)return;var p=Math.min(1,(now-t0)/dur),e=1-Math.pow(1-p,3),v={};
+      KEYS.forEach(function(k){v[k]=Math.round(from[k]+(tgt[k]-from[k])*e)});put(v);if(p<1)requestAnimationFrame(f)})(t0);
   }
 
-  /* ---- filters ---- */
+  /* ---- filter state + chips ---- */
   var state={group:'all',area:'all',q:''};
   var typesBox=document.getElementById('ppxTypes'),areasBox=document.getElementById('ppxAreas'),q=document.getElementById('ppxQ'),countEl=document.getElementById('ppxCount'),clearBtn=document.getElementById('ppxClear');
   function groups(){var g=GROUP_ORDER.filter(function(x){return data.some(function(d){return d.group===x})});if(data.some(function(d){return d.group==='Other'}))g.push('Other');return g}
   function areas(){return AREA_ORDER.filter(function(x){return data.some(function(d){return d.area===x})})}
-  function chip(label,n,key,val){return '<button type="button" class="ppx-chip" data-'+key+'="'+esc(val)+'" aria-pressed="'+(state[key]===val?'true':'false')+'">'+esc(label)+'<em>'+n+'</em></button>'}
+  function chip(label,key,val){return '<button type="button" class="ppx-chip" data-'+key+'="'+esc(val)+'" aria-pressed="'+(state[key]===val?'true':'false')+'">'+esc(label)+'<em>0</em></button>'}
   function build(){
-    if(typesBox)typesBox.innerHTML=chip('All projects',data.length,'group','all')+groups().map(function(g){return chip(g,data.filter(function(d){return d.group===g}).length,'group',g)}).join('');
-    if(areasBox){var ar=areas();areasBox.innerHTML=ar.length>1?chip('All areas',data.length,'area','all')+ar.map(function(a){return chip(a,data.filter(function(d){return d.area===a}).length,'area',a)}).join(''):'';areasBox.hidden=ar.length<2}
+    if(typesBox)typesBox.innerHTML=chip('All projects','group','all')+groups().map(function(g){return chip(g,'group',g)}).join('');
+    if(areasBox){var ar=areas();areasBox.innerHTML=ar.length>1?'<i class="ppx-ind" aria-hidden="true"></i>'+chip('All regions','area','all')+ar.map(function(a){return chip(a,'area',a)}).join(''):'';areasBox.hidden=ar.length<2}
   }
-  function apply(){
-    var term=state.q.trim().toLowerCase(),n=0;
-    data.forEach(function(d){
-      var ok=(state.group==='all'||d.group===state.group)&&(state.area==='all'||d.area===state.area)&&(!term||d.hay.indexOf(term)>-1);
-      d.el.classList.toggle('is-dim',!ok);
-      if('inert' in d.el)d.el.inert=!ok;
-      if(ok)n++;
+  function hit(d,term){return !term||d.hay.indexOf(term)>-1}
+  function term(){return state.q.trim().toLowerCase()}
+  function matches(d){return (state.group==='all'||d.group===state.group)&&(state.area==='all'||d.area===state.area)&&hit(d,term())}
+  function updateChips(){
+    var t=term();
+    [].forEach.call(sec.querySelectorAll('.ppx-chip'),function(c){
+      var isG=c.hasAttribute('data-group'),key=isG?'group':'area',v=c.getAttribute('data-'+key);
+      var n=data.filter(function(d){return (isG?(v==='all'||d.group===v):(state.group==='all'||d.group===state.group))&&(!isG?(v==='all'||d.area===v):(state.area==='all'||d.area===state.area))&&hit(d,t)}).length;
+      var em=c.querySelector('em');if(em)em.textContent=n;
+      c.setAttribute('aria-pressed',state[key]===v?'true':'false');
+      c.classList.toggle('is-zero',n===0&&state[key]!==v);
     });
-    var active=state.group!=='all'||state.area!=='all'||term;
-    if(countEl)countEl.innerHTML=!active?'Showing all <b>'+data.length+'</b> projects':(n?'Showing <b>'+n+'</b> of '+data.length+' projects':'No projects match your filters');
-    if(clearBtn)clearBtn.hidden=!active;
-    [].forEach.call(sec.querySelectorAll('.ppx-chip'),function(c){var k=c.hasAttribute('data-group')?'group':'area';c.setAttribute('aria-pressed',state[k]===c.getAttribute('data-'+k)?'true':'false')});
+    placeInd(false);
   }
+  function placeInd(instant){
+    if(!areasBox||areasBox.hidden)return;
+    var ind=areasBox.querySelector('.ppx-ind'),act=areasBox.querySelector('.ppx-chip[aria-pressed="true"]');if(!ind||!act||!act.offsetWidth)return;
+    if(instant)ind.style.transition='none';
+    ind.style.setProperty('--x',act.offsetLeft+'px');ind.style.setProperty('--w',act.offsetWidth+'px');
+    if(instant){void ind.offsetWidth;ind.style.transition=''}
+  }
+
+  /* ---- grid layout: bigger tiles, call-to-action tiles fill the last row ---- */
+  function baseCols(){return parseInt(getComputedStyle(wrap).getPropertyValue('--ppx-base'),10)||4}
+  function plan(n){
+    var base=baseCols(),cols=base===1?1:Math.max(Math.min(base,3),Math.min(base,n+1));
+    var r=(cols-n%cols)%cols,c1,c2,bar;
+    if(n===0||r===0||cols===1){bar=true;c1=cols===1?1:Math.ceil(cols/2);c2=cols===1?1:Math.floor(cols/2)}
+    else{bar=false;c2=Math.floor(r/2);c1=r-c2}
+    return {cols:cols,c1:c1,c2:c2,bar:bar};
+  }
+  var curCols=baseCols(),curN=data.length;
+  function layoutCtas(p,n){
+    wrap.style.setProperty('--ppx-cols',p.cols);curCols=p.cols;
+    [[cta1,p.c1],[cta2,p.c2]].forEach(function(x){var el=x[0];if(!el)return;el.hidden=x[1]<1;if(x[1]>0)el.style.gridColumn='span '+x[1];el.classList.toggle('is-bar',p.bar)});
+    empty.hidden=n>0;
+  }
+  function setDelays(entering){
+    var vis=tiles.filter(function(t){return !t.hidden});
+    vis.forEach(function(t,i){
+      var k=entering?entering.indexOf(t):-1;
+      t.style.setProperty('--ppx-d',(k>-1?170+k*60:(i%curCols)*85)+'ms');
+    });
+    var ek=entering?entering.length:0;
+    ctas.forEach(function(c,i){c.style.setProperty('--ppx-d',(entering?170+(ek+i)*60:((vis.length+i)%curCols)*85)+'ms')});
+  }
+
+  /* ---- applying a filter: fade out leavers, reflow the rest with FLIP, replay the reveal on newcomers ---- */
+  var running=[],pending=null;
+  function settle(){running.forEach(function(a){try{a.cancel()}catch(e){}});running=[]}
+  function updateUI(ok){
+    var n=ok.length,active=state.group!=='all'||state.area!=='all'||term();
+    var txt=!active?'Showing all <b>'+data.length+'</b> projects':(n?'Showing <b>'+n+'</b> of '+data.length+' projects':'No projects match your filters');
+    if(countEl&&countEl.getAttribute('data-t')!==txt){countEl.setAttribute('data-t',txt);countEl.innerHTML=txt;var b=countEl.querySelector('b');if(b&&!reduce){b.classList.add('bump')}}
+    if(clearBtn)clearBtn.hidden=!active;
+    updateChips();
+  }
+  function apply(animate){
+    if(pending){var f=pending;pending=null;f()}
+    settle();
+    var ok=data.filter(matches),okEls=ok.map(function(d){return d.el}),n=ok.length,p=plan(n);
+    var want=okEls.slice();if(cta1&&p.c1>0)want.push(cta1);if(cta2&&p.c2>0)want.push(cta2);if(n===0)want.push(empty);
+    var before=allEls.filter(function(el){return !el.hidden});
+    var entering=tiles.filter(function(el){return el.hidden&&okEls.indexOf(el)>-1});
+    var leaving=before.filter(function(el){return want.indexOf(el)===-1});
+    updateUI(ok);setStats(ok,false);
+    function commit(){
+      allEls.forEach(function(el){el.hidden=want.indexOf(el)===-1});
+      layoutCtas(p,n);curN=n;setDelays(entering);
+    }
+    var can=animate&&!reduce&&canWAAPI&&before.length&&!document.hidden;
+    if(!can){commit();return}
+    var beforeR=before.map(function(el){return el.getBoundingClientRect()}),oldH=wrap.getBoundingClientRect().height,la=[],done=false,tm;
+    function go(){
+      if(done)return;done=true;clearTimeout(tm);pending=null;
+      la.forEach(function(a){try{a.cancel()}catch(e){}});
+      commit();
+      var newH=wrap.getBoundingClientRect().height,ease='cubic-bezier(.2,.8,.2,1)',k=0;
+      before.forEach(function(el,i){
+        if(el.hidden)return;
+        var b=beforeR[i],a=el.getBoundingClientRect();if(!a.width||!a.height)return;
+        var dx=b.left-a.left,dy=b.top-a.top,sx=b.width/a.width,sy=b.height/a.height;
+        if(Math.abs(dx)<1&&Math.abs(dy)<1&&Math.abs(sx-1)<.01&&Math.abs(sy-1)<.01)return;
+        running.push(el.animate([{transformOrigin:'0 0',transform:'translate('+dx+'px,'+dy+'px) scale('+sx+','+sy+')'},{transformOrigin:'0 0',transform:'none'}],{duration:680,delay:Math.min(k++,9)*28,easing:ease,fill:'backwards'}));
+      });
+      if(newH<oldH-1)running.push(wrap.animate([{minHeight:oldH+'px'},{minHeight:newH+'px'}],{duration:680,easing:ease}));
+    }
+    if(!leaving.length){go();return}
+    la=leaving.map(function(el){return el.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.94)'}],{duration:200,easing:'ease-in',fill:'forwards'})});
+    pending=go;tm=setTimeout(go,230);
+  }
+
+  /* ---- events ---- */
   function onChip(e){
     var c=e.target.closest&&e.target.closest('.ppx-chip');if(!c)return;
-    var k=c.hasAttribute('data-group')?'group':'area';state[k]=c.getAttribute('data-'+k);apply();
+    var k=c.hasAttribute('data-group')?'group':'area',v=c.getAttribute('data-'+k);if(state[k]===v)return;state[k]=v;apply(true);
   }
+  function clearAll(focus){state={group:'all',area:'all',q:''};if(q)q.value='';apply(true);if(focus&&q)q.focus()}
   build();
   if(typesBox)typesBox.addEventListener('click',onChip);
   if(areasBox)areasBox.addEventListener('click',onChip);
-  var qt;if(q){q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=q.value;apply()},80)});q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';state.q='';apply()}})}
-  if(clearBtn)clearBtn.addEventListener('click',function(){state={group:'all',area:'all',q:''};if(q)q.value='';apply();if(q)q.focus()});
-  apply();
+  var qt;if(q){q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){if(state.q===q.value)return;state.q=q.value;apply(true)},120)});q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';state.q='';apply(true)}})}
+  if(clearBtn)clearBtn.addEventListener('click',function(){clearAll(true)});
+  empty.addEventListener('click',function(e){if(e.target.closest('[data-ppx-clear]'))clearAll(true)});
+
+  /* initial state, no animation */
+  (function(){var ok=data.filter(matches),n=ok.length,p=plan(n);layoutCtas(p,n);setDelays(null);updateUI(ok);placeInd(true);setTimeout(function(){setStats(ok,true)},380)})();
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){placeInd(true)});
+  if(window.ResizeObserver&&areasBox)new ResizeObserver(function(){placeInd(true)}).observe(areasBox);
+  var rz;window.addEventListener('resize',function(){cancelAnimationFrame(rz);rz=requestAnimationFrame(function(){var p=plan(curN);layoutCtas(p,curN);setDelays(null);placeInd(true)})});
 })();
 </script>
 
@@ -2628,7 +2802,10 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
     }
     if(svc)body.appendChild(svc.cloneNode(true));
     body.scrollTop=0;
+    var nv=tiles.filter(function(x){return !x.hidden}).length<2?'none':'';m.querySelector('.pg-prev').style.display=nv;m.querySelector('.pg-next').style.display=nv;
+    panel.classList.remove('pg-sw');void panel.offsetWidth;panel.classList.add('pg-sw');
   }
+  function step(d){var n=tiles.length,k=cur;for(var c=0;c<n;c++){k=(k+d+n)%n;if(!tiles[k].hidden){fill(k);return}}fill(cur)}
   function open(i,opener){
     clearTimeout(tm);last=opener||document.activeElement;fill(i);
     m.hidden=false;m.setAttribute('aria-hidden','false');document.documentElement.classList.add('pg-lock');
@@ -2643,13 +2820,13 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
   sec.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.pg-open');if(!b)return;var t=b.closest('.pg-tile');open(tiles.indexOf(t),b)});
   m.addEventListener('mousedown',function(e){if(e.target===m)close()});
   m.querySelector('.pg-x').addEventListener('click',close);
-  m.querySelector('.pg-prev').addEventListener('click',function(){fill(cur-1)});
-  m.querySelector('.pg-next').addEventListener('click',function(){fill(cur+1)});
+  m.querySelector('.pg-prev').addEventListener('click',function(){step(-1)});
+  m.querySelector('.pg-next').addEventListener('click',function(){step(1)});
   document.addEventListener('keydown',function(e){
     if(m.hidden)return;
     if(e.key==='Escape'){e.preventDefault();close()}
-    else if(e.key==='ArrowLeft'){fill(cur-1)}
-    else if(e.key==='ArrowRight'){fill(cur+1)}
+    else if(e.key==='ArrowLeft'){step(-1)}
+    else if(e.key==='ArrowRight'){step(1)}
     else if(e.key==='Tab'){
       var f=[].slice.call(panel.querySelectorAll('button,a[href]')).filter(function(x){return x.offsetParent!==null});
       if(!f.length)return;var a=f[0],z=f[f.length-1];
@@ -2771,11 +2948,11 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
 })();
 </script>
 <script>
-/* Project tiles fade in as they scroll into view */
-(function(){var cs=[].slice.call(document.querySelectorAll('#progress .sp-card'));function show(c){c.classList.add('sp-in')}
+/* Project tiles and call-to-action tiles reveal as they scroll into view */
+(function(){var cs=[].slice.call(document.querySelectorAll('#progress .pg-tile,#progress .pg-cta'));function show(c){c.classList.add('sp-in')}
 if(!('IntersectionObserver' in window)){cs.forEach(show);return}
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.12});
-cs.forEach(function(c){io.observe(c)});setTimeout(function(){cs.forEach(show)},6000)})();
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){show(e.target);io.unobserve(e.target)}})},{threshold:.08});
+cs.forEach(function(c){io.observe(c)})})();
 </script>
 <script src="contact-modal.js" defer></script>
 <script src="chatbot.js" defer></script>

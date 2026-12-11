@@ -1660,6 +1660,110 @@ body.b.eh #pgModal .sp-svc li i{background:none!important;border:0!important;box
 #progress::before{background:none!important}
 #progress.pp-page{display:block!important;padding-top:clamp(128px,17vh,170px)!important;padding-bottom:0!important}
 </style>
+<style id="ppx-css">
+/* ===================== PROJECT PROGRESS — full page ===================== */
+#progress.pp-page{padding-top:clamp(140px,19vh,190px)!important}
+#progress.pp-page::after{display:none!important}
+#progress.pp-page::before{background:radial-gradient(55% 80% at 100% 0%,rgba(78,107,255,.2),transparent 70%),radial-gradient(45% 70% at 0% 30%,rgba(0,207,255,.1),transparent 70%)!important}
+.ppx-wrap{max-width:1400px;margin:0 auto;padding:0 clamp(16px,3vw,40px);box-sizing:border-box}
+.ppx-head{position:relative}
+.ppx-top{display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:26px 48px}
+.ppx-ttl{flex:1 1 520px;min-width:0}
+.ppx-eyebrow{display:inline-flex;align-items:center;gap:10px;margin:0 0 14px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0035fe}
+.ppx-eyebrow i{position:relative;display:block;width:9px;height:9px;border-radius:50%;background:#00cfff;flex:none}
+.ppx-eyebrow i::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid #00cfff;opacity:0;animation:ppxPulse 2.2s ease-out infinite}
+@keyframes ppxPulse{0%{transform:scale(.5);opacity:.9}100%{transform:scale(1.5);opacity:0}}
+#progress .ppx-h{margin:0 0 12px!important;width:auto!important;max-width:none!important;text-align:left!important;font-size:clamp(2.3rem,4.6vw,3.8rem)!important;font-weight:700;line-height:1.04!important;letter-spacing:-.025em;color:#0b1020}
+#progress .ppx-sub{margin:0!important;width:auto!important;max-width:580px!important;text-align:left!important;font-size:clamp(.98rem,1.15vw,1.1rem);line-height:1.6;color:#2c3563}
+.ppx-stats{list-style:none;margin:0;padding:0;display:flex;gap:12px;flex:none}
+.ppx-stats li{min-width:124px;margin:0;padding:15px 22px 14px;border-radius:18px;background:#fff;border:1px solid rgba(44,53,99,.1);box-shadow:0 20px 40px -28px rgba(0,53,254,.55)}
+.ppx-stats b{display:block;font-size:clamp(1.8rem,2.5vw,2.3rem);font-weight:700;line-height:1;letter-spacing:-.02em;color:#0035fe;font-variant-numeric:tabular-nums}
+.ppx-stats span{display:block;margin-top:7px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#5a6286}
+
+/* toolbar */
+.ppx-bar{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:clamp(24px,2.6vw,36px)}
+.ppx-chips{display:flex;flex-wrap:wrap;gap:8px}
+.ppx-chip{display:inline-flex;align-items:center;gap:8px;height:42px;padding:0 16px;border-radius:999px;border:1px solid rgba(44,53,99,.16);background:#fff;color:#2c3563;font:inherit;font-size:.88rem;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+.ppx-chip em{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;box-sizing:border-box;border-radius:999px;background:rgba(0,53,254,.08);color:#0035fe;font-style:normal;font-size:.72rem;font-weight:700}
+.ppx-chip:hover{border-color:rgba(0,53,254,.45);color:#0035fe}
+.ppx-chip[aria-pressed="true"]{background:#0035fe;border-color:#0035fe;color:#fff;box-shadow:0 12px 24px -14px rgba(0,53,254,.9)}
+.ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.2);color:#fff}
+.ppx-chip:focus-visible,.ppx-clear:focus-visible{outline:2px solid #4e6bff;outline-offset:3px}
+.ppx-seg{display:flex;gap:2px;padding:4px;border-radius:999px;background:rgba(0,53,254,.06);border:1px solid rgba(44,53,99,.1)}
+.ppx-seg .ppx-chip{height:34px;padding:0 14px;border:0;background:transparent}
+.ppx-seg .ppx-chip[aria-pressed="true"]{background:#fff;color:#0035fe;box-shadow:0 6px 14px -8px rgba(0,53,254,.6)}
+.ppx-seg .ppx-chip[aria-pressed="true"] em{background:rgba(0,53,254,.1);color:#0035fe}
+.ppx-search{position:relative;display:block;margin:0 0 0 auto;flex:0 1 310px;min-width:210px}
+.ppx-search svg{position:absolute;left:15px;top:50%;transform:translateY(-50%);width:18px;height:18px;color:#8a90ab;pointer-events:none;transition:color .25s}
+.ppx-search:focus-within svg{color:#0035fe}
+.ppx-search input{display:block;width:100%;height:42px;box-sizing:border-box;margin:0;padding:0 16px 0 44px;border-radius:999px;border:1px solid rgba(44,53,99,.16);background:#fff;color:#0b1020;font:inherit;font-size:.9rem;outline:none;-webkit-appearance:none;appearance:none;transition:border-color .25s,box-shadow .25s}
+.ppx-search input::placeholder{color:#9aa1bd;opacity:1}
+.ppx-search input:hover{border-color:rgba(0,53,254,.38)}
+.ppx-search input:focus{border-color:#0035fe;box-shadow:0 0 0 4px rgba(0,53,254,.14)}
+.ppx-meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;min-height:42px;margin-top:14px;font-size:.88rem;color:#5a6286}
+.ppx-meta b{color:#0b1020;font-weight:700}
+.ppx-clear{padding:0;border:0;background:none;font:inherit;font-size:.88rem;font-weight:700;color:#0035fe;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.ppx-clear[hidden]{display:none}
+#progress.pp-page .sp-wrap{margin-top:clamp(12px,1.4vw,20px)}
+
+/* tiles: type label, service chips on hover, dimmed when filtered out */
+#progress .pg-loc{display:flex;align-items:center;max-width:100%;min-width:0}
+#progress .pg-loc>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#progress .pg-loc>span:first-of-type{flex:none;max-width:100%}
+#progress .pg-ty{flex:0 1 auto;color:#c9d3ff;opacity:.9}
+#progress .pg-ty::before{content:"\00b7";margin:0 6px 0 5px;opacity:.75}
+#progress .pg-svc{display:none}
+@media(hover:hover){
+  #progress .pg-svc{display:flex;gap:6px;max-height:0;margin:0 -50px 0 0;opacity:0;overflow:hidden;transition:max-height .4s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .4s cubic-bezier(.2,.8,.2,1)}
+  #progress .pg-svc i{flex:0 1 auto;min-width:0;max-width:100%;padding:4px 9px;border-radius:999px;font-style:normal;font-size:.66rem;font-weight:600;line-height:1.25;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.28);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+  #progress .pg-svc i.pg-more{flex:none}
+  #progress .pg-tile:hover .pg-svc,#progress .pg-tile:has(:focus-visible) .pg-svc{max-height:32px;margin:0 -50px 8px 0;opacity:1}
+}
+#progress .pg-tile{transition:opacity .45s ease,filter .45s ease}
+#progress .pg-tile.is-dim{opacity:.16;filter:grayscale(1);pointer-events:none}
+body.b.eh #progress .pg-tile.is-dim{opacity:.24}
+
+/* dark mode */
+body.b.eh .ppx-eyebrow{color:#8fa3ff}
+body.b.eh #progress .ppx-h{color:#fff}
+body.b.eh #progress .ppx-sub{color:#dfe3f1}
+body.b.eh .ppx-stats li{background:#181c31;border-color:rgba(255,255,255,.1);box-shadow:0 20px 40px -28px rgba(0,0,0,.8)}
+body.b.eh .ppx-stats b{color:#8fa3ff}
+body.b.eh .ppx-stats span{color:#aab1d0}
+body.b.eh .ppx-chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#dfe3f1}
+body.b.eh .ppx-chip em{background:rgba(143,163,255,.18);color:#b9c6ff}
+body.b.eh .ppx-chip:hover{border-color:rgba(143,163,255,.55);color:#fff}
+body.b.eh .ppx-chip[aria-pressed="true"]{background:#0035fe;border-color:#0035fe;color:#fff}
+body.b.eh .ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.22);color:#fff}
+body.b.eh .ppx-seg{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+body.b.eh .ppx-seg .ppx-chip{background:transparent;border:0}
+body.b.eh .ppx-seg .ppx-chip[aria-pressed="true"]{background:rgba(255,255,255,.14);color:#fff;box-shadow:none}
+body.b.eh .ppx-seg .ppx-chip[aria-pressed="true"] em{background:rgba(255,255,255,.2);color:#fff}
+body.b.eh .ppx-search svg{color:#8a93b8}
+body.b.eh .ppx-search:focus-within svg{color:#8fa3ff}
+body.b.eh .ppx-search input{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.14);color:#fff}
+body.b.eh .ppx-search input::placeholder{color:#7f88ad}
+body.b.eh .ppx-search input:hover{border-color:rgba(143,163,255,.5)}
+body.b.eh .ppx-search input:focus{border-color:#4e6bff;box-shadow:0 0 0 4px rgba(78,107,255,.22)}
+body.b.eh .ppx-meta{color:#aab1d0}
+body.b.eh .ppx-meta b{color:#fff}
+body.b.eh .ppx-clear{color:#8fa3ff}
+body.b.eh #progress.pp-page::before{opacity:.7}
+
+/* small screens */
+@media(max-width:1023px){.ppx-top{align-items:flex-start}.ppx-stats{width:100%}.ppx-stats li{flex:1 1 0;min-width:0}}
+@media(max-width:760px){
+  #progress.pp-page{padding-top:clamp(112px,16vh,140px)!important}
+  .ppx-stats{gap:8px}.ppx-stats li{padding:12px 14px 11px;border-radius:14px}
+  .ppx-bar{gap:10px}
+  .ppx-chips{flex-wrap:nowrap;overflow-x:auto;width:100%;margin:0 calc(-1 * clamp(16px,3vw,40px));padding:2px clamp(16px,3vw,40px) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .ppx-chips::-webkit-scrollbar{display:none}
+  .ppx-seg{width:100%;box-sizing:border-box}.ppx-seg .ppx-chip{flex:1 1 0;justify-content:center;padding:0 8px}
+  .ppx-search{flex:1 1 100%;margin:0}
+}
+@media(prefers-reduced-motion:reduce){.ppx-eyebrow i::after{animation:none}#progress .pg-svc,#progress .pg-tile,.ppx-chip{transition:none}}
+</style>
+
 </head>
 <body x-data="{ page: 'progress', 'darkMode': false, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
   x-init="darkMode = JSON.parse(localStorage.getItem('darkMode')); $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
@@ -1748,7 +1852,17 @@ body.b.eh #pgModal .sp-svc li i{background:none!important;border:0!important;box
 <section id="progress" class="pp-page pj-soft-bg">
 
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><linearGradient id="spGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#4e6bff"/><stop offset="1" stop-color="#0035fe"/></linearGradient></defs></svg>
-<div x-data="{ sectionTitle: `Project Progress`, sectionTitleText: `Watch our active projects take shape, from design and supply to installation and handover.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
+<header class="ppx-head" aria-labelledby="ppxTitle">
+<div class="ppx-wrap ppx-top">
+<div class="ppx-ttl"><span class="ppx-eyebrow"><i aria-hidden="true"></i>Now building</span><h1 class="ppx-h" id="ppxTitle">Project Progress</h1><p class="ppx-sub">Watch our active projects take shape, from design and supply to installation and handover.</p></div>
+<ul class="ppx-stats" aria-label="Project summary"><li><b data-ppx="count">13</b><span>Active projects</span></li><li><b data-ppx="locs">7</b><span>Locations</span></li><li><b data-ppx="types">7</b><span>Project types</span></li></ul>
+</div>
+<div class="ppx-wrap ppx-bar" role="search" aria-label="Filter projects">
+<div class="ppx-chips" id="ppxTypes" role="group" aria-label="Project type"></div>
+<label class="ppx-search"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="ppxQ" placeholder="Search projects or services" aria-label="Search projects" autocomplete="off"></label>
+</div>
+<div class="ppx-wrap ppx-meta"><div class="ppx-seg" id="ppxAreas" role="group" aria-label="Area"></div><span class="ppx-count" id="ppxCount" role="status" aria-live="polite">Showing all projects</span><button type="button" class="ppx-clear" id="ppxClear" hidden>Clear filters</button></div>
+</header>
 <div class="sp-wrap">
 <div class="sp-grid sp-grid-feat">
 <article data-slug="cultural-center-of-the-philippines" class="sp-card pg-tile sp-feat" data-awarded="" data-completed="" style="--i:0"><div class="sp-media"><span class="sp-badge">Featured project</span><div class="pj-img"><img src="ccp.jpg" alt="Sample Theater" loading="lazy" decoding="async" onerror="this.remove()"></div><div class="pg-cap"><span class="pg-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></span><h3 class="pg-name">Cultural Center of the Philippines</h3></div><button type="button" class="pg-open" aria-haspopup="dialog" aria-label="View details: Cultural Center of the Philippines"><i class="pg-plus" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></button></div><div class="sp-cbody" hidden><ul class="pj-meta"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg><span>Metro Manila</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V3h11v6h5v12h-6v-4h-3v4H4zM7 6v2h2V6H7zm0 4v2h2v-2H7zm0 4v2h2v-2H7zm4-8v2h2V6h-2zm0 4v2h2v-2h-2zm7 2v2h2v-2h-2zm0 4v2h2v-2h-2z"/></svg><span>Performing Arts Theater</span></li></ul><div class="sp-scope"><span class="sp-scope-l">Scope of work</span><p class="sp-scope-p">Supply and delivery of work and stage lighting systems; supply and installation of lighting controls, control panels, devices, and wiring; installation and testing of lighting systems for the building and stage; supply and installation of sound systems for Tanghalang Nicanor Abelardo; supply of intercom and speaker systems; installation of the necessary wiring and provisions for the systems.</p></div><div class="sp-svc"><span class="sp-svc-l">Services we offered</span><ul><li style="--k:0"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>House &amp; Stage Lighting</span></li><li style="--k:1"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Lighting Controls &amp; Panels</span></li><li style="--k:2"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Sound System</span></li><li style="--k:3"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>Intercom</span></li><li style="--k:4"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></i><span>LED Monitor Speakers</span></li></ul></div></div></article>
@@ -1769,6 +1883,95 @@ body.b.eh #pgModal .sp-svc li i{background:none!important;border:0!important;box
 <a class="pg-cta" href="CONTACT.html"><span class="pg-cta-k">Your project next</span><strong>Have a project in mind?</strong><span class="pg-cta-go">Start a conversation <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a><a class="pg-cta pg-cta2" href="completedprojects.html"><span class="pg-cta-k">Our track record</span><strong>See completed projects</strong><span class="pg-cta-go">Browse the list <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a></div>
 </div>
 </section>
+<script>
+/* Project Progress page: type label + service chips on tiles, stats, filters and search.
+   Everything is read from the tiles, so adding a project only means adding its tile. */
+(function(){
+  var sec=document.getElementById('progress');if(!sec)return;
+  var tiles=[].slice.call(sec.querySelectorAll('.pg-tile'));if(!tiles.length)return;
+
+  /* ---- EDIT HERE: how project types are shown and grouped ---- */
+  var TYPE_SHORT={'Performing Arts Theater':'Theater','Hotel & Resort':'Hotel','Corporate Office':'Office','Stadium':'Venue','Commercial Development':'Commercial','Retail':'Retail','Sales Gallery':'Gallery'};
+  var TYPE_GROUP={'Performing Arts Theater':'Theaters & Venues','Stadium':'Theaters & Venues','Hotel & Resort':'Hotels & Resorts','Corporate Office':'Commercial & Retail','Commercial Development':'Commercial & Retail','Retail':'Commercial & Retail','Sales Gallery':'Commercial & Retail'};
+  var GROUP_ORDER=['Hotels & Resorts','Theaters & Venues','Commercial & Retail'];
+  function areaOf(loc){return /cebu|visayas|mactan/i.test(loc)?'Cebu & Visayas':'Metro Manila'}
+  var AREA_ORDER=['Metro Manila','Cebu & Visayas'];
+  /* ------------------------------------------------------------ */
+
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+  var data=tiles.map(function(el){
+    var loc=(el.querySelector('.pg-loc span')||{}).textContent||'';
+    var metas=[].map.call(el.querySelectorAll('.pj-meta li span'),function(x){return x.textContent.trim()});
+    var type=metas[1]||'';
+    var svc=[].map.call(el.querySelectorAll('.sp-svc li span'),function(x){return x.textContent.trim()}).filter(Boolean);
+    var name=(el.querySelector('.pg-name')||{}).textContent||'';
+    var scope=(el.querySelector('.sp-scope-p')||{}).textContent||'';
+    var d={el:el,name:name.trim(),loc:loc.trim(),type:type,group:TYPE_GROUP[type]||'Other',area:areaOf(loc),svc:svc,
+      hay:[name,loc,type,svc.join(' '),scope].join(' ').toLowerCase()};
+    /* type next to the place on the tile */
+    var locEl=el.querySelector('.pg-loc');
+    if(locEl&&type){var t=document.createElement('span');t.className='pg-ty';t.textContent=TYPE_SHORT[type]||type;locEl.appendChild(t)}
+    /* main service + count, shown when the tile is hovered */
+    var cap=el.querySelector('.pg-cap');
+    if(cap&&svc.length){
+      var w=document.createElement('span');w.className='pg-svc';w.setAttribute('aria-hidden','true');
+      w.innerHTML='<i>'+esc(svc[0])+'</i>'+(svc.length>1?'<i class="pg-more">+'+(svc.length-1)+'</i>':'');
+      cap.insertBefore(w,cap.firstChild);
+    }
+    return d;
+  });
+
+  /* ---- stats ---- */
+  function uniq(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i})}
+  var stat={count:data.length,locs:uniq(data.map(function(d){return d.loc})).length,types:uniq(data.map(function(d){return d.type})).length};
+  var statEls={};[].forEach.call(document.querySelectorAll('[data-ppx]'),function(b){statEls[b.getAttribute('data-ppx')]=b;b.textContent=stat[b.getAttribute('data-ppx')]});
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce&&'IntersectionObserver' in window){
+    var host=document.querySelector('.ppx-stats');
+    if(host){
+      Object.keys(statEls).forEach(function(k){statEls[k].textContent='0'});
+      var run=function(){var t0=performance.now();(function f(n){var p=Math.min(1,(n-t0)/900),e=1-Math.pow(1-p,3);Object.keys(statEls).forEach(function(k){statEls[k].textContent=Math.round(stat[k]*e)});if(p<1)requestAnimationFrame(f)})(t0)};
+      new IntersectionObserver(function(es,io){if(es[0].isIntersecting){run();io.disconnect()}},{threshold:.4}).observe(host);
+      setTimeout(function(){Object.keys(statEls).forEach(function(k){if(statEls[k].textContent==='0')statEls[k].textContent=stat[k]})},4000);
+    }
+  }
+
+  /* ---- filters ---- */
+  var state={group:'all',area:'all',q:''};
+  var typesBox=document.getElementById('ppxTypes'),areasBox=document.getElementById('ppxAreas'),q=document.getElementById('ppxQ'),countEl=document.getElementById('ppxCount'),clearBtn=document.getElementById('ppxClear');
+  function groups(){var g=GROUP_ORDER.filter(function(x){return data.some(function(d){return d.group===x})});if(data.some(function(d){return d.group==='Other'}))g.push('Other');return g}
+  function areas(){return AREA_ORDER.filter(function(x){return data.some(function(d){return d.area===x})})}
+  function chip(label,n,key,val){return '<button type="button" class="ppx-chip" data-'+key+'="'+esc(val)+'" aria-pressed="'+(state[key]===val?'true':'false')+'">'+esc(label)+'<em>'+n+'</em></button>'}
+  function build(){
+    if(typesBox)typesBox.innerHTML=chip('All projects',data.length,'group','all')+groups().map(function(g){return chip(g,data.filter(function(d){return d.group===g}).length,'group',g)}).join('');
+    if(areasBox){var ar=areas();areasBox.innerHTML=ar.length>1?chip('All areas',data.length,'area','all')+ar.map(function(a){return chip(a,data.filter(function(d){return d.area===a}).length,'area',a)}).join(''):'';areasBox.hidden=ar.length<2}
+  }
+  function apply(){
+    var term=state.q.trim().toLowerCase(),n=0;
+    data.forEach(function(d){
+      var ok=(state.group==='all'||d.group===state.group)&&(state.area==='all'||d.area===state.area)&&(!term||d.hay.indexOf(term)>-1);
+      d.el.classList.toggle('is-dim',!ok);
+      if('inert' in d.el)d.el.inert=!ok;
+      if(ok)n++;
+    });
+    var active=state.group!=='all'||state.area!=='all'||term;
+    if(countEl)countEl.innerHTML=!active?'Showing all <b>'+data.length+'</b> projects':(n?'Showing <b>'+n+'</b> of '+data.length+' projects':'No projects match your filters');
+    if(clearBtn)clearBtn.hidden=!active;
+    [].forEach.call(sec.querySelectorAll('.ppx-chip'),function(c){var k=c.hasAttribute('data-group')?'group':'area';c.setAttribute('aria-pressed',state[k]===c.getAttribute('data-'+k)?'true':'false')});
+  }
+  function onChip(e){
+    var c=e.target.closest&&e.target.closest('.ppx-chip');if(!c)return;
+    var k=c.hasAttribute('data-group')?'group':'area';state[k]=c.getAttribute('data-'+k);apply();
+  }
+  build();
+  if(typesBox)typesBox.addEventListener('click',onChip);
+  if(areasBox)areasBox.addEventListener('click',onChip);
+  var qt;if(q){q.addEventListener('input',function(){clearTimeout(qt);qt=setTimeout(function(){state.q=q.value;apply()},80)});q.addEventListener('keydown',function(e){if(e.key==='Escape'&&q.value){q.value='';state.q='';apply()}})}
+  if(clearBtn)clearBtn.addEventListener('click',function(){state={group:'all',area:'all',q:''};if(q)q.value='';apply();if(q)q.focus()});
+  apply();
+})();
+</script>
+
 </main>
 <footer>
 <div class="bb ze ki xn 2xl:ud-px-0">

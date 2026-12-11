@@ -1724,7 +1724,7 @@ body.b.eh #progress .pvo-chips a:hover,body.b.eh #progress .pvo-chips a:focus-vi
 <main>
 <section id="av-hero" class="hf-hero">
   <div class="hf-stage" aria-hidden="true">
-    <img class="hf-slide on" src="image_hero.mp4" fetchpriority="high" alt="" aria-hidden="true" decoding="async">
+    <video class="hf-slide on" id="hfVideo" poster="image_hero.jpg" autoplay muted loop playsinline preload="auto" disablepictureinpicture tabindex="-1" aria-hidden="true"><source src="image_hero.mp4" type="video/mp4"></video>
     <div class="hf-shade" aria-hidden="true"></div>
   </div>
   <div class="av-wrap hf-content">
@@ -3118,5 +3118,22 @@ document.querySelectorAll('.ab-panel').forEach(function(p){p.classList.toggle('o
 </script>
 <script src="contact-modal.js" defer></script>
 <script src="chatbot.js" defer></script>
+<script>
+/* hero video: starts muted, pauses when off screen or when reduced motion is on, poster image shows until it plays */
+(function(){
+  var v=document.getElementById('hfVideo');if(!v)return;
+  v.muted=true;v.defaultMuted=true;
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function go(){var p=v.play();if(p&&p.catch)p.catch(function(){})}
+  if(reduce){v.removeAttribute('autoplay');v.pause();return}
+  go();
+  document.addEventListener('visibilitychange',function(){document.hidden?v.pause():go()});
+  if('IntersectionObserver' in window){
+    new IntersectionObserver(function(en){en[0].isIntersecting?go():v.pause()},{threshold:.1}).observe(v);
+  }
+  /* some phones block autoplay until the first touch */
+  ['touchstart','click','scroll'].forEach(function(t){addEventListener(t,function f(){if(v.paused)go();removeEventListener(t,f)},{passive:true,once:true})});
+})();
+</script>
 </body>
 </html>

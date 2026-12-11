@@ -1725,20 +1725,23 @@ body.b.eh #progress .pvo-chips a:hover,body.b.eh #progress .pvo-chips a:focus-vi
     </div>
   </div>
 </section>
-<section id="video-showcase" class="w-full bg-slate-900 py-0 overflow-hidden">
-  <div class="w-full relative group" id="video-container">
-    <video
-      id="scroll-autoplay-video"
-      class="w-full h-[450px] sm:h-[550px] md:h-[650px] lg:h-[750px] object-cover block cursor-pointer"
-      muted
-      loop
-      playsinline
-      autoplay
-      controls
-      preload="auto">
+<style id="vs-css">
+/* ===== video showcase: the frame keeps its size while the video loads, the video plays only while on screen ===== */
+#video-showcase{padding:0!important;background:#050920;overflow:hidden}
+#video-showcase .vsc-frame{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;max-height:100vh;max-height:min(100svh,1080px);overflow:hidden;background:radial-gradient(60% 70% at 50% 40%,#16205e 0%,#0a1042 45%,#050920 100%)}
+#video-showcase .vsc-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;background:transparent;cursor:pointer}
+#video-showcase .vsc-load{position:absolute;z-index:2;left:50%;top:50%;width:46px;height:46px;margin:-23px 0 0 -23px;box-sizing:border-box;border-radius:50%;border:3px solid rgba(255,255,255,.3);border-top-color:#fff;background:rgba(5,9,32,.35);box-shadow:0 0 0 12px rgba(5,9,32,.35);opacity:0;pointer-events:none;transition:opacity .25s;animation:vscSpin .9s linear infinite}
+#video-showcase .vsc-frame.is-loading .vsc-load{opacity:1}
+@keyframes vscSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){#video-showcase .vsc-load{animation-duration:2.4s}}
+</style>
+<section id="video-showcase" aria-label="Systech company video">
+  <div class="vsc-frame" id="video-container">
+    <video id="scroll-autoplay-video" class="vsc-video" muted loop playsinline controls preload="metadata" poster="systech_ads_poster.jpg">
       <source src="systech_ads.mp4" type="video/mp4" />
       Your browser does not support the video tag.
     </video>
+    <span class="vsc-load" aria-hidden="true"></span>
   </div>
 </section>
 <section id="features-section" class="systech-features-wrapper pj-soft-bg">
@@ -2159,27 +2162,41 @@ body.b.eh #support #formStatus.err{background:rgba(255,107,97,.1);border-color:r
 function toggleFeatureCard(c){var o=c.classList.toggle('expanded');c.setAttribute('aria-expanded',o?'true':'false')}
 document.addEventListener('keydown',function(e){var c=e.target;if(c&&c.classList&&c.classList.contains('feature-card')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();toggleFeatureCard(c)}});
 (function(){
+  /* Company video: plays only while it is on screen, pauses when scrolled away, starts again when scrolled back.
+     Hovering it also starts it. Starts muted (browsers require that); sound is used if the visitor already interacted with the page. */
   var v=document.getElementById('scroll-autoplay-video');
   if(!v)return;
-  v.removeAttribute('muted');
-  function tryWithSound(){
-    v.muted=false;
+  var frame=document.getElementById('video-container');
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var inView=false,seen=0,userPaused=false,ours=false,soundTried=false;
+  function loading(on){if(frame)frame.classList.toggle('is-loading',on)}
+  function play(){
+    if(!v.paused)return;
+    if(!soundTried){soundTried=true;if(navigator.userActivation&&navigator.userActivation.hasBeenActive)v.muted=false}
+    loading(true);
     var p=v.play();
-    if(p&&p.catch)p.catch(function(){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){})});
+    if(p&&p.catch)p.catch(function(){
+      if(!v.muted){v.muted=true;var p2=v.play();if(p2&&p2.catch)p2.catch(function(){loading(false)})}
+      else loading(false);
+    });
   }
-  function unmuteOnInteract(){
-    v.muted=false;
-    var p=v.play();
-    if(p&&p.catch)p.catch(function(){});
-    ['click','touchstart','keydown','scroll'].forEach(function(t){removeEventListener(t,unmuteOnInteract)});
-  }
-  ['click','touchstart','keydown','scroll'].forEach(function(t){addEventListener(t,unmuteOnInteract,{passive:true})});
-  if('IntersectionObserver' in window){
-    new IntersectionObserver(function(es){es.forEach(function(e){
-      if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else{v.pause()}
-    })},{threshold:.15}).observe(v);
-  }
-  tryWithSound();
+  function stop(){if(!v.paused){ours=true;v.pause()}loading(false)}
+  v.addEventListener('pause',function(){if(ours){ours=false;return}if(inView)userPaused=true;loading(false)});
+  ['playing','error','abort'].forEach(function(t){v.addEventListener(t,function(){loading(false)})});
+  v.addEventListener('waiting',function(){if(!v.paused)loading(true)});
+  document.addEventListener('visibilitychange',function(){
+    if(document.hidden)stop();else if(inView&&!userPaused&&!reduce)play();
+  });
+  if(frame)frame.addEventListener('mouseenter',function(){if(seen>.05&&!userPaused)play()});
+  if(!('IntersectionObserver' in window))return;
+  var ths=[];for(var k=0;k<=20;k++)ths.push(k/20);
+  new IntersectionObserver(function(es){
+    var e=es[es.length-1],vh=(e.rootBounds&&e.rootBounds.height)||window.innerHeight;
+    var room=Math.min(e.boundingClientRect.height,vh)||1;
+    seen=e.intersectionRect.height/room;
+    if(seen>=.4){inView=true;if(!reduce&&!userPaused)play()}
+    else if(seen<.2){inView=false;userPaused=false;stop()}
+  },{threshold:ths}).observe(v);
 })();
 (function(){
   function seen(list,cb,th){

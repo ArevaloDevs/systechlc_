@@ -1658,19 +1658,21 @@ body.b.eh #completed .cvo-tile{box-shadow:0 22px 40px -26px #000}
 #progress .pvo-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
 #progress .pvo-card{position:relative;display:block;min-width:0;aspect-ratio:4/5;border-radius:28px;overflow:hidden;isolation:isolate;background:linear-gradient(135deg,#0b1240,#0035fe);color:#fff!important;text-decoration:none!important;box-shadow:0 26px 44px -30px rgba(5,9,32,.75)}
 #progress .pvo-card>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
-#progress .pvo-card:hover>img,#progress .pvo-card:focus-visible>img{transform:scale(1.06)}
+#progress .pvo-card:hover>img,#progress .pvo-card:focus-visible>img{transform:scale(1.07)}
 #progress .pvo-card::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(to top,rgba(5,9,32,.82) 0%,rgba(5,9,32,.3) 42%,rgba(5,9,32,0) 66%),linear-gradient(to bottom,rgba(5,9,32,.35),rgba(5,9,32,0) 28%)}
 #progress .pvo-info{position:absolute;z-index:2;left:14px;right:14px;bottom:14px;display:flex;flex-direction:column;gap:7px;padding:16px 18px 14px;border-radius:20px;background:rgba(7,12,38,.52);border:1px solid rgba(255,255,255,.18);-webkit-backdrop-filter:blur(14px) saturate(1.2);backdrop-filter:blur(14px) saturate(1.2);transition:background .4s,transform .45s cubic-bezier(.2,.8,.2,1)}
-#progress .pvo-card:hover .pvo-info,#progress .pvo-card:focus-visible .pvo-info{background:rgba(0,35,160,.62);transform:translateY(-4px)}
+#progress .pvo-card:hover .pvo-info,#progress .pvo-card:focus-visible .pvo-info{transform:translateY(-3px)}
+#progress .pvo-card:hover,#progress .pvo-card:focus-visible{box-shadow:0 26px 46px -18px rgba(0,53,254,.55)}
 #progress .pvo-loc{display:inline-flex;align-items:center;gap:6px;font-size:.74rem;font-weight:600;letter-spacing:.03em;color:#c9d3ff}
 #progress .pvo-loc svg{width:13px;height:13px;fill:currentColor;flex:none}
-#progress .pvo-nm{display:block;font-size:clamp(1.08rem,1.7vw,1.4rem);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff}
-#progress .pvo-tags{display:flex;flex-wrap:wrap;gap:6px}
+#progress .pvo-nm{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;min-height:2.4em;font-size:clamp(1rem,1.2vw,1.15rem);font-weight:700;line-height:1.2;letter-spacing:-.01em;color:#fff}
+#progress .pvo-tags{display:flex;flex-wrap:wrap;align-content:flex-start;gap:6px;min-height:78px}
 #progress .pvo-tags em{font-style:normal;padding:4px 10px;border-radius:999px;font-size:.66rem;font-weight:600;color:#fff;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22)}
 #progress .pvo-tags em.pvo-plus{background:transparent;color:#c9d3ff}
-#progress .pvo-go{display:inline-flex;align-items:center;gap:8px;margin-top:2px;padding-top:9px;border-top:1px solid rgba(255,255,255,.2);font-size:.78rem;font-weight:700;letter-spacing:.04em;color:#fff}
-#progress .pvo-go svg{width:16px;height:16px;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-#progress .pvo-card:hover .pvo-go svg{transform:translateX(5px)}
+#progress .pvo-go{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);font-size:.82rem;font-weight:700;letter-spacing:.04em;color:#fff}
+#progress .pvo-pb{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;color:#fff;background:rgba(5,9,32,.42);border:1px solid rgba(255,255,255,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);transition:background .3s,border-color .3s,transform .45s cubic-bezier(.2,.8,.2,1)}
+#progress .pvo-pb svg{width:15px;height:15px}
+#progress .pvo-card:hover .pvo-pb,#progress .pvo-card:focus-visible .pvo-pb{background:#0035fe;border-color:#0035fe;transform:rotate(90deg)}
 #progress .pvo-more{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px 28px;align-items:start;margin-top:clamp(22px,2.6vw,34px);padding-top:clamp(20px,2.4vw,28px);border-top:1px solid rgba(0,53,254,.16)}
 #progress .pvo-more-l{padding-top:9px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0035fe;white-space:nowrap}
 #progress .pvo-chips{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;list-style:none}
@@ -1682,25 +1684,27 @@ body.b.eh #completed .cvo-tile{box-shadow:0 22px 40px -26px #000}
 #progress .pvo-chips a:hover i,#progress .pvo-chips a:focus-visible i{background:#00cfff}
 #progress .pvo-chips a:hover small,#progress .pvo-chips a:focus-visible small{color:#c9d3ff}
 /* entrance */
-#progress .pvo-card{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:calc(var(--i,0) * 90ms)}
+#progress .pvo-card{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1),box-shadow .45s;transition-delay:calc(var(--i,0) * 90ms),calc(var(--i,0) * 90ms),0s}
 html.pvo-ready #progress .pvo-cards:not(.pvo-in) .pvo-card{opacity:0;transform:translateY(26px)}
 /* dark mode */
 body.b.eh #progress .pvo-eyebrow,body.b.eh #progress .pvo-more-l{color:#8fa3ff}
 body.b.eh #progress .pvo-h{color:#fff}
 body.b.eh #progress .pvo-sub{color:#dfe3f1}
 body.b.eh #progress .pvo-card{box-shadow:0 26px 44px -28px #000}
+body.b.eh #progress .pvo-card:hover,body.b.eh #progress .pvo-card:focus-visible{box-shadow:0 26px 46px -18px rgba(78,107,255,.6)}
 body.b.eh #progress .pvo-more{border-top-color:rgba(143,163,255,.22)}
 body.b.eh #progress .pvo-chips a{background:#181c31;border-color:rgba(143,163,255,.26);color:#eef1ff!important}
 body.b.eh #progress .pvo-chips a small{color:#99a1cc}
 body.b.eh #progress .pvo-chips a:hover,body.b.eh #progress .pvo-chips a:focus-visible{background:#4e6bff;border-color:#4e6bff;color:#fff!important}
 /* responsive */
-@media(max-width:1023px){#progress .pvo-card{aspect-ratio:3/4}#progress .pvo-info{padding:14px 16px 13px;left:10px;right:10px;bottom:10px}#progress .pvo-tags{display:none}}
+@media(max-width:1180px){#progress .pvo-nm{min-height:3.6em}}
+@media(max-width:1023px){#progress .pvo-nm{min-height:3.6em;font-size:1rem}#progress .pvo-card{aspect-ratio:3/4}#progress .pvo-info{padding:14px 16px 13px;left:10px;right:10px;bottom:10px}#progress .pvo-tags{display:none}}
 @media(max-width:760px){#progress .pvo-head{align-items:flex-start}
 #progress .pvo-cards{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1 * clamp(16px,3vw,32px));padding:2px clamp(16px,3vw,32px) 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 #progress .pvo-cards::-webkit-scrollbar{display:none}
 #progress .pvo-card{flex:0 0 78%;aspect-ratio:4/5;scroll-snap-align:center;border-radius:24px}
 #progress .pvo-more{grid-template-columns:minmax(0,1fr);gap:10px}#progress .pvo-more-l{padding-top:0}#progress .pvo-chips a small{display:none}}
-@media(prefers-reduced-motion:reduce){#progress .pvo-card,#progress .pvo-card>img,#progress .pvo-info{transition:none}#progress .pvo-eyebrow i::after{animation:none}html.pvo-ready #progress .pvo-cards:not(.pvo-in) .pvo-card{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){#progress .pvo-card,#progress .pvo-card>img,#progress .pvo-info,#progress .pvo-pb{transition:none}#progress .pvo-eyebrow i::after{animation:none}html.pvo-ready #progress .pvo-cards:not(.pvo-in) .pvo-card{opacity:1;transform:none}}
 </style>
 
 
@@ -1820,7 +1824,7 @@ body.b.eh #progress .pvo-chips a:hover,body.b.eh #progress .pvo-chips a:focus-vi
 </section>
 <section id="stats" class="pj-soft-bg" aria-label="Systech at a glance"><div class="st-wrap"><div class="sp-stats"><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg></i><div class="st-tx"><b>30+</b><span>Active projects</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.5"/></svg></i><div class="st-tx"><b data-completed-count>103</b><span>Projects completed</span></div></div><div class="sp-stat"><i class="st-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></i><div class="st-tx"><b>24/7</b><span>Service center support</span></div></div></div></div></section>
 <section id="whysys" class="pj-soft-bg"><i class="tm-dots" aria-hidden="true"></i><div class="tm-wrap"><header class="tm-head"><span class="tm-eyebrow">Why Systech</span><h2 class="tm-h">From first drawing to final switch-on, we stay with you</h2></header><div class="tm-cols"><div class="tm-txt"><p>Since 2008, Systech Lighting &amp; Controls, Inc. has planned, supplied and installed lighting, controls, audio-visual and sound systems across the Philippines. You see the result first in 3D renderings, so the finished space matches what you approved.</p><p>Our work does not end at handover. A dedicated Customer Care department and a 24/7 service center keep every installation running, from hotels and resorts to landmark theatres.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Explore everything we offer in our <a href="#services">services</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Browse our <a href="completedprojects.html">completed projects</a>.</p><p class="tm-line"><span class="tm-pt" aria-hidden="true">👉</span> Planning a project? <a href="CONTACT.html">Talk to us</a> early.</p></div><figure class="tm-photo"><img src="team_systech.jpg" alt="Systech Lighting &amp; Controls, Inc. delivering lighting and audio-visual projects" loading="lazy" decoding="async" onerror="this.style.visibility='hidden'"></figure></div></div></section>
-<section id="progress" class="pj-soft-bg" aria-labelledby="pvoTitle"><div class="pvo-wrap"><header class="pvo-head"><div class="pvo-hd"><span class="pvo-eyebrow"><i aria-hidden="true"></i>Now building</span><h2 class="pvo-h" id="pvoTitle">Project Progress</h2><p class="pvo-sub">Watch our active projects take shape, from design and supply to installation and handover.</p></div><a class="pvo-btn" href="projectprogress.html"><span>View all projects</span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></header><div class="pvo-cards"><a class="pvo-card" href="projectprogress.html#p-cultural-center-of-the-philippines" style="--i:0" aria-label="Cultural Center of the Philippines, Metro Manila: view project"><img src="ccp.jpg" alt="Cultural Center of the Philippines" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Metro Manila</span><strong class="pvo-nm">Cultural Center of the Philippines</strong><span class="pvo-tags"><em>House &amp; Stage Lighting</em><em>Lighting Controls &amp; Panels</em><em class="pvo-plus">+3 more</em></span><span class="pvo-go">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><a class="pvo-card" href="projectprogress.html#p-nustar-cebu-integrated-resort-performing-arts-theater" style="--i:1" aria-label="NUSTAR Cebu Integrated Resort (Performing Arts Theater), Cebu: view project"><img src="CIR.jpg" alt="NUSTAR Cebu Integrated Resort (Performing Arts Theater)" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cebu</span><strong class="pvo-nm">NUSTAR Cebu Integrated Resort (Performing Arts Theater)</strong><span class="pvo-tags"><em>Audio-Visual System</em><em>Video &amp; Presentation</em><em class="pvo-plus">+1 more</em></span><span class="pvo-go">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a><a class="pvo-card" href="projectprogress.html#p-west-side-resort-manila" style="--i:2" aria-label="West Side Resort Manila, Metro Manila: view project"><img src="WESTSIDE.jpg" alt="West Side Resort Manila" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Metro Manila</span><strong class="pvo-nm">West Side Resort Manila</strong><span class="pvo-tags"><em>Audio-Visual System</em><em>Atrium Lighting</em><em class="pvo-plus">+1 more</em></span><span class="pvo-go">View project <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span></a></div><div class="pvo-more"><span class="pvo-more-l">Also in progress</span><ul class="pvo-chips"><li><a href="projectprogress.html#p-apollo-theater"><i aria-hidden="true"></i>Apollo Theater<small>Metro Manila</small></a></li><li><a href="projectprogress.html#p-bdo-corporate-center-makati"><i aria-hidden="true"></i>BDO Corporate Center, Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-meralco-theater"><i aria-hidden="true"></i>Meralco Theater<small>Metro Manila</small></a></li><li><a href="projectprogress.html#p-mactan-world-museum"><i aria-hidden="true"></i>Mactan World Museum<small>Visayas</small></a></li><li><a href="projectprogress.html#p-arcovia-park-place"><i aria-hidden="true"></i>Arcovia Park Place<small>Pasig City</small></a></li><li><a href="projectprogress.html#p-okada-manila"><i aria-hidden="true"></i>Okada Manila<small>Parañaque City</small></a></li><li><a href="projectprogress.html#p-rustan-s-makati"><i aria-hidden="true"></i>Rustan&#x27;s Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-mandarin-oriental-hotel-makati"><i aria-hidden="true"></i>Mandarin Oriental Hotel Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-crimson-resort-and-spa-mactan"><i aria-hidden="true"></i>Crimson Resort and Spa Mactan<small>Mactan, Cebu</small></a></li><li><a href="projectprogress.html#p-jw-marriott-sales-gallery"><i aria-hidden="true"></i>JW Marriott Sales Gallery<small>Metro Manila</small></a></li></ul></div></div></section>
+<section id="progress" class="pj-soft-bg" aria-labelledby="pvoTitle"><div class="pvo-wrap"><header class="pvo-head"><div class="pvo-hd"><span class="pvo-eyebrow"><i aria-hidden="true"></i>Now building</span><h2 class="pvo-h" id="pvoTitle">Project Progress</h2><p class="pvo-sub">Watch our active projects take shape, from design and supply to installation and handover.</p></div><a class="pvo-btn" href="projectprogress.html"><span>View all projects</span><i aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></i></a></header><div class="pvo-cards"><a class="pvo-card" href="projectprogress.html#p-cultural-center-of-the-philippines" style="--i:0" aria-label="Cultural Center of the Philippines, Metro Manila: view project"><img src="ccp.jpg" alt="Cultural Center of the Philippines" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Metro Manila</span><strong class="pvo-nm">Cultural Center of the Philippines</strong><span class="pvo-tags"><em>House &amp; Stage Lighting</em><em>Lighting Controls &amp; Panels</em><em class="pvo-plus">+3 more</em></span><span class="pvo-go"><span>View project</span><i class="pvo-pb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span></span></a><a class="pvo-card" href="projectprogress.html#p-nustar-cebu-integrated-resort-performing-arts-theater" style="--i:1" aria-label="NUSTAR Cebu Integrated Resort (Performing Arts Theater), Cebu: view project"><img src="CIR.jpg" alt="NUSTAR Cebu Integrated Resort (Performing Arts Theater)" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Cebu</span><strong class="pvo-nm">NUSTAR Cebu Integrated Resort (Performing Arts Theater)</strong><span class="pvo-tags"><em>Audio-Visual System</em><em>Video &amp; Presentation</em><em class="pvo-plus">+1 more</em></span><span class="pvo-go"><span>View project</span><i class="pvo-pb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span></span></a><a class="pvo-card" href="projectprogress.html#p-west-side-resort-manila" style="--i:2" aria-label="West Side Resort Manila, Metro Manila: view project"><img src="WESTSIDE.jpg" alt="West Side Resort Manila" loading="lazy" decoding="async" onerror="this.remove()"><span class="pvo-info"><span class="pvo-loc"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.25 7 13 7 13s7-7.75 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Metro Manila</span><strong class="pvo-nm">West Side Resort Manila</strong><span class="pvo-tags"><em>Audio-Visual System</em><em>Atrium Lighting</em><em class="pvo-plus">+1 more</em></span><span class="pvo-go"><span>View project</span><i class="pvo-pb" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></i></span></span></a></div><div class="pvo-more"><span class="pvo-more-l">Also in progress</span><ul class="pvo-chips"><li><a href="projectprogress.html#p-apollo-theater"><i aria-hidden="true"></i>Apollo Theater<small>Metro Manila</small></a></li><li><a href="projectprogress.html#p-bdo-corporate-center-makati"><i aria-hidden="true"></i>BDO Corporate Center, Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-meralco-theater"><i aria-hidden="true"></i>Meralco Theater<small>Metro Manila</small></a></li><li><a href="projectprogress.html#p-mactan-world-museum"><i aria-hidden="true"></i>Mactan World Museum<small>Visayas</small></a></li><li><a href="projectprogress.html#p-arcovia-park-place"><i aria-hidden="true"></i>Arcovia Park Place<small>Pasig City</small></a></li><li><a href="projectprogress.html#p-okada-manila"><i aria-hidden="true"></i>Okada Manila<small>Parañaque City</small></a></li><li><a href="projectprogress.html#p-rustan-s-makati"><i aria-hidden="true"></i>Rustan&#x27;s Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-mandarin-oriental-hotel-makati"><i aria-hidden="true"></i>Mandarin Oriental Hotel Makati<small>Makati City</small></a></li><li><a href="projectprogress.html#p-crimson-resort-and-spa-mactan"><i aria-hidden="true"></i>Crimson Resort and Spa Mactan<small>Mactan, Cebu</small></a></li><li><a href="projectprogress.html#p-jw-marriott-sales-gallery"><i aria-hidden="true"></i>JW Marriott Sales Gallery<small>Metro Manila</small></a></li></ul></div></div></section>
 <script>
 /* Project Progress overview: cards ease in as they scroll into view */
 (function(){var g=document.querySelector("#progress .pvo-cards");if(!g||!("IntersectionObserver" in window)||(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches))return;
@@ -1842,62 +1846,233 @@ var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();io.di
 <div class="bp-marquee" role="region" aria-label="Our brand partners"><div class="bp-track"><ul class="bp-g"><li class="bp-item"><a href="https://www.crestron.com" target="_blank" rel="noopener" aria-label="Crestron, System Automation (opens the brand website)"><img src="CRESTRON.jpeg" data-remote="http://www.systechlc.com/img/crestron.jpeg" alt="Crestron logo" width="181" height="75" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">CRESTRON</span></a></li><li class="bp-item"><a href="https://www.extron.com" target="_blank" rel="noopener" aria-label="Extron, System Automation (opens the brand website)"><img src="EXTRON.jpeg" data-remote="http://www.systechlc.com/img/extron.jpeg" alt="Extron logo" width="181" height="75" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">EXTRON</span></a></li><li class="bp-item"><a href="https://www.kramerav.com" target="_blank" rel="noopener" aria-label="Kramer, System Automation (opens the brand website)"><img src="KRAMER.jpeg" data-remote="http://www.systechlc.com/img/kremer.jpeg" alt="Kramer logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">KRAMER</span></a></li><li class="bp-item"><a href="https://www.panasonic.com" target="_blank" rel="noopener" aria-label="Panasonic, Broadcast and Professional AV (opens the brand website)"><img src="PANASONIC.jpeg" data-remote="http://www.systechlc.com/img/panasonic.jpeg" alt="Panasonic logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">PANASONIC</span></a></li><li class="bp-item"><a href="https://www.epson.com" target="_blank" rel="noopener" aria-label="Epson, Projection and Professional AV (opens the brand website)"><img src="EPSON.png" data-remote="http://www.systechlc.com/img/epson.png" alt="Epson logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">EPSON</span></a></li><li class="bp-item"><a href="https://www.draperinc.com" target="_blank" rel="noopener" aria-label="Draper, Projection Screen (opens the brand website)"><img src="DRAPER.jpeg" data-remote="http://www.systechlc.com/img/draper.jpeg" alt="Draper logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">DRAPER</span></a></li><li class="bp-item"><a href="https://www.grandviewscreen.com" target="_blank" rel="noopener" aria-label="Grandview, Projection Screen (opens the brand website)"><img src="GRANDVIEW.jpg" data-remote="http://www.systechlc.com/img/GV.jpg" alt="Grandview logo" width="182" height="70" loading="lazy" decoding="async" onerror="pjImg(this)"><span class="bp-name">GRANDVIEW</span></a></li></ul></div></div>
 </section>
     <!-- SECTION: Contact -->
-<section id="support" class="i pg fh rm ji gp uq">
+<style id="ct-css">
+/* ===================== CONTACT — "Let's Stay Connected" ===================== */
+#support{padding-top:clamp(48px,6vw,92px)!important;padding-bottom:clamp(48px,6vw,92px)!important}
+#support .ctc-wrap{max-width:1180px;margin:0 auto;padding:0 clamp(16px,3vw,32px)}
+#support .ctc-head{max-width:700px;margin:0 auto clamp(28px,3.4vw,48px);text-align:center}
+#support .ctc-eyebrow{display:inline-flex;align-items:center;margin:0 0 16px;padding:7px 16px;border-radius:999px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#0035fe;background:rgba(0,53,254,.07);border:1px solid rgba(0,53,254,.18)}
+#support .ctc-h{margin:0 0 12px!important;width:auto!important;max-width:none!important;text-align:center!important;font-size:clamp(2rem,3.8vw,3rem)!important;font-weight:700;line-height:1.1!important;letter-spacing:-.02em;color:#0b1020}
+#support .ctc-sub{margin:0 auto!important;max-width:600px!important;text-wrap:balance;width:auto!important;text-align:center!important;font-size:clamp(.98rem,1.15vw,1.08rem);line-height:1.6;color:#2c3563}
 
+/* split card */
+#support .ctc-card{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);border-radius:28px;overflow:hidden;background:#fff;border:1px solid rgba(44,53,99,.1);box-shadow:0 50px 90px -50px rgba(0,53,254,.5),0 18px 40px -28px rgba(5,9,32,.4)}
 
+/* left: contact details */
+#support .ctc-side{position:relative;isolation:isolate;display:flex;flex-direction:column;gap:30px;padding:clamp(28px,3.4vw,46px);color:#fff;background:linear-gradient(165deg,#0a1240 0%,#050920 64%);overflow:hidden}
+#support .ctc-side::before{content:"";position:absolute;inset:0;z-index:-2;background:radial-gradient(70% 42% at 100% 0%,rgba(78,107,255,.55),transparent 70%),radial-gradient(60% 40% at 0% 100%,rgba(0,207,255,.2),transparent 70%)}
+#support .ctc-side::after{content:"";position:absolute;z-index:-1;right:-150px;bottom:-150px;width:440px;height:440px;border-radius:50%;background:repeating-radial-gradient(circle,rgba(255,255,255,.08) 0 1px,transparent 1px 34px);-webkit-mask-image:radial-gradient(circle,#000 28%,transparent 70%);mask-image:radial-gradient(circle,#000 28%,transparent 70%);pointer-events:none}
+#support .ctc-side-h{margin:0 0 8px!important;width:auto!important;font-size:clamp(1.4rem,2vw,1.75rem)!important;font-weight:700;line-height:1.2!important;letter-spacing:-.01em;color:#fff!important}
+#support .ctc-side-p{margin:0!important;font-size:.96rem;line-height:1.6;color:rgba(255,255,255,.74)}
+#support .ctc-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:24px}
+#support .ctc-item{display:flex;align-items:flex-start;gap:16px;margin:0;padding:0}
+#support .ctc-ic{flex:none;display:grid;place-items:center;width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);color:#8fa3ff;transition:background .3s,color .3s,border-color .3s}
+#support .ctc-item:hover .ctc-ic{background:#0035fe;border-color:#0035fe;color:#fff}
+#support .ctc-item>div{min-width:0}
+#support .ctc-k{display:block;margin:0 0 5px;font-size:.7rem;font-weight:700;letter-spacing:.15em;text-transform:uppercase;color:#8fa3ff}
+#support .ctc-v{display:block;font-size:1.02rem;line-height:1.5;color:#fff;text-decoration:none;overflow-wrap:anywhere}
+#support a.ctc-v{width:fit-content;background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;transition:color .25s,background-size .35s}
+#support a.ctc-v:hover{color:#00cfff;background-size:100% 1px}
+#support .ctc-s{display:block;margin-top:2px;font-size:.92rem;color:rgba(255,255,255,.68)}
+#support .ctc-map{display:inline-flex;align-items:center;gap:5px;margin-top:9px;font-size:.84rem;font-weight:600;color:#8fa3ff;text-decoration:none;transition:color .25s}
+#support .ctc-map svg{width:14px;height:14px;transition:transform .3s}
+#support .ctc-map:hover{color:#00cfff}
+#support .ctc-map:hover svg{transform:translate(2px,-2px)}
+#support .ctc-social{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:22px;border-top:1px solid rgba(255,255,255,.12)}
+#support .ctc-social .ctc-k{margin:0}
+#support .ctc-social ul{list-style:none;margin:0;padding:0;display:flex;gap:10px}
+#support .ctc-social li{margin:0;padding:0}
+#support .ctc-social a{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;color:#fff;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);transition:background .3s,border-color .3s,transform .3s}
+#support .ctc-social a:hover{background:#0035fe;border-color:#0035fe;transform:translateY(-2px)}
 
+/* right: form */
+#support .ctc-main{padding:clamp(26px,3.4vw,48px);background:#fff;min-width:0}
+#support .ctc-main-h{margin:0 0 clamp(20px,2.2vw,28px)}
+#support .ctc-main-h h3{margin:0 0 6px!important;width:auto!important;font-size:clamp(1.35rem,1.9vw,1.6rem)!important;font-weight:700;line-height:1.2!important;letter-spacing:-.01em;color:#0b1020}
+#support .ctc-main-h p{margin:0!important;font-size:.9rem;color:#5a6286}
+#support .ctc-main-h b{color:#d92d20;font-weight:700}
+#support .ctc-form{display:flex;flex-direction:column;gap:20px;margin:0}
+#support .ctc-row{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+#support .ctc-f{min-width:0}
+#support .ctc-lab{display:block;margin:0 0 8px;font-size:.86rem;font-weight:600;line-height:1.3;color:#2c3563}
+#support .ctc-lab i{font-style:normal;color:#d92d20}
+#support .ctc-fw{position:relative}
+#support .ctc-fi{position:absolute;left:16px;top:26px;width:18px;height:18px;transform:translateY(-50%);color:#8a90ab;pointer-events:none;transition:color .25s}
+#support .ctc-fw:focus-within .ctc-fi{color:#0035fe}
+#contactForm .ctc-in{display:block;width:100%;height:52px;box-sizing:border-box;margin:0;padding:0 16px 0 46px;border-radius:14px;border:1px solid rgba(44,53,99,.16);background-color:#f6f8ff;color:#0b1020;font:inherit;font-size:.98rem;line-height:1.4;box-shadow:none;transition:border-color .25s,box-shadow .25s,background-color .25s}
+#contactForm .ctc-in::placeholder{color:#9aa1bd;opacity:1}
+#contactForm .ctc-in:hover{border-color:rgba(0,53,254,.38)}
+#contactForm .ctc-in:focus{outline:none;background-color:#fff}
+#contactForm select.ctc-in{cursor:pointer}
+#contactForm select.ctc-in:focus{border-color:#0035fe!important;box-shadow:0 0 0 4px rgba(0,53,254,.14)!important}
+#contactForm .ctc-ta{height:auto;min-height:140px;padding:14px 16px;resize:vertical}
+#contactForm.ctc-tried .ctc-in:invalid{border-color:#d92d20;background-color:rgba(217,45,32,.04)}
 
+/* topic chips (select stays in the form as the data source) */
+#support .ctc-topics{display:none;gap:10px;flex-wrap:wrap}
+#support .ctc-chips-on .ctc-topics{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#support .ctc-chips-on .ctc-selwrap{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);border:0;white-space:nowrap}
+#contactForm .ctc-chip{display:inline-flex;align-items:center;justify-content:flex-start;gap:10px;height:48px;padding:0 16px;border-radius:12px;border:1px solid rgba(44,53,99,.16);background:#f6f8ff;color:#2c3563;font:inherit;font-size:.9rem;font-weight:600;line-height:1;cursor:pointer;overflow:visible;box-shadow:none;transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s}
+#contactForm .ctc-chip::after{display:none}
+#contactForm .ctc-chip svg{flex:none;width:18px;height:18px}
+#contactForm .ctc-chip:hover{transform:none;border-color:rgba(0,53,254,.4);color:#0035fe;box-shadow:none}
+#contactForm .ctc-chip:active{transform:none}
+#contactForm .ctc-chip[aria-checked="true"],#contactForm .ctc-chip[aria-checked="true"]:hover{background:linear-gradient(135deg,#0035fe,#4e6bff);border-color:transparent;color:#fff;box-shadow:0 12px 24px -14px rgba(0,53,254,.9)}
+#contactForm .ctc-chip:focus-visible{outline:2px solid #4e6bff;outline-offset:3px}
 
-<div x-data="{ sectionTitle: `Let’s Stay Connected`, sectionTitleText: `Tell us about your space and our team will help you light and sound it right.`}"><div class="animate_top bb ze rj ki xn vq"><h2 x-text="sectionTitle" class="fk vj pr kk wm on/5 gq/2 bb _b"></h2><p class="bb on/5 wo/5 hq" x-text="sectionTitleText"></p></div></div>
-<div class="i va bb ye ki xn wq jb mo">
-<div class="tc uf sn tf rn un zf xl:gap-10">
-<div class="animate_top w-full mn/5 to/3 vk sg hh sm yh rq i pg">
+/* send row */
+#support .ctc-foot{display:flex;align-items:center;flex-wrap:wrap;gap:14px 24px;margin-top:4px}
+#contactForm .ctc-send{display:inline-flex;align-items:center;justify-content:center;gap:12px;height:54px;padding:0 30px;border:0;border-radius:999px;background:linear-gradient(135deg,#0035fe,#4e6bff);color:#fff;font:inherit;font-size:.8rem;font-weight:700;letter-spacing:.13em;text-transform:uppercase;cursor:pointer;box-shadow:0 16px 30px -16px rgba(0,53,254,.85)}
+#contactForm .ctc-send svg{flex:none;width:18px;height:18px;transition:transform .35s}
+#contactForm .ctc-send:hover svg{transform:translate(3px,-3px)}
+#contactForm .ctc-send:disabled svg{transform:none}
+#support .ctc-note{display:flex;align-items:center;gap:8px;margin:0!important;font-size:.86rem;line-height:1.4;color:#5a6286}
+#support .ctc-note svg{flex:none;width:17px;height:17px;color:#0035fe}
 
+/* status message */
+#support #formStatus{margin:2px 0 0;min-height:0}
+#support #formStatus:empty{display:none}
+#support #formStatus.ok,#support #formStatus.err{display:flex;align-items:flex-start;gap:10px;padding:13px 16px;border-radius:14px;font-size:.92rem;font-weight:600;line-height:1.5}
+#support #formStatus.ok{background:rgba(15,138,75,.09);border:1px solid rgba(15,138,75,.3);color:#0b6b3a!important}
+#support #formStatus.err{background:rgba(217,45,32,.07);border:1px solid rgba(217,45,32,.3);color:#b42318!important}
+#support #formStatus.ok::before,#support #formStatus.err::before{flex:none;display:grid;place-items:center;width:20px;height:20px;margin-top:1px;border-radius:50%;color:#fff;font-size:.74rem;font-weight:800;line-height:1}
+#support #formStatus.ok::before{content:"\2713";background:#0f8a4b}
+#support #formStatus.err::before{content:"!";background:#d92d20}
 
-<div class="fb"><h4 class="wj kk wm cc">Email Address</h4><p><a href="mailto:sales@systechlc.com">sales@systechlc.com</a></p></div>
-<div class="fb"><h4 class="wj kk wm cc">Residential Office</h4><p>2 Scout Rallos corner Mother Ignacia Avenue, Quezon City, Philippines 1103</p></div>
-<div class="fb"><h4 class="wj kk wm cc">Commercial Office</h4><p>144 Sumulong Highway, Mayamot, Antipolo City, Philippines 1870</p></div>
-<div class="fb"><h4 class="wj kk wm cc">Phone &amp; Fax</h4><p><a href="tel:+63283749938">+632-8374-9938</a> · Fax +632-8376-9004</p></div>
-<span class="rc nd rh tm lc fb"></span>
-<div><h4 class="wj kk wm qb">Social Media</h4><ul class="tc wf fg"><li>
-                  <a href="https://www.facebook.com/profile.php?id=61586671781566" target="_blank" rel="noopener" aria-label="Facebook" class="c tc wf xf ie ld rg ml il tl">
-                    <svg class="th lm ml il" width="11" height="20" viewBox="0 0 11 20" fill="none"
-                      xmlns="http://www.w3.org/2000/svg">
-                      <path
-                        d="M6.83366 11.3752H9.12533L10.042 7.7085H6.83366V5.87516C6.83366 4.931 6.83366 4.04183 8.667 4.04183H10.042V0.96183C9.74316 0.922413 8.61475 0.833496 7.42308 0.833496C4.93433 0.833496 3.16699 2.35241 3.16699 5.14183V7.7085H0.416992V11.3752H3.16699V19.1668H6.83366V11.3752Z"
-                        fill="" />
-                    </svg>
-                  </a>
-                </li></ul></div>
+/* scroll-in */
+#support .ctc-head,#support .ctc-card{transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1)}
+#support .ctc-card{transition-delay:.12s}
+html.ctc-ready #support .ctc-wrap:not(.ctc-in) .ctc-head{opacity:0;transform:translateY(20px)}
+html.ctc-ready #support .ctc-wrap:not(.ctc-in) .ctc-card{opacity:0;transform:translateY(30px)}
+
+/* dark mode */
+body.b.eh #support .ctc-eyebrow{color:#8fa3ff;background:rgba(143,163,255,.1);border-color:rgba(143,163,255,.25)}
+body.b.eh #support .ctc-h{color:#fff}
+body.b.eh #support .ctc-sub{color:#dfe3f1}
+body.b.eh #support .ctc-card{background:#161a30;border-color:rgba(255,255,255,.09);box-shadow:0 50px 90px -46px rgba(0,0,0,.8),0 0 0 1px rgba(78,107,255,.08)}
+body.b.eh #support .ctc-side{background:linear-gradient(165deg,#0d1750 0%,#070b27 66%);border-right:1px solid rgba(255,255,255,.07)}
+body.b.eh #support .ctc-main{background:#161a30}
+body.b.eh #support .ctc-main-h h3{color:#fff}
+body.b.eh #support .ctc-main-h p,body.b.eh #support .ctc-note{color:#aab1d0}
+body.b.eh #support .ctc-main-h b,body.b.eh #support .ctc-lab i{color:#ff6b61}
+body.b.eh #support .ctc-lab{color:#dfe3f1}
+body.b.eh #support .ctc-fi{color:#8a93b8}
+body.b.eh #support .ctc-fw:focus-within .ctc-fi,body.b.eh #support .ctc-note svg{color:#8fa3ff}
+body.b.eh #contactForm .ctc-in{background-color:rgba(255,255,255,.045);border-color:rgba(255,255,255,.13);color:#fff}
+body.b.eh #contactForm .ctc-in::placeholder{color:#7f88ad}
+body.b.eh #contactForm .ctc-in:hover{border-color:rgba(143,163,255,.5)}
+body.b.eh #contactForm .ctc-in:focus{background-color:rgba(255,255,255,.07)}
+body.b.eh #contactForm input.ctc-in:focus,body.b.eh #contactForm textarea.ctc-in:focus,body.b.eh #contactForm select.ctc-in:focus{border-color:#4e6bff!important;box-shadow:0 0 0 4px rgba(78,107,255,.22)!important}
+body.b.eh #contactForm.ctc-tried .ctc-in:invalid{border-color:#ff6b61;background-color:rgba(255,107,97,.07)}
+body.b.eh #contactForm .ctc-chip{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.13);color:#dfe3f1}
+body.b.eh #contactForm .ctc-chip:hover{border-color:rgba(143,163,255,.55);color:#fff}
+body.b.eh #contactForm .ctc-chip[aria-checked="true"],body.b.eh #contactForm .ctc-chip[aria-checked="true"]:hover{background:linear-gradient(135deg,#0035fe,#4e6bff);border-color:transparent;color:#fff}
+body.b.eh #support #formStatus.ok{background:rgba(52,211,130,.1);border-color:rgba(52,211,130,.35);color:#7be6ad!important}
+body.b.eh #support #formStatus.err{background:rgba(255,107,97,.1);border-color:rgba(255,107,97,.35);color:#ffa39b!important}
+
+/* responsive */
+@media(max-width:1000px){
+  #support .ctc-card{grid-template-columns:1fr}
+  #support .ctc-list{display:grid;grid-template-columns:1fr 1fr;gap:26px 28px}
+  #support .ctc-list .ctc-item:last-child{grid-column:1/-1}
+  #support .ctc-side{gap:26px}
+  body.b.eh #support .ctc-side{border-right:0;border-bottom:1px solid rgba(255,255,255,.07)}
+}
+@media(max-width:640px){
+  #support .ctc-card{border-radius:22px}
+  #support .ctc-list{grid-template-columns:1fr}
+  #support .ctc-list .ctc-item:last-child{grid-column:auto}
+  #support .ctc-row{grid-template-columns:1fr}
+  #support .ctc-chips-on .ctc-topics{gap:8px}
+  #contactForm .ctc-chip{height:50px;padding:0 12px;font-size:.84rem;gap:8px;justify-content:flex-start}
+  #contactForm .ctc-send{width:100%}
+  #support .ctc-foot{gap:14px}
+}
+@media(max-width:430px){#contactForm .ctc-chip{padding:0 9px;gap:7px;font-size:.8rem;line-height:1.15;text-align:left}#contactForm .ctc-chip svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){#support .ctc-head,#support .ctc-card,#support .ctc-ic,#support .ctc-social a,#contactForm .ctc-in,#contactForm .ctc-chip{transition:none}html.ctc-ready #support .ctc-wrap:not(.ctc-in) .ctc-head,html.ctc-ready #support .ctc-wrap:not(.ctc-in) .ctc-card{opacity:1;transform:none}}
+</style>
+<section id="support" class="i pg fh rm ji gp uq" aria-labelledby="ctcTitle">
+<div class="ctc-wrap">
+<header class="ctc-head"><span class="ctc-eyebrow">Contact us</span><h2 class="ctc-h" id="ctcTitle">Let’s Stay Connected</h2><p class="ctc-sub">Tell us about your space and our team will help you light and sound it right.</p></header>
+<div class="ctc-card">
+<aside class="ctc-side" aria-label="Contact details">
+<div class="ctc-side-top"><h3 class="ctc-side-h">Reach us directly</h3><p class="ctc-side-p">Prefer to talk it through? Write, call or visit one of our offices.</p></div>
+<ul class="ctc-list">
+<li class="ctc-item"><span class="ctc-ic"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3 7l9 6 9-6"/></svg></span><div><span class="ctc-k">Email Address</span><a class="ctc-v" href="mailto:sales@systechlc.com">sales@systechlc.com</a></div></li>
+<li class="ctc-item"><span class="ctc-ic"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-3z"/><path d="M21 14h-3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-3z"/></svg></span><div><span class="ctc-k">After-sales Support</span><a class="ctc-v" href="mailto:aftersales@systechlc.com">aftersales@systechlc.com</a></div></li>
+<li class="ctc-item"><span class="ctc-ic"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></span><div><span class="ctc-k">Phone &amp; Fax</span><a class="ctc-v" href="tel:+63283749938">+632-8374-9938</a><span class="ctc-s">Fax +632-8376-9004</span></div></li>
+<li class="ctc-item"><span class="ctc-ic"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg></span><div><span class="ctc-k">Residential Office</span><span class="ctc-v">2 Scout Rallos corner Mother Ignacia Avenue, Quezon City, Philippines 1103</span><a class="ctc-map" href="https://www.google.com/maps/search/?api=1&amp;query=2%20Scout%20Rallos%20corner%20Mother%20Ignacia%20Avenue%2C%20Quezon%20City%2C%20Philippines%201103" target="_blank" rel="noopener">Get directions <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></li>
+<li class="ctc-item"><span class="ctc-ic"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 21V5a1 1 0 0 1 1-1h8a1 1 0 0 1 1 1v16"/><path d="M14 9h5a1 1 0 0 1 1 1v11"/><path d="M3 21h18"/><path d="M8 8h2M8 12h2M8 16h2"/></svg></span><div><span class="ctc-k">Commercial Office</span><span class="ctc-v">144 Sumulong Highway, Mayamot, Antipolo City, Philippines 1870</span><a class="ctc-map" href="https://www.google.com/maps/search/?api=1&amp;query=144%20Sumulong%20Highway%2C%20Mayamot%2C%20Antipolo%20City%2C%20Philippines%201870" target="_blank" rel="noopener">Get directions <svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></svg></a></div></li>
+</ul>
+<div class="ctc-social"><span class="ctc-k">Follow us</span><ul><li><a href="https://www.facebook.com/profile.php?id=61586671781566" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.174 2.097 15.943 2 14.643 2C11.928 2 10 3.657 10 6.7V9.5H7V13.5H10V22H14V13.5Z"/></svg></a></li><li><a href="https://www.linkedin.com/company/systech-lc/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false"><path d="M6.94 5a2 2 0 1 1-4-.002 2 2 0 0 1 4 .002zM7 8.48H3V21h4V8.48zm6.32 0H9.34V21h3.94v-6.57c0-3.66 4.77-4 4.77 0V21H22v-7.93c0-6.17-7.06-5.94-8.72-2.91l.04-1.68z"/></svg></a></li></ul></div>
+</aside>
+<div class="ctc-main">
+<div class="ctc-main-h"><h3>Send us a message</h3><p>Fields marked <b>*</b> are required.</p></div>
+<form id="contactForm" class="ctc-form" novalidate>
+<div class="ctc-f"><span class="ctc-lab" id="ctcTopicLab">How can we help you?</span>
+<div class="ctc-topics" role="radiogroup" aria-labelledby="ctcTopicLab">
+<button type="button" class="ctc-chip" role="radio" aria-checked="true" data-v="services"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg><span>Services inquiry</span></button>
+<button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="expert"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><span>Talk to an expert</span></button>
+<button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="support"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><path d="M3 14h3a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1H5a2 2 0 0 1-2-2v-3z"/><path d="M21 14h-3a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1a2 2 0 0 0 2-2v-3z"/></svg><span>After-sales support</span></button>
+<button type="button" class="ctc-chip" role="radio" aria-checked="false" data-v="job"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><span>Job application</span></button>
 </div>
-<div class="animate_top w-full nn/5 vo/3 vk sg hh sm yh tq">
-<form id="contactForm" novalidate>
-<div class="tc sf yo ap zf ep qb">
-<div class="vd to/2"><label class="rc ac" for="cF">First name</label><input type="text" name="first_name" id="cF" placeholder="First name" required class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></div>
-<div class="vd to/2"><label class="rc ac" for="cLn">Last name</label><input type="text" name="last_name" id="cLn" placeholder="Last name" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></div>
-</div>
-<div class="tc sf yo ap zf ep qb">
-<div class="vd to/2"><label class="rc ac" for="cE">Email address</label><input type="email" name="email" id="cE" placeholder="you@company.com" required class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></div>
-<div class="vd to/2"><label class="rc ac" for="cP">Phone number</label><input type="tel" name="phone" id="cP" placeholder="+63 900 000 0000" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></div>
-</div>
-<div class="fb"><label class="rc ac" for="cT">How can we help you?</label><select name="topic" id="cT" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi">
+<div class="ctc-fw ctc-selwrap"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 11.5a8.4 8.4 0 0 1-12.2 7.5L3 21l2-5.6A8.4 8.4 0 1 1 21 11.5z"/></svg><select name="topic" id="cT" class="ctc-in" aria-label="How can we help you?">
 <option value="services">Inquiry for services</option>
-      <option value="expert">Talk to an expert</option>
-      <option value="support">Ask for Support (for aftersales)</option>
-      <option value="job">Application for company job</option>
-</select></div>
-<div class="tc sf yo ap zf ep qb ct-job-only" hidden>
-<div class="vd to/2"><label class="rc ac" for="cR">Position</label><select name="role" id="cR" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></select></div>
-<div class="vd to/2"><label class="rc ac" for="cL">Resume / LinkedIn / portfolio link</label><input type="url" name="link" id="cL" placeholder="https://" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"></div>
+<option value="expert">Talk to an expert</option>
+<option value="support">Ask for Support (for aftersales)</option>
+<option value="job">Application for company job</option>
+</select></div></div>
+<div class="ctc-row">
+<div class="ctc-f"><label class="ctc-lab" for="cF">First name <i aria-hidden="true">*</i></label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" name="first_name" id="cF" placeholder="First name" required autocomplete="given-name" class="ctc-in"></div></div>
+<div class="ctc-f"><label class="ctc-lab" for="cLn">Last name</label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><input type="text" name="last_name" id="cLn" placeholder="Last name" autocomplete="family-name" class="ctc-in"></div></div>
 </div>
-<div class="fb"><label class="rc ac" for="cC">Country</label><select name="country" id="cC" class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 xi mi"><option value="">Select region...</option></select></div>
-<div class="fb"><label class="rc ac" for="cM">Message</label><textarea placeholder="Tell us about your project" rows="4" name="message" id="cM" required class="vd ph sg zk xm _g ch pm hm dm dn em pl/50 ci"></textarea></div>
-<div class="tc xf"><button type="submit" class="vc rg lk gh ml il hi gi _l">Send Message</button></div><p id="formStatus" role="status" aria-live="polite"></p>
+<div class="ctc-row">
+<div class="ctc-f"><label class="ctc-lab" for="cE">Email address <i aria-hidden="true">*</i></label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 5h16a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1z"/><path d="M3 7l9 6 9-6"/></svg><input type="email" name="email" id="cE" placeholder="you@company.com" required autocomplete="email" class="ctc-in"></div></div>
+<div class="ctc-f"><label class="ctc-lab" for="cP">Phone number</label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg><input type="tel" name="phone" id="cP" placeholder="+63 900 000 0000" autocomplete="tel" class="ctc-in"></div></div>
+</div>
+<div class="ctc-row ct-job-only" hidden>
+<div class="ctc-f"><label class="ctc-lab" for="cR">Position</label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 8h18v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V8z"/><path d="M8 8V6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg><select name="role" id="cR" class="ctc-in"></select></div></div>
+<div class="ctc-f"><label class="ctc-lab" for="cL">Resume / LinkedIn / portfolio link</label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg><input type="url" name="link" id="cL" placeholder="https://" class="ctc-in"></div></div>
+</div>
+<div class="ctc-f"><label class="ctc-lab" for="cC">Country</label><div class="ctc-fw"><svg class="ctc-fi" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14 14 0 0 1 0 18 14 14 0 0 1 0-18z"/></svg><select name="country" id="cC" class="ctc-in"><option value="">Select region...</option></select></div></div>
+<div class="ctc-f"><label class="ctc-lab" for="cM">Message <i aria-hidden="true">*</i></label><div class="ctc-fw"><textarea placeholder="Tell us about your project" rows="5" name="message" id="cM" required class="ctc-in ctc-ta"></textarea></div></div>
+<div class="ctc-foot"><button type="submit" class="ctc-send"><span class="ctc-send-t">Send Message</span><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4 20-7z"/></svg></button><p class="ctc-note"><svg class="" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><span>Our team will reply to the email you provide.</span></p></div>
+<p id="formStatus" role="status" aria-live="polite"></p>
 </form>
 </div>
 </div>
 </div>
 </section>
+<script>
+/* Contact: topic chips mirror the (hidden) topic dropdown, and the card eases in on scroll */
+(function(){
+  var form=document.getElementById('contactForm');if(!form)return;
+  var sel=document.getElementById('cT'),box=form.querySelector('.ctc-topics');
+  if(sel&&box){
+    var chips=[].slice.call(box.querySelectorAll('.ctc-chip'));
+    var paint=function(){chips.forEach(function(c){var on=c.getAttribute('data-v')===sel.value;c.setAttribute('aria-checked',on?'true':'false');c.tabIndex=on?0:-1})};
+    var pick=function(c,focus){sel.value=c.getAttribute('data-v');sel.dispatchEvent(new Event('change',{bubbles:true}));paint();if(focus)c.focus()};
+    chips.forEach(function(c,i){
+      c.addEventListener('click',function(){pick(c)});
+      c.addEventListener('keydown',function(e){
+        var k=e.key,n=-1;
+        if(k==='ArrowRight'||k==='ArrowDown')n=(i+1)%chips.length;
+        else if(k==='ArrowLeft'||k==='ArrowUp')n=(i-1+chips.length)%chips.length;
+        if(n>-1){e.preventDefault();pick(chips[n],true)}
+      });
+    });
+    sel.addEventListener('change',paint);
+    form.addEventListener('reset',function(){setTimeout(paint,0)});
+    form.classList.add('ctc-chips-on');paint();
+  }
+  var w=document.querySelector('#support .ctc-wrap');
+  if(!w||!('IntersectionObserver' in window)||(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))return;
+  document.documentElement.classList.add('ctc-ready');
+  var go=function(){w.classList.add('ctc-in')};
+  var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){go();io.disconnect()}},{threshold:.08});io.observe(w);setTimeout(go,8000);
+})();
+</script>
+
     <section class="i pg gh ji">
 
 <div class="bb ye i z-10 ki xn dr">
@@ -2157,7 +2332,8 @@ var POSITIONS = [
 
   var status = form.querySelector('[role="status"]');
   var sendBtn = form.querySelector('button[type="submit"]');
-  var sendLabel = sendBtn.textContent;
+  var sendTxt = sendBtn.querySelector('.ctc-send-t') || sendBtn;
+  var sendLabel = sendTxt.textContent;
   var emailjsReady = false;
 
   function say(kind, text) {
@@ -2183,6 +2359,7 @@ var POSITIONS = [
     var emailOk = /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
 
     if (!first || !message || !emailOk) {
+      form.classList.add('ctc-tried');
       say('err', 'Please add your first name, a valid email and a short message.');
       return;
     }
@@ -2217,11 +2394,12 @@ var POSITIONS = [
     };
 
     sendBtn.disabled = true;
-    sendBtn.textContent = 'Sending...';
+    sendTxt.textContent = 'Sending...';
     say('', '');
 
     sendWithCc(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params).then(function () {
       form.reset();
+      form.classList.remove('ctc-tried');
       syncTopic();
       say('ok', 'Thank you! Your message was sent. We will reply to ' + email + '.');
     }, function (err) {
@@ -2230,7 +2408,7 @@ var POSITIONS = [
         '. Please try again, or write to ' + CONTACT_EMAIL + '.');
     }).then(function () {
       sendBtn.disabled = false;
-      sendBtn.textContent = sendLabel;
+      sendTxt.textContent = sendLabel;
     });
   });
 })();

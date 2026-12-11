@@ -1571,6 +1571,7 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
 .ccx-m-desc{font-size:1.06rem;line-height:1.75;color:rgba(255,255,255,.9)}
 
 /* modal bullet descriptions */
+.ccx-m-desc p{margin:0 0 14px}.ccx-m-desc p:last-child{margin-bottom:0}
 .ccx-m-bl{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
 .ccx-m-bl li{position:relative;padding-left:22px;list-style:none}
 .ccx-m-bl li::before{content:"";position:absolute;left:2px;top:.7em;width:7px;height:7px;border-radius:50%;background:#00cfff;box-shadow:0 0 10px #00cfff}
@@ -2375,7 +2376,7 @@ window.CC_INFO = window.CC_INFO || {
    '<div class="ccx-m-hero"><div class="ccx-m-ph"></div><img alt="" hidden><span class="ccx-m-shade"></span>'+
    '<div class="ccx-m-head"><span class="ccx-m-tag"></span><h2 class="ccx-m-title" id="ccxMTitle"></h2><span class="ccx-m-loc"></span></div></div>'+
    '<div class="ccx-m-thumbs"></div>'+
-   '<div class="ccx-m-body"><div class="ccx-m-main"><h3>Project overview</h3><ul class="ccx-m-desc ccx-m-bl"></ul><div class="ccx-m-more"></div></div>'+
+   '<div class="ccx-m-body"><div class="ccx-m-main"><h3>Project overview</h3><div class="ccx-m-desc"></div><div class="ccx-m-more"></div></div>'+
    '<aside class="ccx-m-side"><h3>Project details</h3><dl class="ccx-m-facts"></dl><h3>Services we offered</h3><ul class="ccx-m-svc"></ul></aside></div>'+
    '<footer class="ccx-m-nav"><button type="button" class="pv">'+L+'<span></span></button><button type="button" class="nx"><span></span>'+R+'</button></footer></article>';
   document.body.appendChild(m);
@@ -2392,7 +2393,22 @@ window.CC_INFO = window.CC_INFO || {
     if(sub)cat+=' \u2013 '+sub.querySelector('.ccx-title').textContent;
     q('.ccx-m-tag').textContent=d.type; q('.ccx-m-title').textContent=d.name;
     q('.ccx-m-loc').innerHTML=d.loc?PIN+esc(d.loc):'';
-    q('.ccx-m-desc').innerHTML=(d.bullets||d.desc).split('|').map(function(t){return '<li>'+esc(t)+'</li>'}).join('');
+    /* the project overview is shown as paragraphs. Lines that start with the same place name
+       ("Gateway Mall: ...") are joined into one sentence, and the sentences are grouped three to a paragraph */
+    var sen=[],grp=null;
+    (d.bullets||d.desc||'').split('|').map(function(t){return t.trim()}).filter(Boolean).forEach(function(t){
+      var mm=t.match(/^([A-Z0-9][^:|]{1,60}):\s+(.+)$/);
+      if(mm){if(grp&&grp.label===mm[1])grp.items.push(mm[2]);else{grp={label:mm[1],items:[mm[2]]};sen.push(grp)}}
+      else{grp=null;sen.push({text:t})}
+    });
+    sen=sen.map(function(g){
+      if(g.text)return g.text;
+      var it=g.items.map(function(x){return x.replace(/\.\s*$/,'')});
+      return g.label+': '+(it.length>1?it.slice(0,-1).join('; ')+'; and '+it[it.length-1]:it[0])+'.';
+    });
+    var np=Math.max(1,Math.ceil(sen.length/3)),per=Math.ceil(sen.length/np),pars=[];
+    for(var pi=0;pi<sen.length;pi+=per)pars.push(sen.slice(pi,pi+per).join(' '));
+    q('.ccx-m-desc').innerHTML=pars.map(function(t){return '<p>'+esc(t)+'</p>'}).join('');
     var info=(window.CC_INFO||{})[d.slug]||{};
     q('.ccx-m-more').innerHTML=(info.paragraphs||[]).map(function(p){return '<p>'+esc(p)+'</p>'}).join('');
     var facts=[['Category',cat],['Project type',d.type]]; if(d.loc)facts.splice(1,0,['Location',d.loc]);

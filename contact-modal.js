@@ -33,7 +33,7 @@
   var TOPICS = {
     expert:   { label: 'Talk to an expert',            chip: 'Talk to an expert',   icon: '💬',         cc: 'sales',      hint: 'What would you like to discuss? Add your preferred schedule for a call.' },
     services: { label: 'Inquiry for services',         chip: 'Services inquiry',    icon: '🛠️',   cc: 'sales',      hint: 'Tell us about your project: location, type of space and what you need.' },
-    support:  { label: 'Ask for support (aftersales)', chip: 'After-sales support', icon: '🎧',         cc: 'aftersales', hint: 'Describe the issue. Please include the product, the project location and any model or serial number.' }
+    support:  { label: 'Ask for support (after-sales)', chip: 'After-sales support', icon: '🎧',         cc: 'aftersales', hint: 'Describe the issue. Please include the product, the project location and any model or serial number.' }
   };
   var ORDER = ['expert', 'services', 'support'];
 

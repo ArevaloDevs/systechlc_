@@ -836,12 +836,224 @@ html.nv-m body main>section#av-hero.hf-hero{padding-bottom:calc(104px + env(safe
 @keyframes hxShift{from{background-position:0 0}to{background-position:166.6667% 0}}
 @media(prefers-reduced-motion:reduce){#av-hero .av-grad{animation:none}}
 </style>
+<style id="xm-css">
+/* ===== Christmas greeting pop-up (shows before the welcome video) ===== */
+#xmPop[hidden]{display:none!important}
+#xmPop{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:18px;box-sizing:border-box;background:rgba(5,9,32,.88);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;transition:opacity .55s ease;font-family:inherit}
+#xmPop.on{opacity:1}
+#xmPop.out{opacity:0;transition:opacity .45s ease}
+#xmPop *{box-sizing:border-box}
+#xmPop #xmSnow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
+#xmPop .xm-lights{position:absolute;left:0;top:0;width:100%;height:84px;z-index:2;pointer-events:none;overflow:visible}
+#xmPop .xm-lights svg{display:block;width:100%;height:100%;overflow:visible}
+#xmPop .xm-wire{fill:none;stroke:rgba(255,255,255,.3);stroke-width:1.6;stroke-linecap:round}
+#xmPop .xm-sock{fill:#2a3160}
+#xmPop .xm-off{fill:#343b6a}
+#xmPop .xm-lit{opacity:0;animation:xmOn .45s ease var(--d,0s) forwards,xmTw 2.2s ease-in-out calc(var(--d,0s) + 1.1s) infinite}
+#xmPop .xm-lit .gl{opacity:.5}
+#xmPop .c0{fill:#ff4d5e}#xmPop .c1{fill:#ffd166}#xmPop .c2{fill:#2ee59d}#xmPop .c3{fill:#00cfff}#xmPop .c4{fill:#8fa3ff}
+@keyframes xmOn{from{opacity:0}to{opacity:1}}
+@keyframes xmTw{0%,100%{opacity:1}50%{opacity:.45}}
+
+#xmPop .xm-card{position:relative;z-index:3;width:min(92vw,470px);max-height:calc(100vh - 36px);overflow:auto;padding:26px 32px 30px;border-radius:22px;background:#0b1240;border:1px solid rgba(143,163,255,.24);box-shadow:0 30px 80px -20px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.04);text-align:center;color:#fff;transform:translateY(26px) scale(.93);opacity:0;transition:transform .8s cubic-bezier(.16,1,.3,1) .35s,opacity .6s ease .35s}
+#xmPop.on .xm-card{transform:none;opacity:1}
+#xmPop .xm-x{position:absolute;top:12px;right:12px;display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid rgba(255,255,255,.2);border-radius:50%;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;transition:background .2s,border-color .2s}
+#xmPop .xm-x:hover{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4)}
+#xmPop .xm-x svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+#xmPop .xm-tree{display:block;width:118px;height:148px;margin:6px auto 4px}
+#xmPop .xm-tree svg{display:block;width:100%;height:100%;overflow:visible}
+#xmPop .xm-halo{transform-origin:60px 14px;animation:xmHalo 2.4s ease-in-out infinite}
+#xmPop .xm-star{fill:#ffd166;transform-origin:60px 14px;animation:xmStar 2.4s ease-in-out infinite}
+@keyframes xmHalo{0%,100%{transform:scale(.8);opacity:.55}50%{transform:scale(1.15);opacity:1}}
+@keyframes xmStar{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+#xmPop .xm-bb{transform-box:fill-box;transform-origin:center;animation:xmBb 1.7s ease-in-out calc(var(--i)*.21s) infinite}
+@keyframes xmBb{0%,100%{opacity:.5;transform:scale(.8)}50%{opacity:1;transform:scale(1.18)}}
+#xmPop .xm-chip{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.4);color:#ffd166;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+#xmPop .xm-h{display:block;margin:14px 0 10px;padding:0;font-size:clamp(1.65rem,5.4vw,2.15rem);font-weight:800;line-height:1.15;letter-spacing:0;color:#fff}
+#xmPop .xm-h span{display:block;color:#ffd166}
+#xmPop .xm-txt{margin:0 auto 22px;max-width:380px;font-size:.98rem;line-height:1.65;font-weight:500;color:#dfe3f1}
+#xmPop .xm-go{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:48px;padding:0 28px;border:0;border-radius:999px;background:#0035fe;color:#fff;font:inherit;font-size:1rem;font-weight:700;cursor:pointer;box-shadow:0 14px 30px -14px rgba(0,53,254,.9);transition:background .2s,transform .2s}
+#xmPop .xm-go:hover{background:#1f4dff;transform:translateY(-1px)}
+#xmPop .xm-go svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+#xmPop .xm-go:hover svg{transform:translateX(4px)}
+#xmPop .xm-nx{display:block;margin-top:14px;font-size:.8rem;font-weight:600;color:#aab3dd}
+#xmPop .xm-go:focus-visible,#xmPop .xm-x:focus-visible{outline:2px solid #8fa3ff;outline-offset:3px}
+#xmPop .xm-bar{position:absolute;left:0;right:0;bottom:0;height:3px;border-radius:0 0 22px 22px;overflow:hidden;background:rgba(255,255,255,.08)}
+#xmPop .xm-bar i{display:block;height:100%;width:100%;background:#ffd166;transform-origin:0 50%;transform:scaleX(0)}
+#xmPop.on .xm-bar i{animation:xmBar var(--xm-t,9s) linear .9s forwards}
+@keyframes xmBar{to{transform:scaleX(1)}}
+@media(max-width:520px){
+ #xmPop .xm-card{padding:22px 22px 26px}
+ #xmPop .xm-tree{width:96px;height:120px}
+ #xmPop .xm-txt{font-size:.92rem}
+}
+@media(max-height:560px){#xmPop .xm-card{padding:16px 26px 20px}#xmPop .xm-tree{width:58px;height:72px;margin:0 auto}#xmPop .xm-h{margin:4px 0 6px;font-size:1.45rem}#xmPop .xm-h span{display:inline;margin-left:.3em}#xmPop .xm-txt{margin-bottom:12px;font-size:.86rem;line-height:1.5}#xmPop .xm-chip,#xmPop .xm-nx{display:none}#xmPop .xm-go{min-height:42px}}
+@media(prefers-reduced-motion:reduce){
+ #xmPop,#xmPop .xm-card{transition:opacity .2s ease}
+ #xmPop .xm-card{transform:none}
+ #xmPop .xm-lit{animation:none;opacity:1}
+ #xmPop .xm-halo,#xmPop .xm-star,#xmPop .xm-bb{animation:none}
+ #xmPop.on .xm-bar i{animation:none;transform:scaleX(0)}
+}
+</style>
 </head>
 <body x-data="{ page: 'home', 'darkMode': true, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
   x-init="
          darkMode = JSON.parse(localStorage.getItem('darkMode'));
          $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
   :class="{'b eh': darkMode === true}">
+<div id="xmPop" role="dialog" aria-modal="true" aria-labelledby="xmTitle" aria-describedby="xmText" hidden>
+  <canvas id="xmSnow" aria-hidden="true"></canvas>
+  <div class="xm-lights" aria-hidden="true"><svg id="xmWire" xmlns="http://www.w3.org/2000/svg"></svg></div>
+  <div class="xm-card">
+    <button type="button" class="xm-x" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    <div class="xm-tree" aria-hidden="true">
+      <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+        <defs><radialGradient id="xmGlow"><stop offset="0" stop-color="#ffd166" stop-opacity=".85"/><stop offset=".45" stop-color="#ffd166" stop-opacity=".28"/><stop offset="1" stop-color="#ffd166" stop-opacity="0"/></radialGradient></defs>
+        <circle class="xm-halo" cx="60" cy="14" r="30" fill="url(#xmGlow)"/>
+        <rect x="54" y="122" width="12" height="16" rx="1.5" fill="#8a5530"/>
+        <polygon points="60,64 108,124 12,124" fill="#0f6e49"/>
+        <polygon points="60,40 100,92 20,92" fill="#17855a"/>
+        <polygon points="60,20 92,62 28,62" fill="#1f9a63"/>
+        <polygon class="xm-star" points="60.0,3.0 62.7,10.3 70.5,10.6 64.4,15.4 66.5,22.9 60.0,18.6 53.5,22.9 55.6,15.4 49.5,10.6 57.3,10.3"/>
+        <ellipse cx="60" cy="139" rx="50" ry="6" fill="#fff" opacity=".92"/>
+        <g id="xmBaubles">
+          <circle class="xm-bb" style="--i:0" cx="53" cy="49" r="3.4" fill="#ff4d5e"/>
+          <circle class="xm-bb" style="--i:1" cx="68" cy="55" r="3.4" fill="#ffd166"/>
+          <circle class="xm-bb" style="--i:2" cx="45" cy="80" r="3.4" fill="#00cfff"/>
+          <circle class="xm-bb" style="--i:3" cx="64" cy="82" r="3.4" fill="#ff4d5e"/>
+          <circle class="xm-bb" style="--i:4" cx="81" cy="78" r="3.4" fill="#ffd166"/>
+          <circle class="xm-bb" style="--i:5" cx="34" cy="111" r="3.4" fill="#ffd166"/>
+          <circle class="xm-bb" style="--i:6" cx="55" cy="105" r="3.4" fill="#00cfff"/>
+          <circle class="xm-bb" style="--i:7" cx="76" cy="110" r="3.4" fill="#ff4d5e"/>
+          <circle class="xm-bb" style="--i:8" cx="92" cy="113" r="3.4" fill="#00cfff"/>
+          <circle class="xm-bb" style="--i:9" cx="60" cy="31" r="2.6" fill="#ffd166"/>
+        </g>
+      </svg>
+    </div>
+    <div class="xm-chip">Season&rsquo;s Greetings</div>
+    <h2 class="xm-h" id="xmTitle">Merry Christmas<span>from Systech</span></h2>
+    <div class="xm-txt" id="xmText">Thank you for visiting Systech Lighting &amp; Controls Inc. From our family to yours, we wish you a bright and peaceful Christmas and a prosperous New Year.</div>
+    <button type="button" class="xm-go">Continue to website <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    <span class="xm-nx">Up next: a short video from Systech</span>
+    <div class="xm-bar" aria-hidden="true"><i></i></div>
+  </div>
+</div>
+<script>
+/* Christmas pop-up: opens first when a guest visits, then the welcome video pop-up follows.
+   Season  : shows from 1 December to 6 January (change SEASON_FROM / SEASON_TO below, as month*100+day).
+   Once    : once per browser session (same as the video).
+   Testing : add ?xmas to the address to show it any time, ?xmas=0 to hide it. */
+(function () {
+  var SEASON_FROM = 1201, SEASON_TO = 106;   /* 1 Dec  to  6 Jan */
+  var SHOW_SECONDS = 9;                      /* closes by itself after this many seconds */
+  var KEY = 'systechXmasSeen';
+  var box = document.getElementById('xmPop'); if (!box) return;
+  window.__xmasActive = false;
+
+  var q = /[?&]xmas(=([^&]*))?(&|$)/.exec(location.search), force = q && q[2] !== '0' && q[2] !== 'false', off = q && !force;
+  var now = new Date(), md = (now.getMonth() + 1) * 100 + now.getDate();
+  var inSeason = SEASON_FROM > SEASON_TO ? (md >= SEASON_FROM || md <= SEASON_TO) : (md >= SEASON_FROM && md <= SEASON_TO);
+  var seen = false; try { seen = !!sessionStorage.getItem(KEY); } catch (e) {}
+  if (off || (!force && (!inSeason || seen))) { box.remove(); return; }
+  try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+
+  var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var closed = false, timer, raf, resizeT;
+  window.__xmasActive = true;
+  box.hidden = false;
+  box.style.setProperty('--xm-t', (RM ? SHOW_SECONDS + 3 : SHOW_SECONDS) + 's');
+  document.documentElement.style.overflow = 'hidden';
+
+  /* ---- string of lights along the top ---- */
+  var NS = 'http://www.w3.org/2000/svg', wire = document.getElementById('xmWire');
+  function lights() {
+    var W = Math.max(320, window.innerWidth), n = Math.max(2, Math.round(W / 190)), sw = W / n, h = 84, d = '', out = '', k = 0;
+    wire.setAttribute('viewBox', '0 0 ' + W + ' ' + h);
+    wire.setAttribute('preserveAspectRatio', 'none');
+    for (var s = 0; s < n; s++) {
+      var x0 = s * sw, x1 = x0 + sw, xm = x0 + sw / 2;
+      d += 'M' + x0.toFixed(1) + ',4 Q' + xm.toFixed(1) + ',44 ' + x1.toFixed(1) + ',4 ';
+      var per = W < 520 ? 3 : 4;
+      for (var j = 0; j < per; j++) {
+        var t = (j + 0.5) / per, x = x0 + t * sw, y = 4 + 80 * t * (1 - t);
+        var slope = (1 - 2 * t) * 80 / sw, ang = -Math.atan(slope) * 57.3;
+        var c = k % 5, del = (k * 0.07).toFixed(2);
+        out += '<g transform="translate(' + x.toFixed(1) + ' ' + y.toFixed(1) + ') rotate(' + ang.toFixed(1) + ')">' +
+          '<rect class="xm-sock" x="-2.5" y="0" width="5" height="6" rx="1"/>' +
+          '<ellipse class="xm-off" cx="0" cy="13" rx="5" ry="7.5"/>' +
+          '<g class="xm-lit" style="--d:' + del + 's"><circle class="gl c' + c + '" cx="0" cy="13" r="12" style="filter:blur(4px)"/><ellipse class="c' + c + '" cx="0" cy="13" rx="5" ry="7.5"/>' +
+          '<ellipse cx="-1.6" cy="10" rx="1.2" ry="2.2" fill="#fff" opacity=".55"/></g></g>';
+        k++;
+      }
+    }
+    wire.innerHTML = '<path class="xm-wire" d="' + d + '"/>' + out;
+  }
+  lights();
+  window.addEventListener('resize', function () { clearTimeout(resizeT); resizeT = setTimeout(function () { if (!closed) { lights(); sizeSnow(); } }, 200); });
+
+  /* ---- falling snow ---- */
+  var cv = document.getElementById('xmSnow'), cx = cv.getContext && cv.getContext('2d'), flakes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+  function sizeSnow() {
+    if (!cx) return;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
+    cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var N = W < 700 ? 70 : 140; flakes = [];
+    for (var i = 0; i < N; i++) {
+      var r = 1 + Math.random() * 3.2;
+      flakes.push({ x: Math.random() * W, y: Math.random() * H, r: r, v: 16 + r * 14, p: Math.random() * 6.28, w: 0.4 + Math.random() * 0.9, a: 0.35 + Math.random() * 0.55 });
+    }
+    if (RM) draw(0);
+  }
+  function draw(dt) {
+    cx.clearRect(0, 0, W, H);
+    for (var i = 0; i < flakes.length; i++) {
+      var f = flakes[i];
+      f.y += f.v * dt; f.p += f.w * dt; f.x += Math.sin(f.p) * 12 * dt;
+      if (f.y > H + 6) { f.y = -6; f.x = Math.random() * W; }
+      if (f.x > W + 6) f.x = -6; else if (f.x < -6) f.x = W + 6;
+      cx.globalAlpha = f.a; cx.fillStyle = '#fff'; cx.beginPath(); cx.arc(f.x, f.y, f.r, 0, 6.2832); cx.fill();
+    }
+    cx.globalAlpha = 1;
+  }
+  var last = 0;
+  function loop(t) {
+    if (closed) return;
+    var dt = Math.min(0.05, (t - (last || t)) / 1000); last = t;
+    draw(dt); raf = requestAnimationFrame(loop);
+  }
+  sizeSnow();
+  if (cx && !RM) raf = requestAnimationFrame(loop);
+
+  /* ---- open / close ---- */
+  var go = box.querySelector('.xm-go'), x = box.querySelector('.xm-x'), card = box.querySelector('.xm-card');
+  function close() {
+    if (closed) return; closed = true;
+    clearTimeout(timer); cancelAnimationFrame(raf);
+    document.removeEventListener('keydown', onKey, true);
+    box.classList.remove('on'); box.classList.add('out');
+    setTimeout(function () {
+      box.remove();
+      document.documentElement.style.overflow = '';
+      window.__xmasActive = false;
+      document.dispatchEvent(new Event('xmas:done'));
+    }, 460);
+  }
+  function onKey(e) {
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); close(); }
+    else if (e.key === 'Tab') {
+      var f = [x, go], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  }
+  go.addEventListener('click', close); x.addEventListener('click', close);
+  box.addEventListener('click', function (e) { if (e.target === box) close(); });
+  document.addEventListener('keydown', onKey, true);
+  requestAnimationFrame(function () { requestAnimationFrame(function () { box.classList.add('on'); try { go.focus({ preventScroll: true }); } catch (e) {} }); });
+  timer = setTimeout(close, (RM ? SHOW_SECONDS + 3 : SHOW_SECONDS) * 1000 + 900);
+})();
+</script>
 <div id="welcomeVid" role="dialog" aria-modal="true" aria-label="Welcome video">
   <div class="wv-box">
     <video id="welcomeVideo" playsinline preload="auto"></video>
@@ -2435,17 +2647,19 @@ var POSITIONS = [
 })();
 </script>
 <script>
-/* Welcome pop-up video: opens when the site is opened, closes by itself when the video ends. */
+/* Welcome pop-up video: opens when the site is opened (after the Christmas pop-up, when that is showing),
+   closes by itself when the video ends. */
 (function(){
   var SRC="pop_vid.mp4";          /* <-- path to your video */
   var KEY="systechWelcomeSeen";          /* plays once per browser session */
   var box=document.getElementById("welcomeVid"); if(!box) return;
   try{ if(sessionStorage.getItem(KEY)){ box.remove(); return; } }catch(e){}
   var v=document.getElementById("welcomeVideo"),
-      opened=false, closed=false;
+      opened=false, closed=false, ready=false, waiting=!!window.__xmasActive, giveUpT;
 
   function close(){
     if(closed) return; closed=true;
+    clearTimeout(giveUpT);
     try{ v.pause(); }catch(e){}
     box.classList.remove("on");
     document.documentElement.style.overflow="";
@@ -2461,17 +2675,23 @@ var POSITIONS = [
   }
   function open(){
     if(opened||closed) return; opened=true;
+    clearTimeout(giveUpT);
     try{ sessionStorage.setItem(KEY,"1"); }catch(e){}
     document.documentElement.style.overflow="hidden";
     box.classList.add("on"); play();
   }
+  function tryOpen(){ if(ready&&!waiting) open(); }
+  function giveUp(){ clearTimeout(giveUpT); giveUpT=setTimeout(function(){ if(!opened) close(); },8000); }
 
-  v.addEventListener("canplay",open,{once:true});   /* show only once the video is ready */
+  v.addEventListener("canplay",function(){ ready=true; tryOpen(); },{once:true});  /* show only once the video is ready */
   v.addEventListener("ended",close);                /* auto close when finished */
   v.addEventListener("error",close);
+  document.addEventListener("xmas:done",function(){ /* Christmas pop-up finished -> now the video */
+    waiting=false; if(!opened&&!closed){ tryOpen(); giveUp(); }
+  });
   box.addEventListener("click",function(e){ if(e.target===box) close(); });
-  document.addEventListener("keydown",function(e){ if(e.key==="Escape") close(); });
-  setTimeout(function(){ if(!opened) close(); },8000);  /* give up if it never loads */
+  document.addEventListener("keydown",function(e){ if(e.key==="Escape"&&!waiting) close(); });
+  if(!waiting) giveUp();   /* give up if it never loads */
   v.src=SRC;
 })();
 </script>

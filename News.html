@@ -6,8 +6,11 @@
   <meta charset="UTF-8" />
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>News &amp; Blog | Systech Lighting and Controls Inc.</title>
-<meta name="description" content="Latest news and articles from Systech Lighting &amp; Controls Inc.: lighting, dimming and controls, audiovisual and solar power guides.">
+  <title>News &amp; Blog | Systech Lighting &amp; Controls, Inc.</title>
+  <meta name="application-name" content="Systech Lighting &amp; Controls, Inc.">
+  <meta name="author" content="Systech Lighting &amp; Controls, Inc.">
+  <meta property="og:site_name" content="Systech Lighting &amp; Controls, Inc.">
+<meta name="description" content="Latest news and articles from Systech Lighting &amp; Controls, Inc.: lighting, dimming and controls, audio-visual and solar power guides.">
 <meta name="theme-color" content="#0035fe">
 <script>document.documentElement.className+=" js";try{if(JSON.parse(localStorage.getItem("darkMode"))===true)document.documentElement.className+=" pj-dark"}catch(e){}window.pjImg=function(i){var r=(i.dataset.remote||'').split('|').filter(Boolean),n=+i.dataset.tried||0;if(n<r.length){i.dataset.tried=n+1;i.src=r[n]}else i.remove()}</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1377,8 +1380,8 @@ body.b.eh .nx-pn small{color:#8fa3ff}
   <div class="bb ze ki xn 2xl:ud-px-0 oo wf yf i flex-row-reverse">
     <div class="vd to/4 tc wf yf">
       <a href="index.html">
-        <img class="om h-10 w-auto max-h-10 object-contain" src="logo-light_systech.png" alt="Logo Light" />
-        <img class="xc nm h-10 w-auto max-h-10 object-contain" src="logo-dark_systech.png" alt="Logo Dark" />
+        <img class="om h-10 w-auto max-h-10 object-contain" src="logo-light_systech.png" alt="Logo Light" aria-label="Systech Lighting &amp; Controls, Inc." />
+        <img class="xc nm h-10 w-auto max-h-10 object-contain" src="logo-dark_systech.png" alt="Logo Dark" aria-label="Systech Lighting &amp; Controls, Inc." />
       </a>
       <button class="po rc" data-nv-burger aria-label="Menu" :aria-expanded="navigationOpen" @click="navigationOpen = !navigationOpen">
         <span class="rc i pf re pd">
@@ -1403,7 +1406,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
                 viewBox="0 0 512 512">
                 <path
                   d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
-              </svg></a><ul class="a" :class="{ 'tc': dropdown }" x-ref="menu" @click="if ($event.target.closest('a')) { dropdown = false; navigationOpen = false }" @keydown.down.prevent="($event.target.closest('li').nextElementSibling || $event.target.closest('li')).querySelector('a').focus()" @keydown.up.prevent="($event.target.closest('li').previousElementSibling ? $event.target.closest('li').previousElementSibling.querySelector('a').focus() : $refs.trig.focus())"><li><a href="Audiovisual.html" class="xl">Audiovisual</a></li><li><a href="Lightings.html" class="xl">Lightings</a></li><li><a href="Dimmings.html" class="xl">Dimming Systems and GRMS</a></li><li><a href="Solar.html" class="xl">Solar Power System</a></li></ul></li>
+              </svg></a><ul class="a" :class="{ 'tc': dropdown }" x-ref="menu" @click="if ($event.target.closest('a')) { dropdown = false; navigationOpen = false }" @keydown.down.prevent="($event.target.closest('li').nextElementSibling || $event.target.closest('li')).querySelector('a').focus()" @keydown.up.prevent="($event.target.closest('li').previousElementSibling ? $event.target.closest('li').previousElementSibling.querySelector('a').focus() : $refs.trig.focus())"><li><a href="Audiovisual.html" class="xl">Audiovisual</a></li><li><a href="Lightings.html" class="xl">Lighting</a></li><li><a href="Dimmings.html" class="xl">Dimming Systems &amp; GRMS</a></li><li><a href="Solar.html" class="xl">Solar Power System</a></li></ul></li>
           <li class="c i" x-data="{ dropdown: false, t: null, canHover(){ return !navigationOpen && matchMedia('(hover:hover)').matches } }" @mouseenter="if (canHover()) { clearTimeout(t); dropdown = true }" @mouseleave="if (canHover()) { t = setTimeout(() => dropdown = false, 160) }" @click.outside="dropdown = false" @keydown.escape.stop="dropdown = false; $refs.trig.focus()">
             <a href="#!" class="xl tc wf yf bg" @click.prevent="dropdown = canHover() ? true : !dropdown" x-ref="trig" role="button" aria-haspopup="true" :aria-expanded="dropdown" @keydown.down.prevent="dropdown = true; $nextTick(() => $refs.menu.querySelector('a').focus())"
               :class="{ 'mk': page === 'partners' || page === 'blog-grid' || page === 'blog-single' || page === 'signin' || page === 'signup' || page === '404' }">
@@ -1444,7 +1447,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
 <section id="av-hero" class="av-sec pj-soft-bg"><div class="av-wrap av-hero-grid">
  <div class="rv"><div class="av-crumb"><a href="index.html">Home</a> / News &amp; Blog</div><span class="av-kick"><i></i>Latest News &amp; Blog</span>
   <h1>Ideas, tips and updates <span class="av-grad">from Systech.</span></h1>
-  <p>Practical guides on lighting, dimming and controls, audiovisual and solar power, plus news from our team. Fresh reading for designers, owners and builders.</p>
+  <p>Practical guides on lighting, dimming and controls, audio-visual and solar power, plus news from our team. Fresh reading for designers, owners and builders.</p>
   <div class="av-cta"><a class="av-btn" href="#av-latest">Browse Articles</a><a class="av-btn ghost" href="CONTACT.html">Contact Us</a></div></div>
  <div class="rv" style="--i:2" id="nwFeat"></div>
 </div></section>
@@ -1479,7 +1482,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
     <select id="cT" name="topic">
       <option value="services">Inquiry for services</option>
       <option value="expert">Talk to an expert</option>
-      <option value="support">Ask for Support (for aftersales)</option>
+      <option value="support">Ask for support (after-sales)</option>
       <option value="job">Application for company job</option>
     </select></div>
   <div class="ct-f ct-job-only" hidden><label for="cR">Position</label><select id="cR" name="role"></select></div>
@@ -1495,7 +1498,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
 <div class="ji gp">
 <div class="tc uf ap gg fp">
 <div class="animate_top zd/2 to/4">
-<a href="index.html"><img src="logo-light_systech.png" alt="Systech Lighting &amp; Controls" class="om h-10 w-auto"><img src="logo-dark_systech.png" alt="Systech Lighting &amp; Controls" class="xc nm h-10 w-auto"></a>
+<a href="index.html"><img src="logo-light_systech.png" alt="Systech Lighting &amp; Controls, Inc." class="om h-10 w-auto"><img src="logo-dark_systech.png" alt="Systech Lighting &amp; Controls, Inc." class="xc nm h-10 w-auto"></a>
 <p class="lc fb">Lighting, dimming, audio-visual and sound systems — planned, installed and supported by one team.</p>
 <ul class="tc wf cg"><li>
                 <a href="https://www.facebook.com/systechlc/" target="_blank" rel="noopener" aria-label="Facebook">
@@ -1522,8 +1525,8 @@ body.b.eh .nx-pn small{color:#8fa3ff}
 </ul></div>
 <div class="animate_top"><h4 class="kk wm tj ec">Services</h4><ul>
 <li><a href="Audiovisual.html" class="sc xl vb">Audiovisual</a></li>
-<li><a href="Lightings.html" class="sc xl vb">Lightings</a></li>
-<li><a href="Dimmings.html" class="sc xl vb">Dimming Systems and GRMS</a></li>
+<li><a href="Lightings.html" class="sc xl vb">Lighting</a></li>
+<li><a href="Dimmings.html" class="sc xl vb">Dimming Systems &amp; GRMS</a></li>
 <li><a href="Solar.html" class="sc xl vb">Solar Power System</a></li>
 <li><a href="index.html#features-section" class="sc xl vb">24/7 Support</a></li>
 </ul></div>
@@ -1539,7 +1542,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
 </div>
 <div class="bh ch pm tc uf sf yo wf xf ap cg fp bj">
 <div class="animate_top"><ul class="tc wf gg"><li><a href="#!" class="xl">English</a></li><li><a href="#!" class="xl">Privacy Policy</a></li></ul></div>
-<div class="animate_top"><p>&copy; 2027 Systech Lighting and Controls Inc. All rights reserved.</p></div>
+<div class="animate_top"><p>&copy; 2027 Systech Lighting &amp; Controls, Inc. All rights reserved.</p></div>
 </div>
 </div>
 </footer>
@@ -1612,7 +1615,7 @@ We look forward to turning these conversations into meaningful collaborations an
     id: `harman-budapest`,
     category: `company`,
     date: `2026-09-23`,
-    title: `HARMAN - Business Engagement in Budapest, Hungary`,
+    title: `HARMAN – Business Engagement in Budapest, Hungary`,
     excerpt: `Systech recently participated in a productive business engagement in Budapest, Hungary, alongside our valued clients from the Cultural Center of the Philippines (CCP).`,
     readTime: 1,
     image: `HM.jpg`,
@@ -1632,11 +1635,11 @@ Work with purpose. Build partnerships. Deliver excellence.`
     category: `company`,
     date: `2026-07-18`,
     title: `Celebrating 18 Years of Systech: A Journey of Growth, Partnership & Excellence`,
-    excerpt: `Systech Lighting & Controls Inc. proudly celebrates its 18th anniversary: 18 years of lighting, dimming, audiovisual and sound solutions built on trust.`,
+    excerpt: `Systech Lighting & Controls, Inc. proudly celebrates its 18th anniversary: 18 years of lighting, dimming, audio-visual and sound solutions built on trust.`,
     readTime: 1,
     image: `ANNIV.jpg`,
     body: [
-      `Systech Lighting & Controls Inc. proudly celebrates its 18th anniversary. For 18 years, we have planned, installed and supported lighting, dimming, audiovisual and sound systems for our clients.
+      `Systech Lighting & Controls, Inc. proudly celebrates its 18th anniversary. For 18 years, we have planned, installed and supported lighting, dimming, audio-visual and sound systems for our clients.
 
 This milestone belongs to our clients, partners and team. Thank you for trusting us, working with us and growing with us.
 
@@ -1651,13 +1654,13 @@ Here’s to 18 years, and many more to come. Work with purpose. Build partnershi
     category: `company`,
     date: `2026-07-14`,
     title: `A New Stage for Cebu: Systech to Deliver World-Class AV & Sound`,
-    excerpt: `Systech Lighting & Controls, Inc. is proud to be awarded the Cebu Integrated Performing Arts Theatre at NU Star Resort & Casino, Cebu City.`,
+    excerpt: `Systech Lighting & Controls, Inc. is proud to be awarded the Cebu Integrated Performing Arts Theater at NUSTAR Resort & Casino, Cebu City.`,
     readTime: 1,
     image: `NUSTAR.jpg`,
     body: [
-      `Systech Lighting & Controls, Inc. is proud to be awarded the Cebu Integrated Performing Arts Theatre at NU Star Resort & Casino, Cebu City.
+      `Systech Lighting & Controls, Inc. is proud to be awarded the Cebu Integrated Performing Arts Theater at NUSTAR Resort & Casino, Cebu City.
 
-This world-class, 1,800-seat performing arts theater will be the first of its kind in Cebu to feature a state-of-the-art audiovisual and professional sound reinforcement system, setting a new benchmark for performance venue technology in the region.
+This world-class, 1,800-seat performing arts theater will be the first of its kind in Cebu to feature a state-of-the-art audio-visual and professional sound reinforcement system, setting a new benchmark for performance venue technology in the region.
 
 The theater will showcase JBL’s flagship professional loudspeaker system, delivering exceptional sound quality, performance, reliability, and innovation to meet the highest international standards for live performances, concerts, and theatrical productions.
 
@@ -1671,12 +1674,12 @@ Together, we continue to build world-class venues for the Philippines.`
     id: `ise`,
     category: `company`,
     date: `2026-07-14`,
-    title: `Systech Lighting & Controls Represents the Philippines at Integrated Systems Europe (ISE)`,
-    excerpt: `Representing Systech Lighting & Controls Inc. at Integrated Systems Europe (ISE) was a valuable opportunity to connect with industry leaders, explore emerging . .`,
+    title: `Systech Lighting & Controls, Inc. Represents the Philippines at Integrated Systems Europe (ISE)`,
+    excerpt: `Representing Systech Lighting & Controls, Inc. at Integrated Systems Europe (ISE) was a valuable opportunity to connect with industry leaders, explore emerging . .`,
     readTime: 1,
     image: `ISE.jpg`,
     body: [
-      `Representing Systech Lighting & Controls Inc. at Integrated Systems Europe (ISE) was a valuable opportunity to connect with industry leaders, explore emerging technologies, and experience the latest innovations in the AV and building technology industry.
+      `Representing Systech Lighting & Controls, Inc. at Integrated Systems Europe (ISE) was a valuable opportunity to connect with industry leaders, explore emerging technologies, and experience the latest innovations in the AV and building technology industry.
 
 Beyond discovering new products and solutions, the event provided an opportunity to strengthen relationships with our global principals and industry partners, exchange knowledge, and gain insights into the technologies shaping the future of integrated spaces.
 
@@ -1690,14 +1693,14 @@ Experiences like ISE reinforce the importance of continuous learning, collaborat
     id: `ccp-lightings`,
     category: `company`,
     date: `2026-07-14`,
-    title: `A New Chapter for the CCP: Systech Lighting & Controls to Deliver World-Class Systems for Philippine Performing Arts`,
+    title: `A New Chapter for the CCP: Systech Lighting & Controls, Inc. to Deliver World-Class Systems for Philippine Performing Arts`,
     excerpt: `We are deeply honored that Systech Lighting & Controls, Inc. has been awarded the Audiovisual, Sound System, Stage Lighting, Architectural Lighting, . .`,
     readTime: 2,
     image: `CCP.jpg`,
     body: [
       `We are deeply honored that Systech Lighting & Controls, Inc. has been awarded the Audiovisual, Sound System, Stage Lighting, Architectural Lighting, and Control Systems packages for the rehabilitation of the Cultural Center of the Philippines.
 
-This prestigious landmark project marks a significant milestone in the advancement of Philippine performing arts. Through this endeavor, we are proud to help deliver world-class audiovisual, lighting, and control systems that will inspire artists and audiences for generations to come.
+This prestigious landmark project marks a significant milestone in the advancement of Philippine performing arts. Through this endeavor, we are proud to help deliver world-class audio-visual, lighting, and control systems that will inspire artists and audiences for generations to come.
 
 The project will feature some of the industry’s most trusted brands, including JBL/Crown, Clear-Com, ChamSys, Chauvet, Martin Professional, Robe, ELR, and Crestron, ensuring exceptional performance, reliability, and innovation.
 
@@ -1715,12 +1718,12 @@ Together, we look forward to helping shape the future of Philippine performing a
     id: `smart-building-expo`,
     category: `lightings`,
     date: `2026-07-14`,
-    title: `Systech Lighting & Controls Joins Industry Leaders at Smart Building Expo Milan`,
-    excerpt: `Honored to represent Systech Lighting & Controls Inc. at Smart Building Expo Milan, an inspiring opportunity to experience the latest innovations. . .`,
+    title: `Systech Lighting & Controls, Inc. Joins Industry Leaders at Smart Building Expo Milan`,
+    excerpt: `Honored to represent Systech Lighting & Controls, Inc. at Smart Building Expo Milan, an inspiring opportunity to experience the latest innovations. . .`,
     readTime: 1,
     image: `EELECTRON.jpg`,
     body: [
-      `Honored to represent Systech Lighting & Controls Inc. at Smart Building Expo Milan, an inspiring opportunity to experience the latest innovations shaping the future of smart buildings and connected environments.
+      `Honored to represent Systech Lighting & Controls, Inc. at Smart Building Expo Milan, an inspiring opportunity to experience the latest innovations shaping the future of smart buildings and connected environments.
 
 The event provided valuable insights into emerging technologies in building automation, intelligent lighting, energy management, AV integration, connectivity, and control systems—all working together to create smarter, more efficient, and more sustainable spaces.
 
@@ -1756,13 +1759,13 @@ var NEWS_PROMOS = {
   spotlight: [
     { kicker: `Work with Systech`, title: `Plan your next project with one team`, text: `Audiovisual, lighting, dimming and solar power, planned, installed and supported by Systech.`, button: `Talk to an expert`, modal: `expert`, icon: `company` },
     { kicker: `Featured project`, title: `Cultural Center of the Philippines`, text: `Audiovisual, sound, stage lighting, architectural lighting and control systems for the rehabilitation of the CCP.`, button: `Read the story`, open: `ccp-lightings`, image: `CCP.jpg` },
-    { kicker: `Featured project`, title: `Cebu Integrated Performing Arts Theatre`, text: `A 1,800-seat theatre at NU Star Resort & Casino with a JBL professional loudspeaker system.`, button: `Read the story`, open: `CEBU-lightings`, image: `NUSTAR.jpg` },
+    { kicker: `Featured project`, title: `Cebu Integrated Performing Arts Theater`, text: `A 1,800-seat theater at NUSTAR Resort & Casino with a JBL professional loudspeaker system.`, button: `Read the story`, open: `CEBU-lightings`, image: `NUSTAR.jpg` },
     { kicker: `Careers`, title: `Join the Systech team`, text: `See our open positions and apply online.`, button: `View careers`, href: `Career.html`, icon: `people` }
   ],
   solutions: [
     { name: `Audiovisual`, note: `Sound, display and conferencing`, href: `Audiovisual.html`, icon: `audiovisual` },
-    { name: `Lightings`, note: `Architectural and stage lighting`, href: `Lightings.html`, icon: `lighting` },
-    { name: `Dimming Systems and GRMS`, note: `Dimming and guestroom management`, href: `Dimmings.html`, icon: `dimming` },
+    { name: `Lighting`, note: `Architectural and stage lighting`, href: `Lightings.html`, icon: `lighting` },
+    { name: `Dimming Systems & GRMS`, note: `Dimming and guestroom management`, href: `Dimmings.html`, icon: `dimming` },
     { name: `Solar Power System`, note: `Solar power for buildings`, href: `Solar.html`, icon: `solar` }
   ],
   brandsTitle: `Brands in our recent projects`,
@@ -1949,7 +1952,7 @@ var NEWS_PROMOS = {
       '<span class="nx-more">Read story ' + UI.arrow + '</span></div></article>';
   }
   function banner() {
-    return '<aside class="nx-banner"><div class="nx-bt"><b>Planning an audiovisual, lighting, dimming or solar project?</b><span>Talk to our team and we will recommend the right solution.</span></div>' +
+    return '<aside class="nx-banner"><div class="nx-bt"><b>Planning an audio-visual, lighting, dimming or solar project?</b><span>Talk to our team and we will recommend the right solution.</span></div>' +
       '<div class="nx-ba"><a class="nx-btn nx-pri" href="CONTACT.html" data-contact-modal data-contact-topic="services">Start an inquiry' + UI.arrow + '</a><a class="nx-btn" href="completedprojects.html">See our projects</a></div></aside>';
   }
   function list() {
@@ -2248,7 +2251,7 @@ var POSITIONS = [
       hint: 'What would you like to discuss? Add your preferred schedule for a call.'
     },
     support: {
-      label: 'Ask for support (aftersales)',
+      label: 'Ask for support (after-sales)',
       icon: '\uD83C\uDFA7',
       cc: 'aftersales',
       hint: 'Describe the issue. Please include the product, the project location and any model or serial number.'

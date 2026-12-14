@@ -1146,6 +1146,211 @@ body.b.eh .av-grad{color:#8fa3ff!important}
 .sp-scope-p{margin:0 0 4px!important;font-size:.88rem!important;line-height:1.65!important;color:#2c3563!important}
 body.b.eh .sp-scope-p{color:#dfe3f1!important}
 </style>
+<style id="nx-css">
+/* ===== NEWS v2 (nx-): featured slider, promo side, filters, article viewer extras ===== */
+.nx-chip{display:inline-flex;align-items:center;gap:7px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);color:#fff;font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+.nx-chip i{width:7px;height:7px;border-radius:50%;background:var(--c,#4e6bff)}
+
+/* ---------- hero: stats + featured slider ---------- */
+.nx-stats{display:flex;flex-wrap:wrap;gap:14px 38px;margin-top:34px;padding-top:22px;border-top:1px solid var(--av-line)}
+.nx-stat b{display:block;font-size:1.65rem;font-weight:800;line-height:1;color:var(--av-t);font-variant-numeric:tabular-nums}
+.nx-stat span{display:block;margin-top:7px;font-size:.74rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--av-m)}
+#nwFeat.nx-hero{position:relative;width:100%;aspect-ratio:6/5;overflow:hidden;border-radius:20px;background:#0b1240;box-shadow:0 1px 2px rgba(10,20,80,.08),0 36px 64px -38px rgba(10,20,80,.6)}
+.nx-slide{position:absolute;inset:0;opacity:0;visibility:hidden;cursor:pointer;transition:opacity .7s ease,visibility .7s}
+.nx-slide.on{opacity:1;visibility:visible}
+.nx-ph{position:absolute;inset:0;display:grid;place-items:center;background:var(--g,#0b1240);overflow:hidden}
+.nx-ph>svg{width:84px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.nx-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 7s ease-out}
+.nx-slide.on .nx-ph img{transform:scale(1.045)}
+.nx-shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(5,9,32,.35) 0,rgba(5,9,32,0) 24%,rgba(5,9,32,.55) 44%,rgba(5,9,32,.88) 66%,rgba(5,9,32,.96) 100%)}
+.nx-fl{position:absolute;z-index:3;left:20px;top:18px;padding:6px 12px;border-radius:999px;background:rgba(8,12,40,.55);border:1px solid rgba(255,255,255,.28);color:#fff;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.nx-st{position:absolute;left:0;right:0;bottom:0;padding:24px 28px 72px;color:#fff}
+.nx-sm{display:flex;align-items:center;gap:10px;margin:14px 0 0;font-size:.8rem;font-weight:600;color:rgba(255,255,255,.82)}
+.nx-sm i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.6}
+#nwFeat .nx-st h3{margin:8px 0 10px;font-size:clamp(1.25rem,1.9vw,1.6rem);font-weight:800;line-height:1.22;color:#fff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nx-ex{font-size:.94rem;line-height:1.55;color:rgba(255,255,255,.86);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx-go{display:inline-flex;align-items:center;gap:8px;margin-top:16px;padding:0;border:0;background:none;color:#fff;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+.nx-go svg,.nx-more svg,.nx-btn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s}
+.nx-slide:hover .nx-go svg,.nx-card:hover .nx-more svg,.nx-btn:hover svg{transform:translateX(4px)}
+.nx-ctl{position:absolute;z-index:4;left:28px;right:24px;bottom:22px;display:flex;align-items:center;gap:18px}
+.nx-bars{flex:1;display:flex;gap:8px}
+.nx-bar{flex:1;height:18px;padding:0;border:0;background:none;cursor:pointer;display:flex;align-items:center}
+.nx-bar i{display:block;width:100%;height:3px;border-radius:3px;background:rgba(255,255,255,.28);position:relative;overflow:hidden}
+.nx-bar i::after{content:"";position:absolute;inset:0;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.nx-bar.done i::after{transform:scaleX(1)}
+.nx-bar.on i::after{animation:nxFill var(--ms,6500ms) linear forwards}
+.nx-pause .nx-bar.on i::after{animation-play-state:paused}
+@keyframes nxFill{to{transform:scaleX(1)}}
+.nx-arrows{display:flex;gap:8px}
+.nx-arrows button{display:grid;place-items:center;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.34);background:rgba(8,12,40,.45);color:#fff;cursor:pointer;transition:background .2s}
+.nx-arrows button:hover{background:rgba(255,255,255,.22)}
+.nx-arrows svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.nx-hero :focus-visible,.nx-spot :focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- latest: layout, toolbar, chips ---------- */
+#av-latest.av-sec{overflow:clip}
+.nx-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:34px;align-items:start}
+.nx-main{min-width:0}
+.nx-tools{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:14px}
+.nx-search{position:relative;flex:1 1 260px;display:block}
+.nx-search svg{position:absolute;left:16px;top:50%;translate:0 -50%;width:18px;height:18px;fill:none;stroke:var(--av-m);stroke-width:2;stroke-linecap:round}
+.nx-search input{display:block;width:100%;height:46px;padding:0 18px 0 44px;border-radius:999px;border:1px solid var(--av-line);background:var(--av-card);color:var(--av-t);font:inherit;font-size:.95rem;outline:0}
+.nx-search input:focus,.nx-sort-s:focus{border-color:#0035fe;box-shadow:0 0 0 4px rgba(0,53,254,.14)}
+.nx-sort-s{height:46px;padding:0 40px 0 18px;border-radius:999px;border:1px solid var(--av-line);background:var(--av-card);color:var(--av-t);font:inherit;font-size:.92rem;font-weight:600;outline:0;-webkit-appearance:none;appearance:none;background-repeat:no-repeat;background-position:right 16px center;background-size:13px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238a90ab' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")}
+.nx-sort-s option{color:#1d2144}
+.nx-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.nx-chips button{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 8px 0 15px;border-radius:999px;border:1px solid var(--av-line);background:var(--av-card);color:var(--av-t);font:inherit;font-size:.88rem;font-weight:600;cursor:pointer;box-shadow:none;transition:border-color .2s,background .2s,color .2s}
+.nx-chips button:hover{border-color:#4e6bff;transform:none}
+.nx-chips button em{font-style:normal;min-width:24px;padding:2px 8px;border-radius:999px;background:rgba(0,53,254,.09);color:#0035fe;font-size:.74rem;font-weight:800;text-align:center;font-variant-numeric:tabular-nums}
+.nx-chips button.on{background:#0035fe;border-color:#0035fe;color:#fff;box-shadow:none}
+.nx-chips button.on em{background:rgba(255,255,255,.2);color:#fff}
+body.b.eh .nx-chips button em{background:rgba(143,163,255,.16);color:#8fa3ff}
+body.b.eh .nx-chips button.on{background:#0035fe;color:#fff}
+body.b.eh .nx-chips button.on em{background:rgba(255,255,255,.2);color:#fff}
+.nx-count{margin:0 0 16px;font-size:.84rem;font-weight:600;color:var(--av-m)}
+
+/* ---------- article cards ---------- */
+.nx-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.nx-card{display:flex;flex-direction:column;overflow:hidden;border-radius:16px;background:var(--av-card);border:1px solid var(--av-line);cursor:pointer;text-align:left;animation:nxIn .5s var(--pj-ease,ease) both;animation-delay:var(--d,0s);transition:transform .35s var(--pj-ease,ease),box-shadow .35s,border-color .25s}
+@keyframes nxIn{from{opacity:0;transform:translateY(14px)}}
+.nx-card:hover,.nx-card:focus-visible{transform:translateY(-5px);border-color:#4e6bff;box-shadow:0 28px 42px -30px rgba(0,53,254,.55);outline:0}
+.nx-card:focus-visible{outline:2px solid #0035fe;outline-offset:2px}
+.nx-img{position:relative;aspect-ratio:16/10;overflow:hidden}
+.nx-card:hover .nx-ph img{transform:scale(1.06)}
+.nx-img .nx-ph img{transition:transform .6s var(--pj-ease,ease)}
+.nx-img .nx-chip{position:absolute;z-index:2;left:14px;top:14px;background:rgba(8,12,40,.62)}
+.nx-cb{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.nx-meta{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;font-size:.78rem;font-weight:600;color:var(--av-m)}
+.nx-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
+.nx-card h3{margin:10px 0 8px;font-size:1.14rem;font-weight:800;line-height:1.3;color:var(--av-t);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nx-ct{margin:0 0 16px;font-size:.92rem;line-height:1.6;color:var(--av-m);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.nx-more{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:#0035fe}
+body.b.eh .nx-more{color:#8fa3ff}
+.nx-banner{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 28px;padding:28px 30px;border-radius:16px;background:#0b1240;color:#fff}
+.nx-banner::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 140% at 100% 0%,rgba(78,107,255,.42),transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 44px)}
+.nx-banner>*{position:relative}
+.nx-bt{flex:1 1 320px;max-width:460px}
+.nx-bt b{display:block;font-size:1.2rem;font-weight:800;line-height:1.25;color:#fff}
+.nx-bt span{display:block;margin-top:6px;font-size:.94rem;line-height:1.55;color:#dfe3f1}
+.nx-ba{display:flex;flex-wrap:wrap;gap:10px}
+.nx-more-wrap{display:flex;justify-content:center;margin-top:26px}
+.nx-loadmore{height:46px;padding:0 28px;border-radius:999px;border:1px solid #0035fe;background:transparent;color:#0035fe;font:inherit;font-weight:700;cursor:pointer;transition:background .2s,color .2s}
+.nx-loadmore:hover{background:#0035fe;color:#fff}
+.nx-loadmore[hidden]{display:none}
+body.b.eh .nx-loadmore{border-color:#8fa3ff;color:#8fa3ff}
+body.b.eh .nx-loadmore:hover{background:#4e6bff;border-color:#4e6bff;color:#fff}
+.nx-empty{padding:44px 20px;text-align:center;border:1px dashed var(--av-line);border-radius:16px;color:var(--av-m)}
+.nx-empty b{display:block;margin-bottom:6px;font-size:1.05rem;color:var(--av-t)}
+.nx-empty button{margin-top:14px;height:40px;padding:0 20px;border-radius:999px;border:1px solid #0035fe;background:transparent;color:#0035fe;font:inherit;font-weight:700;cursor:pointer}
+body.b.eh .nx-empty button{border-color:#8fa3ff;color:#8fa3ff}
+
+/* ---------- buttons shared by promo blocks ---------- */
+.nx-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:42px;padding:0 20px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:transparent;color:#fff!important;font:inherit;font-size:.9rem;font-weight:700;text-decoration:none;cursor:pointer;box-shadow:none;transition:background .2s,color .2s,border-color .2s}
+.nx-btn:hover{background:rgba(255,255,255,.16)}
+.nx-btn.nx-pri{background:#fff;border-color:#fff;color:#0035fe!important}
+.nx-btn.nx-pri:hover{background:#e8edff}
+.nx-btn.nx-royal{background:#0035fe;border-color:#0035fe;color:#fff!important}
+.nx-btn.nx-royal:hover{background:#0029c9}
+
+/* ---------- promotional side ---------- */
+.nx-side{display:flex;flex-direction:column;gap:18px;align-self:stretch;min-width:0}
+.nx-spot{position:relative;height:420px;overflow:hidden;border-radius:16px;background:#0b1240;color:#fff}
+.nx-sl{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility .6s}
+.nx-sl.on{opacity:1;visibility:visible}
+.nx-sl .nx-ph img{transition:transform 7s ease-out}
+.nx-sl.on .nx-ph img{transform:scale(1.05)}
+.nx-pat{position:absolute;inset:0;background:radial-gradient(70% 70% at 100% 0%,rgba(78,107,255,.5),transparent 62%),repeating-linear-gradient(135deg,rgba(255,255,255,.045) 0 1px,transparent 1px 22px),#0b1240}
+.nx-big{position:absolute;right:26px;top:26px;width:132px;height:132px;display:grid;place-items:center;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06)}
+.nx-big::before{content:"";position:absolute;inset:-22px;border-radius:50%;border:1px solid rgba(255,255,255,.12)}
+.nx-big::after{content:"";position:absolute;inset:-46px;border-radius:50%;border:1px solid rgba(255,255,255,.07)}
+.nx-big svg{width:54px;height:54px;fill:none;stroke:#fff;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.nx-sc{position:absolute;left:0;right:0;bottom:0;padding:24px 24px 58px}
+.nx-k{display:inline-block;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.28);font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase}
+.nx-sc h3{margin:12px 0 8px;font-size:1.4rem;font-weight:800;line-height:1.2;color:#fff}
+.nx-tx{margin:0 0 16px;font-size:.92rem;line-height:1.55;color:rgba(255,255,255,.88);display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.nx-sctl{position:absolute;z-index:4;left:24px;right:20px;bottom:16px;display:flex;align-items:center;justify-content:space-between}
+.nx-dots{display:flex;gap:7px}
+.nx-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.4);cursor:pointer;transition:width .3s,background .3s}
+.nx-dots button.on{width:24px;border-radius:8px;background:#fff}
+.nx-box{padding:20px;border-radius:16px;background:var(--av-card);border:1px solid var(--av-line)}
+.nx-bh{margin:0 0 14px;font-size:.72rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#0035fe}
+body.b.eh .nx-bh{color:#8fa3ff}
+.nx-sol{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.nx-sol a{display:flex;align-items:center;gap:12px;padding:9px 8px;margin:0 -8px;border-radius:12px;color:inherit;text-decoration:none;transition:background .2s}
+.nx-sol a:hover{background:rgba(0,53,254,.06)}
+body.b.eh .nx-sol a:hover{background:rgba(143,163,255,.1)}
+.nx-si{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:#0035fe}
+.nx-si svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.nx-sol b{display:block;font-size:.95rem;font-weight:700;color:var(--av-t)}
+.nx-sol small{display:block;margin-top:1px;font-size:.8rem;color:var(--av-m)}
+.nx-sol .nx-ar{flex:none;margin-left:auto;width:16px;height:16px;fill:none;stroke:var(--av-m);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.6;transition:transform .2s,opacity .2s}
+.nx-sol a:hover .nx-ar{transform:translateX(3px);opacity:1}
+.nx-bc{display:flex;flex-wrap:wrap;gap:8px}
+.nx-bc span{padding:6px 11px;border-radius:8px;border:1px solid var(--av-line);font-size:.8rem;font-weight:700;color:var(--av-t)}
+.nx-bl{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:.86rem;font-weight:700;color:#0035fe;text-decoration:none}
+.nx-bl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.nx-bl:hover svg{transform:translateX(3px)}
+body.b.eh .nx-bl{color:#8fa3ff}
+.nx-cta{background:#0035fe;border-color:#0035fe;color:#fff}
+.nx-cta b{display:block;font-size:1.2rem;font-weight:800;line-height:1.25;color:#fff}
+.nx-cta .nx-tx{margin:8px 0 16px;-webkit-line-clamp:unset;display:block}
+.nx-cta .nx-btn{width:100%}
+.nx-lines{display:grid;gap:8px;margin-top:16px;padding-top:16px;border-top:1px solid rgba(255,255,255,.28)}
+.nx-lines a{display:flex;align-items:center;gap:10px;font-size:.9rem;font-weight:600;color:#fff;text-decoration:none}
+.nx-lines svg{flex:none;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.nx-lines a:hover{text-decoration:underline}
+.nx-stick{position:sticky;top:96px}
+
+/* ---------- article viewer extras ---------- */
+body main .nw-body h2+p:not(.lk){color:var(--av-m)!important}
+body.b.eh main .nw-body h2+p:not(.lk){color:var(--av-m)!important}
+.nx-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.nx-tags span{padding:4px 10px;border-radius:6px;background:rgba(0,53,254,.08);color:#0035fe;font-size:.78rem;font-weight:700}
+body.b.eh .nx-tags span{background:rgba(143,163,255,.14);color:#8fa3ff}
+.nx-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 18px;padding-top:16px;border-top:1px solid var(--av-line)}
+.nx-share small{margin-right:4px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--av-m)}
+.nx-share button,.nx-share a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .2s}
+.nx-share button:hover,.nx-share a:hover{border-color:#0035fe}
+.nx-share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
+.nx-pn button{display:block;min-width:0;padding:12px 14px;border:1px solid var(--av-line);border-radius:12px;background:transparent;color:var(--av-t);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.nx-pn button:hover{border-color:#0035fe}
+.nx-pn small{display:block;font-size:.68rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#0035fe}
+body.b.eh .nx-pn small{color:#8fa3ff}
+.nx-pn b{display:-webkit-box;margin-top:4px;font-size:.86rem;font-weight:700;line-height:1.35;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx-pn .nx-nx{text-align:right}
+.nx-rel{margin:0 0 18px}
+.nx-rel .nx-bh{margin-bottom:10px}
+.nx-rel button{display:flex;align-items:center;gap:12px;width:100%;padding:8px;margin-bottom:6px;border:1px solid var(--av-line);border-radius:12px;background:transparent;color:var(--av-t);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
+.nx-rel button:hover{border-color:#0035fe}
+.nx-rt{position:relative;flex:none;width:64px;height:48px;border-radius:8px;overflow:hidden}
+.nx-rel b{display:-webkit-box;font-size:.86rem;font-weight:700;line-height:1.35;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.nx-rel small{display:block;margin-top:2px;font-size:.74rem;color:var(--av-m)}
+
+/* ---------- responsive ---------- */
+@media(max-width:1100px){
+ .nx-layout{grid-template-columns:1fr}
+ .nx-side{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;align-items:start}
+ .nx-spot{grid-column:1/-1;height:380px}
+ .nx-cta{grid-column:1/-1}
+ .nx-stick{position:static}
+}
+@media(max-width:760px){
+ .nx-grid{grid-template-columns:1fr}
+ .nx-side{grid-template-columns:1fr}
+ #nwFeat.nx-hero{aspect-ratio:4/5}
+ .nx-st{padding:22px 20px 70px}
+ .nx-ctl{left:20px;right:16px}
+ .nx-banner{padding:24px 22px}
+ .nx-pn{grid-template-columns:1fr}
+ .nx-stats{gap:14px 28px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nx-card,.nx-slide,.nx-sl{animation:none;transition:none}
+ .nx-bar.on i::after{animation:none;transform:scaleX(1)}
+ .nx-ph img,.nx-slide.on .nx-ph img,.nx-sl.on .nx-ph img{transition:none;transform:none}
+}
+</style>
 </head>
 <body x-data="{ page: 'news', 'darkMode': false, 'stickyMenu': false, 'navigationOpen': false, 'scrollTop': false }"
   x-init="darkMode = JSON.parse(localStorage.getItem('darkMode')); $watch('darkMode', value => localStorage.setItem('darkMode', JSON.stringify(value)))"
@@ -1235,14 +1440,30 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
  <div class="rv"><div class="av-crumb"><a href="index.html">Home</a> / News &amp; Blog</div><span class="av-kick"><i></i>Latest News &amp; Blog</span>
   <h1>Ideas, tips and updates <span class="av-grad">from Systech.</span></h1>
   <p>Practical guides on lighting, dimming and controls, audiovisual and solar power, plus news from our team. Fresh reading for designers, owners and builders.</p>
-  <div class="av-cta"><a class="av-btn" href="#av-latest">Browse Articles</a><a class="av-btn ghost" href="CONTACT.html">Contact Us</a></div></div>
+  <div class="av-cta"><a class="av-btn" href="#av-latest">Browse Articles</a><a class="av-btn ghost" href="CONTACT.html">Contact Us</a></div>
+  <div class="nx-stats" id="nxStats"></div></div>
  <div class="rv" style="--i:2" id="nwFeat"></div>
 </div></section>
 
 <section id="av-latest" class="av-sec pj-soft-bg"><div class="av-wrap">
  <div class="av-head rv"><h2>Latest articles</h2><p>Filter by topic or search for what you need.</p></div>
- <input class="nw-search rv" id="nwQ" type="search" placeholder="Search articles" aria-label="Search articles">
- <div class="av-filter rv" id="nwF"></div><div class="av-grid" id="nwG"></div><p class="nw-empty" id="nwE" hidden>No articles match your search.</p>
+ <div class="nx-layout">
+  <div class="nx-main">
+   <div class="nx-tools rv"><label class="nx-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nwQ" type="search" placeholder="Search articles" aria-label="Search articles"></label>
+    <select id="nxSort" class="nx-sort-s" aria-label="Sort articles"><option value="new">Newest first</option><option value="old">Oldest first</option></select></div>
+   <div class="nx-chips rv" id="nwF" role="group" aria-label="Filter by topic"></div>
+   <div class="nx-count" id="nxCount" aria-live="polite"></div>
+   <div class="nx-grid" id="nwG"></div>
+   <div class="nx-empty" id="nwE" hidden><b>No articles match your search.</b>Try another word or topic.<br><button type="button">Clear filters</button></div>
+   <div class="nx-more-wrap"><button type="button" class="nx-loadmore" id="nxMore" hidden>Show more stories</button></div>
+  </div>
+  <aside class="nx-side" aria-label="Promotions">
+   <div class="nx-spot" id="nxSpot"></div>
+   <div class="nx-box" id="nxSol"></div>
+   <div class="nx-box" id="nxBrands"></div>
+   <div class="nx-box nx-cta nx-stick" id="nxCta"></div>
+  </aside>
+ </div>
 </div></section>
 <section id="av-contact" class="av-sec pj-soft-bg"><div class="av-wrap"><div class="av-head rv"><h2>Have a project in mind?</h2><p>Talk to our team and we will recommend the right solution.</p></div>
  <form class="ct-form rv" id="contactForm" novalidate><div class="ct-fields">
@@ -1360,9 +1581,9 @@ var NEWS_POSTS = [
     readTime: 1,
     image: `GK.jpg`,
     body: [
-      `Systech welcomed the Chinese New Year with a meaningful team gathering focused on both celebration and continuous improvement. Beyond marking the start of a new year, the occasion provided an opportunity to strengthen our internal systems,`,
-      `Warm tones suit hotels, restaurants and living spaces where people relax. Neutral and cooler tones suit work areas, kitchens and retail, where clarity matters. Mixing temperatures in one room can look uneven, so choose one family of tones per spacealign performance measures, and reinforce our shared commitment to excellence. At Systech, growth is intentional. We believe continuous improvement is not seasonal—it is part of how we work, plan, and perform every day.`,
-      `Tunable-white fixtures let a single space shift from warm to cool through the day, and a dimming or control system makes that change effortlAs we move forward into 2026, we remain focused on discipline, clarity, alignment, and execution, building stronger systems and creating meaningful progress together.ess.`
+      `Systech welcomed the Chinese New Year with a meaningful team gathering focused on both celebration and continuous improvement. Beyond marking the start of a new year, the occasion provided an opportunity to strengthen our internal systems, align performance measures, and reinforce our shared commitment to excellence.`,
+      `At Systech, growth is intentional. We believe continuous improvement is not seasonal—it is part of how we work, plan, and perform every day.`,
+      `As we move forward into 2026, we remain focused on discipline, clarity, alignment, and execution, building stronger systems and creating meaningful progress together.`
     ]
   },
 
@@ -1511,195 +1732,343 @@ Grateful for the experience and excited to bring these insights home as we conti
    ====================================================================== */
 </script>
 <script>
+/* ======================================================================
+   EDIT YOUR PROMOTIONS HERE  (News page, right-hand side)
+   ======================================================================
+   SPOTLIGHT   The rotating promo card. Copy one { ... }, block to add a slide, delete a block to remove it.
+     kicker   Small label on top, e.g. `Featured project`
+     title    Headline        text   One or two short sentences
+     button   Button text     image  Optional photo (same folder as this page). No photo = blue panel with an icon.
+     icon     Icon for a slide without a photo: company, people, lighting, dimming, audiovisual or solar
+     Choose ONE of these for what the button does:
+       open:  `article-id`    opens that news article (use the id from the NEWS block above)
+       modal: `expert`        opens the Talk to Expert form  (expert, services or support)
+       href:  `Career.html`   goes to any page
+   SOLUTIONS   The four quick links.  icon = lighting, dimming, audiovisual or solar
+   BRANDS      The brand names shown as small tags.
+   CALL / EMAIL  The direct lines shown in the blue box.
+   ====================================================================== */
+var NEWS_PROMOS = {
+  spotlight: [
+    { kicker: `Work with Systech`, title: `Plan your next project with one team`, text: `Audiovisual, lighting, dimming and solar power, planned, installed and supported by Systech.`, button: `Talk to an expert`, modal: `expert`, icon: `company` },
+    { kicker: `Featured project`, title: `Cultural Center of the Philippines`, text: `Audiovisual, sound, stage lighting, architectural lighting and control systems for the rehabilitation of the CCP.`, button: `Read the story`, open: `ccp-lightings`, image: `CCP.jpg` },
+    { kicker: `Featured project`, title: `Cebu Integrated Performing Arts Theatre`, text: `A 1,800-seat theatre at NU Star Resort & Casino with a JBL professional loudspeaker system.`, button: `Read the story`, open: `CEBU-lightings`, image: `NUSTAR.jpg` },
+    { kicker: `Careers`, title: `Join the Systech team`, text: `See our open positions and apply online.`, button: `View careers`, href: `Career.html`, icon: `people` }
+  ],
+  solutions: [
+    { name: `Audiovisual`, note: `Sound, display and conferencing`, href: `Audiovisual.html`, icon: `audiovisual` },
+    { name: `Lightings`, note: `Architectural and stage lighting`, href: `Lightings.html`, icon: `lighting` },
+    { name: `Dimming Systems and GRMS`, note: `Dimming and guestroom management`, href: `Dimmings.html`, icon: `dimming` },
+    { name: `Solar Power System`, note: `Solar power for buildings`, href: `Solar.html`, icon: `solar` }
+  ],
+  brandsTitle: `Brands in our recent projects`,
+  brands: [`JBL`, `Crown`, `Clear-Com`, `ChamSys`, `Chauvet`, `Martin Professional`, `Robe`, `ELR`, `Crestron`, `HARMAN`],
+  brandsLink: { text: `See all brand partners`, href: `Partners.html` },
+  call: { text: `+632-8374-9938`, href: `tel:+63283749938` },
+  email: { text: `sales@systechlc.com`, href: `mailto:sales@systechlc.com` }
+};
+</script>
+<script>
 (function () {
   var $ = function (id) { return document.getElementById(id); };
+  var RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   function esc(s) {
-    return String(s == null ? '' : s)
-      .replace(/&/g, '&amp;')
-      .replace(/</g, '&lt;')
-      .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
-  function svg(inner) {
-    return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>';
-  }
+  function svg(inner) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + inner + '</svg>'; }
 
-  /* icon shown on an article that has no photo (one per topic key) */
   var ICONS = {
     lighting:    svg('<path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/>'),
     dimming:     svg('<path d="M4 7h9M17 7h3M4 17h3M11 17h9M15 5v4M9 15v4"/>'),
     audiovisual: svg('<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 21h8M12 16v5"/>'),
     solar:       svg('<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9 7 7M17 17l2.1 2.1M4.9 19.1 7 17M17 7l2.1-2.1"/>'),
-    company:     svg('<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>')
+    company:     svg('<path d="M3 21h18M5 21V8l7-5 7 5v13M9 21v-6h6v6"/>'),
+    people:      svg('<circle cx="9" cy="8" r="3"/><path d="M3 20v-1a5 5 0 0 1 10 0v1M16 11a3 3 0 1 0 0-6M17 14a5 5 0 0 1 4 5v1"/>')
   };
   var FALLBACK_ICON = ICONS.company;
+  var UI = {
+    arrow:  svg('<path d="M5 12h14M13 6l6 6-6 6"/>'),
+    prev:   svg('<path d="M15 6l-6 6 6 6"/>'),
+    next:   svg('<path d="M9 6l6 6-6 6"/>'),
+    search: svg('<circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/>'),
+    copy:   svg('<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>'),
+    phone:  svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
+    mail:   svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')
+  };
 
-  /* ---- read the NEWS block above ---- */
+  /* photo loader: if the file name differs only by upper/lower case (GitHub is case-sensitive), try the other spellings */
+  window.nxImg = function (img) {
+    var o = img.getAttribute('data-o') || img.getAttribute('src');
+    img.setAttribute('data-o', o);
+    var m = /^(.*\/)?([^\/]+)\.([^.\/]+)$/.exec(o);
+    if (!m) { img.remove(); return; }
+    var d = m[1] || '', b = m[2], e = m[3], list = [], seen = {};
+    [d + b.toLowerCase() + '.' + e, d + b.toLowerCase() + '.' + e.toLowerCase(), d + b + '.' + e.toLowerCase(), d + b.toUpperCase() + '.' + e,
+     d + b + '.jpg', d + b.toLowerCase() + '.jpg', d + b + '.jpeg', d + b.toLowerCase() + '.jpeg', d + b + '.png', d + b.toLowerCase() + '.png'
+    ].forEach(function (c) { if (c !== o && !seen[c]) { seen[c] = 1; list.push(c); } });
+    var n = +(img.getAttribute('data-n') || 0);
+    if (n >= list.length) { img.remove(); return; }
+    img.setAttribute('data-n', n + 1);
+    img.src = list[n];
+  };
+  function imgTag(src) {
+    return src ? '<img src="' + esc(src) + '" alt="" loading="lazy" onerror="nxImg(this)">' : '';
+  }
+
+  /* ---- read the NEWS block ---- */
   var firstTopic = Object.keys(NEWS_CATEGORIES)[0];
   var posts = NEWS_POSTS
     .filter(function (p) { return !p.hidden; })
     .map(function (p) {
-      return {
-        id: p.id,
-        topic: NEWS_CATEGORIES[p.category] ? p.category : firstTopic,
-        date: p.date,
-        title: p.title,
-        excerpt: p.excerpt || '',
-        readTime: p.readTime || '',
-        body: p.body || [],
-        image: p.image || ''
-      };
+      return { id: p.id, topic: NEWS_CATEGORIES[p.category] ? p.category : firstTopic, date: p.date, title: p.title,
+               excerpt: p.excerpt || '', readTime: p.readTime || '', body: p.body || [], image: p.image || '' };
     })
     .sort(function (a, b) { return a.date < b.date ? 1 : (a.date > b.date ? -1 : 0); });
+  function byId(id) { for (var i = 0; i < posts.length; i++) if (posts[i].id === id) return posts[i]; return null; }
+  function indexOf(id) { for (var i = 0; i < posts.length; i++) if (posts[i].id === id) return i; return -1; }
 
-  function formatDate(s) {
-    return new Date(s + 'T00:00:00').toLocaleDateString('en-US',
-      { month: 'short', day: 'numeric', year: 'numeric' });
+  function fmt(s) { return new Date(s + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+  function cleanEx(t) { return String(t || '').replace(/[,;:]?(\s*\.){2,}\s*$/, '…').replace(/[,;:]\s*$/, '…'); }
+  function cat(p) { return NEWS_CATEGORIES[p.topic]; }
+  function chip(p) { return '<span class="nx-chip" style="--c:' + esc(cat(p).colors.split(',')[0]) + '"><i></i>' + esc(cat(p).name) + '</span>'; }
+  function ph(p) {
+    return '<div class="nx-ph" style="--g:linear-gradient(135deg,' + esc(cat(p).colors) + ')">' + (ICONS[p.topic] || FALLBACK_ICON) + imgTag(p.image) + '</div>';
+  }
+  function rt(p) { return p.readTime ? '<i></i><span>' + esc(p.readTime) + ' min read</span>' : ''; }
+
+  /* ---- hero numbers ---- */
+  (function () {
+    var topics = {}; posts.forEach(function (p) { topics[p.topic] = 1; });
+    var last = posts[0] ? new Date(posts[0].date + 'T00:00:00').toLocaleDateString('en-US', { month: 'short', year: 'numeric' }) : '-';
+    function st(n, l) { return '<div class="nx-stat"><b>' + esc(n) + '</b><span>' + esc(l) + '</span></div>'; }
+    $('nxStats').innerHTML = st(posts.length, 'Stories') + st(Object.keys(topics).length, 'Topics') + st(last, 'Last update');
+  })();
+
+  /* ---- generic carousel (hero + spotlight) ---- */
+  function carousel(root, slides, ms, marks, prev, next) {
+    var i = 0, t = 0, t0 = 0, left = ms, paused = false;
+    root.style.setProperty('--ms', ms + 'ms');
+    function focusables(s, on) {
+      [].forEach.call(s.querySelectorAll('a,button'), function (el) { el.tabIndex = on ? 0 : -1; });
+    }
+    function arm(ms2) { clearTimeout(t); if (RM || slides.length < 2) return; t0 = Date.now(); left = ms2; t = setTimeout(function () { go(i + 1); }, ms2); }
+    function go(n) {
+      i = (n + slides.length) % slides.length;
+      slides.forEach(function (s, k) { s.classList.toggle('on', k === i); s.setAttribute('aria-hidden', k === i ? 'false' : 'true'); focusables(s, k === i); });
+      marks.forEach(function (b, k) { b.classList.toggle('on', k === i); b.classList.toggle('done', k < i); b.setAttribute('aria-current', k === i ? 'true' : 'false'); });
+      if (paused) { clearTimeout(t); left = ms; } else arm(ms);
+    }
+    function pause() { if (paused) return; paused = true; root.classList.add('nx-pause'); clearTimeout(t); left = Math.max(600, left - (Date.now() - t0)); }
+    function resume() { if (!paused) return; paused = false; root.classList.remove('nx-pause'); arm(left); }
+    root.addEventListener('pointerenter', pause);
+    root.addEventListener('pointerleave', resume);
+    root.addEventListener('focusin', pause);
+    root.addEventListener('focusout', function (e) { if (!root.contains(e.relatedTarget)) resume(); });
+    marks.forEach(function (b, k) { b.addEventListener('click', function () { go(k); }); });
+    if (prev) prev.addEventListener('click', function () { go(i - 1); });
+    if (next) next.addEventListener('click', function () { go(i + 1); });
+    go(0);
   }
 
-  /* picture area of a card: gradient + icon, with the photo on top when it exists */
-  function art(p) {
-    var colors = NEWS_CATEGORIES[p.topic].colors;
-    var photo = p.image
-      ? '<img src="' + esc(p.image) + '" alt="" loading="lazy" onerror="this.remove()">'
-      : '';
-    return '<div class="nw-art" style="--g:linear-gradient(135deg,' + esc(colors) + ')">' +
-             (ICONS[p.topic] || FALLBACK_ICON) + photo +
-           '</div>';
-  }
+  /* ---- hero: featured stories ---- */
+  (function () {
+    var top = posts.slice(0, 3), box = $('nwFeat');
+    if (!top.length) return;
+    box.classList.add('nx-hero');
+    box.setAttribute('role', 'region'); box.setAttribute('aria-roledescription', 'carousel'); box.setAttribute('aria-label', 'Featured stories');
+    box.innerHTML = '<span class="nx-fl">Featured</span>' + top.map(function (p, i) {
+      return '<article class="nx-slide' + (i ? '' : ' on') + '" data-open="' + esc(p.id) + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + top.length + '">' +
+        ph(p) + '<div class="nx-shade"></div><div class="nx-st">' + chip(p) +
+        '<div class="nx-sm"><span>' + fmt(p.date) + '</span>' + rt(p) + '</div>' +
+        '<h3>' + esc(p.title) + '</h3><div class="nx-ex">' + esc(cleanEx(p.excerpt)) + '</div>' +
+        '<button type="button" class="nx-go" data-open="' + esc(p.id) + '">Read story ' + UI.arrow + '</button></div></article>';
+    }).join('') +
+      '<div class="nx-ctl"><div class="nx-bars">' + top.map(function (p, i) { return '<button type="button" class="nx-bar" aria-label="Show story ' + (i + 1) + '"><i></i></button>'; }).join('') + '</div>' +
+      '<div class="nx-arrows"><button type="button" class="nx-pv" aria-label="Previous story">' + UI.prev + '</button><button type="button" class="nx-nx" aria-label="Next story">' + UI.next + '</button></div></div>';
+    carousel(box, [].slice.call(box.querySelectorAll('.nx-slide')), 6500, [].slice.call(box.querySelectorAll('.nx-bar')), box.querySelector('.nx-pv'), box.querySelector('.nx-nx'));
+  })();
 
-  /* topic - date - read time */
-  function meta(p) {
-    var minutes = p.readTime ? '<span>' + esc(p.readTime) + ' min read</span>' : '';
-    return '<div class="nw-meta">' +
-             '<b>' + esc(NEWS_CATEGORIES[p.topic].name) + '</b>' +
-             '<span>' + formatDate(p.date) + '</span>' +
-             minutes +
-           '</div>';
+  /* ---- promotional side ---- */
+  var P = window.NEWS_PROMOS || {};
+  function actBtn(s, cls) {
+    var l = esc(s.button || 'Learn more');
+    if (s.open) return '<button type="button" class="' + cls + '" data-open="' + esc(s.open) + '">' + l + UI.arrow + '</button>';
+    if (s.modal) return '<a class="' + cls + '" href="CONTACT.html" data-contact-modal data-contact-topic="' + esc(s.modal) + '">' + l + UI.arrow + '</a>';
+    return '<a class="' + cls + '" href="' + esc(s.href || 'CONTACT.html') + '">' + l + UI.arrow + '</a>';
   }
+  (function () {
+    var spot = $('nxSpot'), slides = (P.spotlight || []).filter(function (s) { return !s.open || byId(s.open); });
+    if (!slides.length) { spot.hidden = true; }
+    else {
+      spot.setAttribute('role', 'region'); spot.setAttribute('aria-roledescription', 'carousel'); spot.setAttribute('aria-label', 'Promotions');
+      spot.innerHTML = slides.map(function (s, i) {
+        var bg = s.image
+          ? '<div class="nx-ph" style="--g:linear-gradient(135deg,#0b1240,#0035fe)">' + imgTag(s.image) + '</div><div class="nx-shade"></div>'
+          : '<div class="nx-pat"></div><div class="nx-big">' + (ICONS[s.icon] || FALLBACK_ICON) + '</div>';
+        return '<div class="nx-sl' + (i ? '' : ' on') + '" role="group" aria-roledescription="slide" aria-label="' + (i + 1) + ' of ' + slides.length + '">' + bg +
+          '<div class="nx-sc"><span class="nx-k">' + esc(s.kicker || '') + '</span><h3>' + esc(s.title) + '</h3><div class="nx-tx">' + esc(s.text || '') + '</div>' + actBtn(s, 'nx-btn nx-pri') + '</div></div>';
+      }).join('') +
+        '<div class="nx-sctl"><div class="nx-dots">' + slides.map(function (s, i) { return '<button type="button" aria-label="Show promotion ' + (i + 1) + '"></button>'; }).join('') + '</div>' +
+        '<div class="nx-arrows"><button type="button" class="nx-pv" aria-label="Previous promotion">' + UI.prev + '</button><button type="button" class="nx-nx" aria-label="Next promotion">' + UI.next + '</button></div></div>';
+      carousel(spot, [].slice.call(spot.querySelectorAll('.nx-sl')), 7000, [].slice.call(spot.querySelectorAll('.nx-dots button')), spot.querySelector('.nx-pv'), spot.querySelector('.nx-nx'));
+    }
 
-  function cardHTML(p) {
-    return art(p) + meta(p) +
-      '<h3>' + esc(p.title) + '</h3>' +
-      '<p>' + esc(p.excerpt) + '</p>' +
-      '<span class="nw-more">Read article &rarr;</span>';
+    var sol = $('nxSol');
+    if ((P.solutions || []).length) {
+      sol.innerHTML = '<h4 class="nx-bh">Our solutions</h4><ul class="nx-sol">' + P.solutions.map(function (s) {
+        return '<li><a href="' + esc(s.href) + '"><span class="nx-si">' + (ICONS[s.icon] || FALLBACK_ICON) + '</span><span><b>' + esc(s.name) + '</b><small>' + esc(s.note || '') + '</small></span>' +
+          svg('<path d="M9 6l6 6-6 6"/>').replace('<svg ', '<svg class="nx-ar" ') + '</a></li>';
+      }).join('') + '</ul>';
+    } else sol.hidden = true;
+
+    var br = $('nxBrands');
+    if ((P.brands || []).length) {
+      br.innerHTML = '<h4 class="nx-bh">' + esc(P.brandsTitle || 'Brands') + '</h4><div class="nx-bc">' + P.brands.map(function (b) { return '<span>' + esc(b) + '</span>'; }).join('') + '</div>' +
+        (P.brandsLink ? '<a class="nx-bl" href="' + esc(P.brandsLink.href) + '">' + esc(P.brandsLink.text) + UI.arrow + '</a>' : '');
+    } else br.hidden = true;
+
+    var cta = $('nxCta'), lines = '';
+    if (P.call) lines += '<a href="' + esc(P.call.href) + '">' + UI.phone + esc(P.call.text) + '</a>';
+    if (P.email) lines += '<a href="' + esc(P.email.href) + '">' + UI.mail + esc(P.email.text) + '</a>';
+    cta.innerHTML = '<b>Have a project in mind?</b><div class="nx-tx">Talk to our team and we will recommend the right solution.</div>' +
+      '<a class="nx-btn nx-pri" href="CONTACT.html" data-contact-modal data-contact-topic="expert">Talk to an expert' + UI.arrow + '</a>' + (lines ? '<div class="nx-lines">' + lines + '</div>' : '');
+  })();
+
+  /* ---- article list: topic filter, search, sort, show more ---- */
+  var PAGE = 6, S = { topic: 'all', q: '', sort: 'new', limit: PAGE };
+  function card(p, i) {
+    return '<article class="nx-card" tabindex="0" role="button" data-open="' + esc(p.id) + '" style="--d:' + ((i % 4) * 0.05).toFixed(2) + 's">' +
+      '<div class="nx-img">' + ph(p) + chip(p) + '</div>' +
+      '<div class="nx-cb"><div class="nx-meta"><span>' + fmt(p.date) + '</span>' + rt(p) + '</div>' +
+      '<h3>' + esc(p.title) + '</h3><div class="nx-ct">' + esc(cleanEx(p.excerpt)) + '</div>' +
+      '<span class="nx-more">Read story ' + UI.arrow + '</span></div></article>';
   }
+  function banner() {
+    return '<aside class="nx-banner"><div class="nx-bt"><b>Planning an audiovisual, lighting, dimming or solar project?</b><span>Talk to our team and we will recommend the right solution.</span></div>' +
+      '<div class="nx-ba"><a class="nx-btn nx-pri" href="CONTACT.html" data-contact-modal data-contact-topic="services">Start an inquiry' + UI.arrow + '</a><a class="nx-btn" href="completedprojects.html">See our projects</a></div></aside>';
+  }
+  function list() {
+    var q = S.q;
+    var a = posts.filter(function (p) {
+      if (S.topic !== 'all' && p.topic !== S.topic) return false;
+      return !q || (p.title + ' ' + p.excerpt + ' ' + cat(p).name + ' ' + p.body.join(' ')).toLowerCase().indexOf(q) >= 0;
+    });
+    return S.sort === 'old' ? a.slice().reverse() : a;
+  }
+  function drawGrid() {
+    var a = list(), show = a.slice(0, S.limit), html = '';
+    show.forEach(function (p, i) { if (i === 4 && show.length > 4) html += banner(); html += card(p, i); });
+    $('nwG').innerHTML = html;
+    $('nwE').hidden = a.length > 0;
+    $('nxCount').textContent = a.length ? 'Showing ' + show.length + ' of ' + a.length + (a.length === 1 ? ' story' : ' stories') + (S.q ? ' for “' + S.q + '”' : '') : '';
+    var more = $('nxMore'); more.hidden = a.length <= S.limit;
+    if (!more.hidden) more.textContent = 'Show more stories (' + (a.length - S.limit) + ' more)';
+  }
+  (function () {
+    var counts = {}; posts.forEach(function (p) { counts[p.topic] = (counts[p.topic] || 0) + 1; });
+    var items = [['all', 'All', posts.length]].concat(Object.keys(NEWS_CATEGORIES).filter(function (k) { return counts[k]; }).map(function (k) { return [k, NEWS_CATEGORIES[k].name, counts[k]]; }));
+    $('nwF').innerHTML = items.map(function (f, i) {
+      return '<button type="button" data-t="' + esc(f[0]) + '" aria-pressed="' + (i === 0 ? 'true' : 'false') + '" class="' + (i === 0 ? 'on' : '') + '">' + esc(f[1]) + '<em>' + f[2] + '</em></button>';
+    }).join('');
+  })();
+  function setTopic(t) {
+    S.topic = t; S.limit = PAGE;
+    [].forEach.call($('nwF').children, function (b) { var on = b.getAttribute('data-t') === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    drawGrid();
+  }
+  $('nwF').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setTopic(b.getAttribute('data-t')); });
+  $('nwQ').addEventListener('input', function () { S.q = this.value.trim().toLowerCase(); S.limit = PAGE; drawGrid(); });
+  $('nxSort').addEventListener('change', function () { S.sort = this.value; S.limit = PAGE; drawGrid(); });
+  $('nxMore').addEventListener('click', function () { S.limit += PAGE; drawGrid(); });
+  $('nwE').addEventListener('click', function (e) {
+    if (!e.target.closest('button')) return;
+    $('nwQ').value = ''; S.q = ''; $('nxSort').value = 'new'; S.sort = 'new'; setTopic('all');
+  });
+  drawGrid();
 
-  /* ---- full article pop-up ---- */
+  /* ---- full article viewer ---- */
   var dialog = $('nwD');
+  function art(p) {
+    var colors = cat(p).colors;
+    return '<div class="nw-art" style="--g:linear-gradient(135deg,' + esc(colors) + ')">' + (ICONS[p.topic] || FALLBACK_ICON) + imgTag(p.image) + '</div>';
+  }
+  function meta(p) {
+    return '<div class="nw-meta"><b>' + esc(cat(p).name) + '</b><span>' + fmt(p.date) + '</span>' + (p.readTime ? '<span>' + esc(p.readTime) + ' min read</span>' : '') + '</div>';
+  }
   function openArticle(id) {
-    var p = posts.filter(function (x) { return x.id === id; })[0];
-    if (!p) return;
+    var i = indexOf(id); if (i < 0) return;
+    var p = posts[i], tags = [], html = '';
+    p.body.join('\n\n').split(/\n\s*\n/).forEach(function (t) {
+      t = t.trim(); if (!t) return;
+      if (/^(#\w+\s*)+$/.test(t)) { t.split(/\s+/).forEach(function (x) { tags.push(x); }); }
+      else html += '<p>' + esc(t) + '</p>';
+    });
+    var url = location.href.split('#')[0] + '#' + p.id, enc = encodeURIComponent(url);
+    var newer = posts[i - 1], older = posts[i + 1];
+    var rel = posts.filter(function (x) { return x.id !== p.id && x.topic === p.topic; });
+    posts.forEach(function (x) { if (rel.length < 2 && x.id !== p.id && rel.indexOf(x) < 0) rel.push(x); });
+    rel = rel.slice(0, 2);
     var bg = p.image ? ' style="--bg:url(&quot;' + esc(p.image) + '&quot;)"' : '';
-    $('nwDB').innerHTML = '<div class="nw-split"><div class="nw-pic"' + bg + '>' + art(p) + '</div>' +
-      '<div class="nw-body">' + meta(p) +
-        '<h2>' + esc(p.title) + '</h2>' +
-        p.body.join('\n\n').split(/\n\s*\n/).map(function (t) { return '<p>' + esc(t.trim()) + '</p>'; }).join('') +
-        '<a class="av-btn" href="CONTACT.html">Talk to our team</a>' +
-      '</div></div>';
-    if (dialog.showModal && !dialog.open) dialog.showModal();
-    else dialog.setAttribute('open', '');
+    $('nwDB').innerHTML = '<div class="nw-split"><div class="nw-pic"' + bg + '>' + art(p) + '</div><div class="nw-body">' + meta(p) +
+      '<h2>' + esc(p.title) + '</h2>' + html +
+      (tags.length ? '<div class="nx-tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
+      '<div class="nx-share"><small>Share</small><button type="button" data-copylink="' + esc(url) + '">' + UI.copy + '<span>Copy link</span></button>' +
+        '<a href="https://www.facebook.com/sharer/sharer.php?u=' + enc + '" target="_blank" rel="noopener">Facebook</a>' +
+        '<a href="https://www.linkedin.com/sharing/share-offering?url=' + enc + '" target="_blank" rel="noopener">LinkedIn</a></div>' +
+      '<div class="nx-pn">' +
+        (newer ? '<button type="button" data-open="' + esc(newer.id) + '"><small>Newer story</small><b>' + esc(newer.title) + '</b></button>' : '<span></span>') +
+        (older ? '<button type="button" class="nx-nx" data-open="' + esc(older.id) + '"><small>Older story</small><b>' + esc(older.title) + '</b></button>' : '<span></span>') + '</div>' +
+      (rel.length ? '<div class="nx-rel"><h4 class="nx-bh">More from Systech</h4>' + rel.map(function (x) {
+        return '<button type="button" data-open="' + esc(x.id) + '"><span class="nx-rt">' + ph(x) + '</span><span><b>' + esc(x.title) + '</b><small>' + fmt(x.date) + '</small></span></button>';
+      }).join('') + '</div>' : '') +
+      '<a class="av-btn" href="CONTACT.html">Talk to our team</a></div></div>';
+    $('nwDB').querySelector('.nw-body').scrollTop = 0;
+    if (dialog.showModal && !dialog.open) dialog.showModal(); else dialog.setAttribute('open', '');
     history.replaceState(null, '', '#' + id);
   }
   $('nwX').onclick = function () { dialog.close(); };
   dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname); });
   dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
 
-  /* ---- featured article (the newest) ---- */
-  var featured = posts[0];
-  if (featured) {
-    $('nwFeat').innerHTML =
-      '<article class="av-card nw-card" tabindex="0" role="button" data-id="' + esc(featured.id) + '">' +
-        art(featured) + '<div class="nw-fb">' + meta(featured) +
-          '<h3>' + esc(featured.title) + '</h3><p>' + esc(featured.excerpt) + '</p>' +
-          '<span class="nw-more">Read article &rarr;</span></div>' +
-      '</article>';
-  }
-
-  /* ---- article grid with topic filter + search ---- */
-  var grid = $('nwG');
-  var activeTopic = 'all';
-  var query = '';
-
-  function drawGrid() {
-    var shown = 0;
-    grid.innerHTML = '';
-    posts.forEach(function (p) {
-      var topicOk = activeTopic === 'all' || p.topic === activeTopic;
-      var textOk = !query || (p.title + ' ' + p.excerpt).toLowerCase().indexOf(query) >= 0;
-      if (!topicOk || !textOk) return;
-      shown++;
-      var card = document.createElement('article');
-      card.className = 'av-card nw-card';
-      card.tabIndex = 0;
-      card.setAttribute('role', 'button');
-      card.dataset.id = p.id;
-      card.style.animation = 'avPop .5s cubic-bezier(.16,1,.3,1) both';
-      card.style.animationDelay = (shown % 3) * 0.06 + 's';
-      card.innerHTML = cardHTML(p);
-      grid.appendChild(card);
-    });
-    $('nwE').hidden = shown > 0;
-  }
-
   document.addEventListener('click', function (e) {
-    var card = e.target.closest('.nw-card');
-    if (card) openArticle(card.dataset.id);
+    var cp = e.target.closest('[data-copylink]');
+    if (cp) {
+      var u = cp.getAttribute('data-copylink'), lab = cp.querySelector('span'), done = function () { lab.textContent = 'Link copied'; setTimeout(function () { lab.textContent = 'Copy link'; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(u).then(done, function () { fallbackCopy(u); done(); });
+      else { fallbackCopy(u); done(); }
+      return;
+    }
+    var o = e.target.closest('[data-open]');
+    if (o) openArticle(o.getAttribute('data-open'));
   });
+  function fallbackCopy(t) {
+    var a = document.createElement('textarea'); a.value = t; a.style.position = 'fixed'; a.style.opacity = '0'; document.body.appendChild(a); a.select();
+    try { document.execCommand('copy'); } catch (er) {} a.remove();
+  }
   document.addEventListener('keydown', function (e) {
     var t = e.target;
-    if (e.key === 'Enter' && t.classList && t.classList.contains('nw-card')) openArticle(t.dataset.id);
+    if ((e.key === 'Enter' || e.key === ' ') && t.classList && t.classList.contains('nx-card')) { e.preventDefault(); openArticle(t.getAttribute('data-open')); }
   });
-
-  var filters = [['all', 'All']].concat(Object.keys(NEWS_CATEGORIES).map(function (k) {
-    return [k, NEWS_CATEGORIES[k].name];
-  }));
-  filters.forEach(function (f, i) {
-    var btn = document.createElement('button');
-    btn.type = 'button';
-    btn.textContent = f[1];
-    if (i === 0) btn.className = 'on';
-    btn.onclick = function () {
-      [].forEach.call($('nwF').children, function (b) { b.classList.remove('on'); });
-      btn.classList.add('on');
-      activeTopic = f[0];
-      drawGrid();
-    };
-    $('nwF').appendChild(btn);
-  });
-  $('nwQ').addEventListener('input', function () {
-    query = this.value.trim().toLowerCase();
-    drawGrid();
-  });
-
-  drawGrid();
-  if (location.hash) openArticle(location.hash.slice(1));
+  if (location.hash) openArticle(decodeURIComponent(location.hash.slice(1)));
+  window.addEventListener('hashchange', function () { var h = decodeURIComponent(location.hash.slice(1)); if (h && byId(h)) openArticle(h); });
 
   /* ---- scroll-reveal animation ---- */
   var revealEls = [].slice.call(document.querySelectorAll('.rv,.av-steps'));
   function startReveal() {
-    if (!('IntersectionObserver' in window)) {
-      revealEls.forEach(function (e) { e.classList.add('pj-in'); });
-      return;
-    }
+    if (!('IntersectionObserver' in window)) { revealEls.forEach(function (e) { e.classList.add('pj-in'); }); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add('pj-in');
         io.unobserve(en.target);
-        if (en.target.classList.contains('rv')) {
-          setTimeout(function () { en.target.classList.remove('rv', 'pj-in'); }, 1600);
-        }
+        if (en.target.classList.contains('rv')) { setTimeout(function () { en.target.classList.remove('rv', 'pj-in'); }, 1600); }
       });
     }, { threshold: 0.1 });
     revealEls.forEach(function (e) { io.observe(e); });
   }
-  if (document.documentElement.classList.contains('pj-ready')) {
-    startReveal();
-  } else {
-    document.addEventListener('pjready', function () { setTimeout(startReveal, 120); }, { once: true });
-  }
+  if (document.documentElement.classList.contains('pj-ready')) startReveal();
+  else document.addEventListener('pjready', function () { setTimeout(startReveal, 120); }, { once: true });
 })();
 </script>
 <script>

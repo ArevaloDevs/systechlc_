@@ -1224,7 +1224,7 @@ body.b.eh .nx-chips button.on em{background:rgba(255,255,255,.2);color:#fff}
 .nx-meta i{width:3px;height:3px;border-radius:50%;background:currentColor;opacity:.5}
 .nx-card h3{margin:10px 0 8px;font-size:1.14rem;font-weight:800;line-height:1.3;color:var(--av-t);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .nx-ct{margin:0 0 16px;font-size:.92rem;line-height:1.6;color:var(--av-m);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.nx-more{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:#0035fe}
+.nx-more{display:inline-flex;align-items:center;gap:6px;font-size:.88rem;font-weight:700;color:#0035fe}
 body.b.eh .nx-more{color:#8fa3ff}
 .nx-banner{grid-column:1/-1;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px 28px;padding:28px 30px;border-radius:16px;background:#0b1240;color:#fff}
 .nx-banner::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 140% at 100% 0%,rgba(78,107,255,.42),transparent 62%),repeating-linear-gradient(90deg,rgba(255,255,255,.04) 0 1px,transparent 1px 44px)}
@@ -1307,11 +1307,50 @@ body.b.eh main .nw-body h2+p:not(.lk){color:var(--av-m)!important}
 .nx-tags{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
 .nx-tags span{padding:4px 10px;border-radius:6px;background:rgba(0,53,254,.08);color:#0035fe;font-size:.78rem;font-weight:700}
 body.b.eh .nx-tags span{background:rgba(143,163,255,.14);color:#8fa3ff}
-.nx-share{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 18px;padding-top:16px;border-top:1px solid var(--av-line)}
-.nx-share small{margin-right:4px;font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--av-m)}
-.nx-share button,.nx-share a{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:inherit;font-size:.82rem;font-weight:700;text-decoration:none;cursor:pointer;transition:border-color .2s}
-.nx-share button:hover,.nx-share a:hover{border-color:#0035fe}
-.nx-share svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+/* reactions */
+.nx-react{margin:6px 0 18px;padding:16px 0 0;border-top:1px solid var(--av-line)}
+.nx-rh{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:2px 12px;margin-bottom:10px}
+.nx-rh b{font-size:.95rem;font-weight:800;color:var(--av-t)}
+.nx-rh span{font-size:.78rem;font-weight:600;color:var(--av-m)}
+.nx-rbar{display:flex;flex-wrap:wrap;gap:8px}
+.nx-rb{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 14px 0 12px;border-radius:999px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:inherit;font-size:.84rem;font-weight:700;cursor:pointer;transition:border-color .2s,background .2s,transform .2s}
+.nx-rb .nx-ri{width:16px;height:16px;flex:none;color:var(--rc);transition:transform .2s}
+.nx-rb em{font-style:normal;font-weight:800;min-width:0;color:var(--av-m)}
+.nx-rb em:empty{display:none}
+.nx-rb:hover{border-color:var(--rc);transform:translateY(-1px)}
+.nx-rb:hover .nx-ri{transform:scale(1.15)}
+.nx-rb:focus-visible,.nx-sb:focus-visible,.nx-cl:focus-visible{outline:2px solid #0035fe;outline-offset:2px}
+.nx-rb.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 12%,transparent);color:var(--rc)}
+.nx-rb.on em{color:inherit}
+body.b.eh .nx-rb[data-react=like]{--rc:#7d96ff!important}
+body.b.eh .nx-rb[data-react=love]{--rc:#ff6b81!important}
+body.b.eh .nx-rb[data-react=celebrate]{--rc:#3ddc84!important}
+body.b.eh .nx-rb[data-react=insight]{--rc:#ffbe3d!important}
+body.b.eh .nx-rb[data-react=wow]{--rc:#b39dff!important}
+body.b.eh .nx-rb.on{color:#fff;background:color-mix(in srgb,var(--rc) 26%,transparent)}
+.nx-rb.pop .nx-ri{animation:nxPop .42s cubic-bezier(.2,.9,.3,1.4)}
+@keyframes nxPop{0%{transform:scale(1)}40%{transform:scale(1.6) rotate(-8deg)}100%{transform:scale(1)}}
+/* card reaction summary */
+.nx-cf{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:2px}
+.nx-cf .nx-more{margin-top:0}
+.nx-rc{display:inline-flex;align-items:center;gap:6px;font-size:.8rem;font-weight:800;color:var(--av-m)}
+.nx-rc:empty{display:none}
+.nx-rs{display:inline-flex}
+.nx-rs i{display:grid;place-items:center;width:20px;height:20px;margin-left:-6px;border-radius:50%;background:var(--rc);border:2px solid var(--av-card);box-sizing:content-box;font-style:normal}
+.nx-rs i:first-child{margin-left:0}
+.nx-rim{width:10px;height:10px;color:#fff}
+/* share */
+.nx-share{margin:0 0 18px;padding-top:16px;border-top:1px solid var(--av-line)}
+.nx-sh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin-bottom:12px}
+.nx-sh small{font-size:.7rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--av-m)}
+.nx-cl{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--av-line);background:transparent;color:var(--av-t);font:inherit;font-size:.82rem;font-weight:700;cursor:pointer;transition:border-color .2s}
+.nx-cl:hover{border-color:#0035fe}
+.nx-cl svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nx-sicons{display:flex;flex-wrap:wrap;gap:8px}
+.nx-sb{display:inline-grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:var(--sc);color:#fff;text-decoration:none;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(255,255,255,.14);transition:transform .2s,filter .2s}
+.nx-sb:hover{transform:translateY(-2px);filter:brightness(1.12)}
+.nx-sbi{width:17px;height:17px}
+body.b.eh .nx-sb{box-shadow:inset 0 0 0 1px rgba(255,255,255,.3)}
 .nx-pn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 18px}
 .nx-pn button{display:block;min-width:0;padding:12px 14px;border:1px solid var(--av-line);border-radius:12px;background:transparent;color:var(--av-t);font:inherit;text-align:left;cursor:pointer;transition:border-color .2s}
 .nx-pn button:hover{border-color:#0035fe}
@@ -1346,6 +1385,7 @@ body.b.eh .nx-pn small{color:#8fa3ff}
  .nx-stats{gap:14px 28px}
 }
 @media(prefers-reduced-motion:reduce){
+ .nx-rb,.nx-rb .nx-ri,.nx-sb{transition:none}.nx-rb.pop .nx-ri{animation:none}
  .nx-card,.nx-slide,.nx-sl{animation:none;transition:none}
  .nx-bar.on i::after{animation:none;transform:scaleX(1)}
  .nx-ph img,.nx-slide.on .nx-ph img,.nx-sl.on .nx-ph img{transition:none;transform:none}
@@ -1767,6 +1807,22 @@ var NEWS_PROMOS = {
   call: { text: `+632-8374-9938`, href: `tel:+63283749938` },
   email: { text: `sales@systechlc.com`, href: `mailto:sales@systechlc.com` }
 };
+/* ======================================================================
+   REACTIONS  (Like / Love / Celebrate / Insightful / Wow)
+   ======================================================================
+   Visitors can react to any story without an account or sign-in.
+   Each visitor gets one reaction per story (tap again to remove it, tap another to change it).
+
+   endpoint   Leave it empty `` and reactions are saved on the visitor's own device only (nothing to set up).
+              To show the TOTAL reactions from all visitors, paste a free Firebase Realtime Database address here.
+                1. console.firebase.google.com > Add project > Build > Realtime Database > Create database
+                2. Open the Rules tab and paste this, then Publish:
+                   { "rules": { "reactions": { ".read": true, "$story": { "$r": { ".write": true, ".validate": "newData.isNumber() && newData.val() >= 0" } } } } }
+                3. Copy the database address (looks like https://your-project-default-rtdb.firebaseio.com) and paste it below.
+   ====================================================================== */
+var NEWS_REACTIONS = {
+  endpoint: ``
+};
 </script>
 <script>
 (function () {
@@ -1796,6 +1852,14 @@ var NEWS_PROMOS = {
     phone:  svg('<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/>'),
     mail:   svg('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>')
   };
+
+  /* BEGIN SOCIAL ICONS - Font Awesome Free 7 (CC BY 4.0, https://fontawesome.com/license/free) */
+  var BR = {"facebook-f":["0 0 320 512","M80 299.3l0 212.7 116 0 0-212.7 86.5 0 18-97.8-104.5 0 0-34.6c0-51.7 20.3-71.5 72.7-71.5 16.3 0 29.4 .4 37 1.2l0-88.7C291.4 4 256.4 0 236.2 0 129.3 0 80 50.5 80 159.4l0 42.1-66 0 0 97.8 66 0z"],"facebook-messenger":["0 0 512 512","M256.6 8c-140 0-248.6 102.3-248.6 240.6 0 72.3 29.7 134.8 78.1 177.9 8.3 7.5 6.6 11.9 8 58.2 .1 3.2 1 6.4 2.6 9.2s3.9 5.2 6.7 6.9 5.9 2.8 9.1 3 6.5-.3 9.5-1.6C174.9 479 175.6 477.2 184.6 479.6 337.8 521.8 504 423.7 504 248.6 504 110.3 396.6 8 256.6 8zM405.8 193.1l-73 115.6c-2.8 4.3-6.4 8.1-10.6 11s-9.1 4.8-14.1 5.8-10.3 .8-15.3-.4-9.7-3.4-13.8-6.4l-58.1-43.5c-2.6-1.9-5.8-3-9-3s-6.4 1.1-9 3l-78.4 59.4c-10.5 7.9-24.2-4.6-17.1-15.7l73-115.6c2.8-4.3 6.4-8.1 10.6-11s9.1-4.8 14.1-5.8 10.3-.8 15.3 .4 9.7 3.4 13.9 6.4l58.1 43.5c2.6 1.9 5.8 3 9 3s6.4-1.1 9-3l78.4-59.4c10.4-8 24.1 4.5 17.1 15.6z"],"x-twitter":["0 0 448 512","M357.2 48L427.8 48 273.6 224.2 455 464 313 464 201.7 318.6 74.5 464 3.8 464 168.7 275.5-5.2 48 140.4 48 240.9 180.9 357.2 48zM332.4 421.8l39.1 0-252.4-333.8-42 0 255.3 333.8z"],"linkedin-in":["0 0 448 512","M100.3 448l-92.9 0 0-299.1 92.9 0 0 299.1zM53.8 108.1C24.1 108.1 0 83.5 0 53.8 0 39.5 5.7 25.9 15.8 15.8s23.8-15.8 38-15.8 27.9 5.7 38 15.8 15.8 23.8 15.8 38c0 29.7-24.1 54.3-53.8 54.3zM447.9 448l-92.7 0 0-145.6c0-34.7-.7-79.2-48.3-79.2-48.3 0-55.7 37.7-55.7 76.7l0 148.1-92.8 0 0-299.1 89.1 0 0 40.8 1.3 0c12.4-23.5 42.7-48.3 87.9-48.3 94 0 111.3 61.9 111.3 142.3l0 164.3-.1 0z"],"whatsapp":["0 0 448 512","M380.9 97.1c-41.9-42-97.7-65.1-157-65.1-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480 117.7 449.1c32.4 17.7 68.9 27 106.1 27l.1 0c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1s56.2 81.2 56.1 130.5c0 101.8-84.9 184.6-186.6 184.6zM325.1 300.5c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8s-14.3 18-17.6 21.8c-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7 .9-6.9-.5-9.7s-12.5-30.1-17.1-41.2c-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2s-9.7 1.4-14.8 6.9c-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4s4.6-24.1 3.2-26.4c-1.3-2.5-5-3.9-10.5-6.6z"],"viber":["0 0 512 512","M444.3 49.9c-12.7-11.7-64.1-49-178.7-49.5 0 0-135.1-8.1-200.9 52.3-36.6 36.6-49.5 90.3-50.9 156.8s-3.1 191.1 117 224.9l.1 0-.1 51.6s-.8 20.9 13 25.1c16.6 5.2 26.4-10.7 42.3-27.8 8.7-9.4 20.7-23.2 29.8-33.7 82.2 6.9 145.3-8.9 152.5-11.2 16.6-5.4 110.5-17.4 125.7-142 15.8-128.6-7.6-209.8-49.8-246.5zM458.2 287c-12.9 104-89 110.6-103 115.1-6 1.9-61.5 15.7-131.2 11.2 0 0-52 62.7-68.2 79-5.3 5.3-11.1 4.8-11-5.7 0-6.9 .4-85.7 .4-85.7l0 0C43.4 372.7 49.4 266.6 50.5 211.1s11.6-101 42.6-131.6c55.7-50.5 170.4-43 170.4-43 96.9 .4 143.3 29.6 154.1 39.4 35.7 30.6 53.9 103.8 40.6 211.1zm-139-80.8c.4 8.6-12.5 9.2-12.9 .6-1.1-22-11.4-32.7-32.6-33.9-8.6-.5-7.8-13.4 .7-12.9 27.9 1.5 43.4 17.5 44.8 46.2zm20.3 11.3c1-42.4-25.5-75.6-75.8-79.3-8.5-.6-7.6-13.5 .9-12.9 58 4.2 88.9 44.1 87.8 92.5-.1 8.6-13.1 8.2-12.9-.3zm47 13.4c.1 8.6-12.9 8.7-12.9 .1-.6-81.5-54.9-125.9-120.8-126.4-8.5-.1-8.5-12.9 0-12.9 73.7 .5 133 51.4 133.7 139.2zM375.2 329l0 .2c-10.8 19-31 40-51.8 33.3l-.2-.3c-21.1-5.9-70.8-31.5-102.2-56.5-16.2-12.8-31-27.9-42.4-42.4-10.3-12.9-20.7-28.2-30.8-46.6-21.3-38.5-26-55.7-26-55.7-6.7-20.8 14.2-41 33.3-51.8l.2 0c9.2-4.8 18-3.2 23.9 3.9 0 0 12.4 14.8 17.7 22.1 5 6.8 11.7 17.7 15.2 23.8 6.1 10.9 2.3 22-3.7 26.6l-12 9.6c-6.1 4.9-5.3 14-5.3 14s17.8 67.3 84.3 84.3c0 0 9.1 .8 14-5.3l9.6-12c4.6-6 15.7-9.8 26.6-3.7 14.7 8.3 33.4 21.2 45.8 32.9 7 5.7 8.6 14.4 3.8 23.6z"],"telegram":["0 0 512 512","M256 8a248 248 0 1 0 0 496 248 248 0 1 0 0-496zM371 176.7c-3.7 39.2-19.9 134.4-28.1 178.3-3.5 18.6-10.3 24.8-16.9 25.4-14.4 1.3-25.3-9.5-39.3-18.7-21.8-14.3-34.2-23.2-55.3-37.2-24.5-16.1-8.6-25 5.3-39.5 3.7-3.8 67.1-61.5 68.3-66.7 .2-.7 .3-3.1-1.2-4.4s-3.6-.8-5.1-.5c-2.2 .5-37.1 23.5-104.6 69.1-9.9 6.8-18.9 10.1-26.9 9.9-8.9-.2-25.9-5-38.6-9.1-15.5-5-27.9-7.7-26.8-16.3 .6-4.5 6.7-9 18.4-13.7 72.3-31.5 120.5-52.3 144.6-62.3 68.9-28.6 83.2-33.6 92.5-33.8 2.1 0 6.6 .5 9.6 2.9 2 1.7 3.2 4.1 3.5 6.7 .5 3.2 .6 6.5 .4 9.8z"],"threads":["0 0 448 512","M340.8 238c-.6-69.6-38.3-111.5-102-111.5-42.5 0-78.3 19.2-97.1 49.9l41.2 28.7c10.7-16.8 25.4-30.8 52.4-30.8 30.5 0 46.3 17 50.8 48.5-14.7-2.3-29.5-3.5-44.6-3.5-82.4 0-121.1 37.3-121.1 86.6s38.8 79.7 95.9 79.7c62.7 0 100.1-42.2 115.4-94.5 15.9 7.2 26.9 24 26.9 49.3 0 67.6-78 104.5-144.1 104.5-97.5 0-161.3-64-161.3-168.2 0-127.6 84.3-209.4 197.6-209.4 76 0 113.6 33.4 139.2 78.1L432 115.9c-27.8-58-89.9-99.5-183.1-99.5-148.5 0-249.5 105.4-249.5 258.2 0 139.8 98.9 220.9 216.7 220.9 97.4 0 195.8-56.8 195.8-154 0-50.8-29.2-84.5-71.2-103.5zM214.4 334.9c-21.5 0-40.4-10.2-40.4-29 0-29.6 36.4-38.6 72-38.6 13.5 0 26.8 .9 38.5 3.5-8.4 38.5-33.4 64.2-70 64.2l0 0z"],"reddit-alien":["0 0 512 512","M373 138.6c-25.2 0-46.3-17.5-51.9-41-30.6 4.3-54.2 30.7-54.2 62.4l0 .2c47.4 1.8 90.6 15.1 124.9 36.3 12.6-9.7 28.4-15.5 45.5-15.5 41.3 0 74.7 33.4 74.7 74.7 0 29.8-17.4 55.5-42.7 67.5-2.4 86.8-97 156.6-213.2 156.6S45.5 410.1 43 323.4c-25.4-11.9-43-37.7-43-67.7 0-41.3 33.4-74.7 74.7-74.7 17.2 0 33 5.8 45.7 15.6 34-21.1 76.8-34.4 123.7-36.4l0-.3c0-44.3 33.7-80.9 76.8-85.5 4.9-24.2 26.3-42.4 52.1-42.4 29.4 0 53.3 23.9 53.3 53.3s-23.9 53.3-53.3 53.3zM157.5 255.3c-20.9 0-38.9 20.8-40.2 47.9s17.1 38.1 38 38.1 36.6-9.8 37.8-36.9-14.7-49.1-35.7-49.1l.1 0zM395 303.1c-1.2-27.1-19.2-47.9-40.2-47.9s-36.9 22-35.7 49.1 16.9 36.9 37.8 36.9 39.3-11 38-38.1l.1 0zm-60.1 70.8c1.5-3.6-1-7.7-4.9-8.1-23-2.3-47.9-3.6-73.8-3.6s-50.8 1.3-73.8 3.6c-3.9 .4-6.4 4.5-4.9 8.1 12.9 30.8 43.3 52.4 78.7 52.4s65.8-21.6 78.7-52.4z"],"pinterest-p":["0 0 384 512","M204 6.5c-102.6 0-204 68.4-204 179.1 0 70.4 39.6 110.4 63.6 110.4 9.9 0 15.6-27.6 15.6-35.4 0-9.3-23.7-29.1-23.7-67.8 0-80.4 61.2-137.4 140.4-137.4 68.1 0 118.5 38.7 118.5 109.8 0 53.1-21.3 152.7-90.3 152.7-24.9 0-46.2-18-46.2-43.8 0-37.8 26.4-74.4 26.4-113.4 0-66.2-93.9-54.2-93.9 25.8 0 16.8 2.1 35.4 9.6 50.7-13.8 59.4-42 147.9-42 209.1 0 18.9 2.7 37.5 4.5 56.4 3.4 3.8 1.7 3.4 6.9 1.5 50.4-69 48.6-82.5 71.4-172.8 12.3 23.4 44.1 36 69.3 36 106.2 0 153.9-103.5 153.9-196.8 0-99.3-85.8-164.1-180-164.1z"],"bluesky":["0 0 576 512","M407.8 294.7c-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3zM288 227.1C261.9 176.4 190.9 81.9 124.9 35.3 61.6-9.4 37.5-1.7 21.6 5.5 3.3 13.8 0 41.9 0 58.4S9.1 194 15 213.9c19.5 65.7 89.1 87.9 153.2 80.7 3.3-.5 6.6-.9 10-1.4-3.3 .5-6.6 1-10 1.4-93.9 14-177.3 48.2-67.9 169.9 120.3 124.6 164.8-26.7 187.7-103.4 22.9 76.7 49.2 222.5 185.6 103.4 102.4-103.4 28.1-156-65.8-169.9-3.3-.4-6.7-.8-10-1.3 3.4 .4 6.7 .9 10 1.3 64.1 7.1 133.6-15.1 153.2-80.7 5.9-19.9 15-138.9 15-155.5s-3.3-44.7-21.6-52.9c-15.8-7.1-40-14.9-103.2 29.8-66.1 46.6-137.1 141.1-163.2 191.8z"],"line":["0 0 512 512","M311 196.8l0 81.3c0 2.1-1.6 3.7-3.7 3.7l-13 0c-1.3 0-2.4-.7-3-1.5L254 230 254 278.2c0 2.1-1.6 3.7-3.7 3.7l-13 0c-2.1 0-3.7-1.6-3.7-3.7l0-81.3c0-2.1 1.6-3.7 3.7-3.7l12.9 0c1.1 0 2.4 .6 3 1.6l37.3 50.3 0-48.2c0-2.1 1.6-3.7 3.7-3.7l13 0c2.1-.1 3.8 1.6 3.8 3.5l0 .1zm-93.7-3.7l-13 0c-2.1 0-3.7 1.6-3.7 3.7l0 81.3c0 2.1 1.6 3.7 3.7 3.7l13 0c2.1 0 3.7-1.6 3.7-3.7l0-81.3c0-1.9-1.6-3.7-3.7-3.7zm-31.4 68.1l-35.6 0 0-64.4c0-2.1-1.6-3.7-3.7-3.7l-13 0c-2.1 0-3.7 1.6-3.7 3.7l0 81.3c0 1 .3 1.8 1 2.5 .7 .6 1.5 1 2.5 1l52.2 0c2.1 0 3.7-1.6 3.7-3.7l0-13c0-1.9-1.6-3.7-3.5-3.7l.1 0zm193.7-68.1l-52.3 0c-1.9 0-3.7 1.6-3.7 3.7l0 81.3c0 1.9 1.6 3.7 3.7 3.7l52.2 0c2.1 0 3.7-1.6 3.7-3.7l0-13.1c0-2.1-1.6-3.7-3.7-3.7l-35.5 0 0-13.6 35.5 0c2.1 0 3.7-1.6 3.7-3.7l0-13.1c0-2.1-1.6-3.7-3.7-3.7l-35.5 0 0-13.7 35.5 0c2.1 0 3.7-1.6 3.7-3.7l0-13c-.1-1.9-1.7-3.7-3.7-3.7l.1 0zM512 93.4l0 326c-.1 51.2-42.1 92.7-93.4 92.6l-326 0C41.4 511.9-.1 469.8 0 418.6l0-326C.1 41.4 42.2-.1 93.4 0l326 0c51.2 .1 92.7 42.1 92.6 93.4zM441.6 233.5c0-83.4-83.7-151.3-186.4-151.3S68.8 150.1 68.8 233.5c0 74.7 66.3 137.4 155.9 149.3 21.8 4.7 19.3 12.7 14.4 42.1-.8 4.7-3.8 18.4 16.1 10.1s107.3-63.2 146.5-108.2c27-29.7 39.9-59.8 39.9-93.1l0-.2z"],"envelope":["0 0 512 512","M48 64c-26.5 0-48 21.5-48 48 0 15.1 7.1 29.3 19.2 38.4l208 156c17.1 12.8 40.5 12.8 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48L48 64zM0 196L0 384c0 35.3 28.7 64 64 64l384 0c35.3 0 64-28.7 64-64l0-188-198.4 148.8c-34.1 25.6-81.1 25.6-115.2 0L0 196z"],"share-nodes":["0 0 512 512","M384 192c53 0 96-43 96-96s-43-96-96-96-96 43-96 96c0 5.4 .5 10.8 1.3 16L159.6 184.1c-16.9-15-39.2-24.1-63.6-24.1-53 0-96 43-96 96s43 96 96 96c24.4 0 46.6-9.1 63.6-24.1L289.3 400c-.9 5.2-1.3 10.5-1.3 16 0 53 43 96 96 96s96-43 96-96-43-96-96-96c-24.4 0-46.6 9.1-63.6 24.1L190.7 272c.9-5.2 1.3-10.5 1.3-16s-.5-10.8-1.3-16l129.7-72.1c16.9 15 39.2 24.1 63.6 24.1z"],"thumbs-up":["0 0 512 512","M80 160c17.7 0 32 14.3 32 32l0 256c0 17.7-14.3 32-32 32l-48 0c-17.7 0-32-14.3-32-32L0 192c0-17.7 14.3-32 32-32l48 0zM270.6 16C297.9 16 320 38.1 320 65.4l0 4.2c0 6.8-1.3 13.6-3.8 19.9L288 160 448 160c26.5 0 48 21.5 48 48 0 19.7-11.9 36.6-28.9 44 17 7.4 28.9 24.3 28.9 44 0 23.4-16.8 42.9-39 47.1 4.4 7.3 7 15.8 7 24.9 0 22.2-15 40.8-35.4 46.3 2.2 5.5 3.4 11.5 3.4 17.7 0 26.5-21.5 48-48 48l-87.9 0c-36.3 0-71.6-12.4-99.9-35.1L184 435.2c-15.2-12.1-24-30.5-24-50l0-186.6c0-14.9 3.5-29.6 10.1-42.9L226.3 43.3C234.7 26.6 251.8 16 270.6 16z"],"heart":["0 0 512 512","M241 87.1l15 20.7 15-20.7C296 52.5 336.2 32 378.9 32 452.4 32 512 91.6 512 165.1l0 2.6c0 112.2-139.9 242.5-212.9 298.2-12.4 9.4-27.6 14.1-43.1 14.1s-30.8-4.6-43.1-14.1C139.9 410.2 0 279.9 0 167.7l0-2.6C0 91.6 59.6 32 133.1 32 175.8 32 216 52.5 241 87.1z"],"hands-clapping":["0 0 512 512","M344 8l0 64c0 13.3-10.7 24-24 24s-24-10.7-24-24l0-64c0-13.3 10.7-24 24-24S344-5.3 344 8zM220 10.7l32 48c7.4 11 4.4 25.9-6.7 33.3s-25.9 4.4-33.3-6.7l-32-48c-7.4-11-4.4-25.9 6.7-33.3S212.6-.3 220 10.7zM135 119c9.4-9.4 24.6-9.4 33.9 0L292.7 242.7c10.1 10.1 27.3 2.9 27.3-11.3l0-39.4c0-17.7 14.3-32 32-32s32 14.3 32 32l0 153.6c0 57.1-30 110-78.9 139.4-64 38.4-145.8 28.3-198.5-24.4L7 361c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l53 53c6.1 6.1 16 6.1 22.1 0s6.1-16 0-22.1L23 265c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l93 93c6.1 6.1 16 6.1 22.1 0s6.1-16 0-22.1L55 185c-9.4-9.4-9.4-24.6 0-33.9s24.6-9.4 33.9 0l117 117c6.1 6.1 16 6.1 22.1 0s6.1-16 0-22.1l-93-93c-9.4-9.4-9.4-24.6 0-33.9zM433.1 484.9c-24.2 14.5-50.9 22.1-77.7 23.1 48.1-39.6 76.6-99 76.6-162.4l0-98.1c8.2-.1 16-6.4 16-16l0-39.4c0-17.7 14.3-32 32-32s32 14.3 32 32l0 153.6c0 57.1-30 110-78.9 139.4zM453.3 4c11 7.4 14 22.3 6.7 33.3l-32 48c-7.4 11-22.3 14-33.3 6.7s-14-22.3-6.7-33.3l32-48c7.4-11 22.3-14 33.3-6.7z"],"lightbulb":["0 0 384 512","M292.9 384c7.3-22.3 21.9-42.5 38.4-59.9 32.7-34.4 52.7-80.9 52.7-132.1 0-106-86-192-192-192S0 86 0 192c0 51.2 20 97.7 52.7 132.1 16.5 17.4 31.2 37.6 38.4 59.9l201.7 0zM288 432l-192 0 0 16c0 44.2 35.8 80 80 80l32 0c44.2 0 80-35.8 80-80l0-16zM184 112c-39.8 0-72 32.2-72 72 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-66.3 53.7-120 120-120 13.3 0 24 10.7 24 24s-10.7 24-24 24z"],"face-surprise":["0 0 512 512","M256 512a256 256 0 1 0 0-512 256 256 0 1 0 0 512zM176 176a32 32 0 1 1 0 64 32 32 0 1 1 0-64zm128 32a32 32 0 1 1 64 0 32 32 0 1 1 -64 0zm-48 80a64 64 0 1 1 0 128 64 64 0 1 1 0-128z"]};
+  function bi(n, cls) {
+    var e = BR[n]; if (!e) return ''; var d = typeof e[1] === 'string' ? [e[1]] : e[1];
+    return '<svg class="' + (cls || 'nx-bi') + '" viewBox="' + e[0] + '" aria-hidden="true" fill="currentColor">' + d.map(function (x) { return '<path d="' + x + '"/>'; }).join('') + '</svg>';
+  }
+  /* END SOCIAL ICONS */
 
   /* photo loader: if the file name differs only by upper/lower case (GitHub is case-sensitive), try the other spellings */
   window.nxImg = function (img) {
@@ -1942,7 +2006,7 @@ var NEWS_PROMOS = {
       '<div class="nx-img">' + ph(p) + chip(p) + '</div>' +
       '<div class="nx-cb"><div class="nx-meta"><span>' + fmt(p.date) + '</span>' + rt(p) + '</div>' +
       '<h3>' + esc(p.title) + '</h3><div class="nx-ct">' + esc(cleanEx(p.excerpt)) + '</div>' +
-      '<span class="nx-more">Read story ' + UI.arrow + '</span></div></article>';
+      '<div class="nx-cf"><span class="nx-more">Read story ' + UI.arrow + '</span><span class="nx-rc" data-rc="' + esc(p.id) + '"></span></div></div></article>';
   }
   function banner() {
     return '<aside class="nx-banner"><div class="nx-bt"><b>Planning an audiovisual, lighting, dimming or solar project?</b><span>Talk to our team and we will recommend the right solution.</span></div>' +
@@ -1964,6 +2028,7 @@ var NEWS_PROMOS = {
     $('nxCount').textContent = a.length ? 'Showing ' + show.length + ' of ' + a.length + (a.length === 1 ? ' story' : ' stories') + (S.q ? ' for “' + S.q + '”' : '') : '';
     var more = $('nxMore'); more.hidden = a.length <= S.limit;
     if (!more.hidden) more.textContent = 'Show more stories (' + (a.length - S.limit) + ' more)';
+    if (window.nxPaintCards) window.nxPaintCards();
   }
   (function () {
     var counts = {}; posts.forEach(function (p) { counts[p.topic] = (counts[p.topic] || 0) + 1; });
@@ -1996,6 +2061,102 @@ var NEWS_PROMOS = {
   function meta(p) {
     return '<div class="nw-meta"><b>' + esc(cat(p).name) + '</b><span>' + fmt(p.date) + '</span>' + (p.readTime ? '<span>' + esc(p.readTime) + ' min read</span>' : '') + '</div>';
   }
+
+  /* ---- reactions (no account needed) ---- */
+  var RCFG = (typeof NEWS_REACTIONS !== 'undefined' && NEWS_REACTIONS) || {};
+  var EP = String(RCFG.endpoint || '').replace(/\/+$/, '');
+  var REACTS = [
+    { k: 'like',      label: 'Like',       ic: 'thumbs-up',      c: '#0035fe' },
+    { k: 'love',      label: 'Love',       ic: 'heart',          c: '#e5334b' },
+    { k: 'celebrate', label: 'Celebrate',  ic: 'hands-clapping', c: '#16a34a' },
+    { k: 'insight',   label: 'Insightful', ic: 'lightbulb',      c: '#d98a00' },
+    { k: 'wow',       label: 'Wow',        ic: 'face-surprise',  c: '#7c3aed' }
+  ];
+  var LS = {
+    get: function (k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+  var MINE = LS.get('nxReact') || {}, CNT = {}, remote = false;
+  function rkey(id) { return String(id).replace(/[.#$\[\]\/]/g, '_'); }
+  function countsOf(id) {
+    if (remote) return CNT[rkey(id)] || {};
+    var o = {}; if (MINE[id]) o[MINE[id]] = 1; return o;
+  }
+  function reactHtml(p) {
+    return '<div class="nx-react" data-rid="' + esc(p.id) + '"><div class="nx-rh"><b>What did you think?</b><span>No sign-in needed. Just tap.</span></div>' +
+      '<div class="nx-rbar" role="group" aria-label="React to this story">' + REACTS.map(function (r) {
+        return '<button type="button" class="nx-rb" data-react="' + r.k + '" aria-pressed="false" style="--rc:' + r.c + '">' + bi(r.ic, 'nx-ri') + '<span>' + r.label + '</span><em></em></button>';
+      }).join('') + '</div></div>';
+  }
+  function paintReact(id) {
+    var box = document.querySelector('.nx-react[data-rid="' + (window.CSS && CSS.escape ? CSS.escape(id) : id) + '"]'); if (!box) return;
+    var c = countsOf(id);
+    [].forEach.call(box.querySelectorAll('.nx-rb'), function (b) {
+      var k = b.getAttribute('data-react'), on = MINE[id] === k, n = c[k] || 0;
+      b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.querySelector('em').textContent = n > 0 ? n : '';
+    });
+  }
+  window.nxPaintCards = function () {
+    [].forEach.call(document.querySelectorAll('[data-rc]'), function (el) {
+      var c = countsOf(el.getAttribute('data-rc')), t = 0, ks = [];
+      REACTS.forEach(function (r) { if (c[r.k] > 0) { t += c[r.k]; ks.push(r); } });
+      ks.sort(function (a, b) { return c[b.k] - c[a.k]; });
+      if (!t) { el.innerHTML = ''; el.removeAttribute('title'); return; }
+      el.title = t + (t === 1 ? ' reaction' : ' reactions');
+      el.innerHTML = '<span class="nx-rs">' + ks.slice(0, 3).map(function (r) { return '<i style="--rc:' + r.c + '">' + bi(r.ic, 'nx-rim') + '</i>'; }).join('') + '</span><b>' + t + '</b>';
+    });
+  };
+  function react(id, k, btn) {
+    var prev = MINE[id] || '', next = prev === k ? '' : k, key = rkey(id);
+    if (next) MINE[id] = next; else delete MINE[id];
+    LS.set('nxReact', MINE);
+    if (remote) {
+      var c = CNT[key] = CNT[key] || {}, body = {};
+      if (prev) { c[prev] = Math.max(0, (c[prev] || 0) - 1); body[prev] = { '.sv': { increment: -1 } }; }
+      if (next) { c[next] = (c[next] || 0) + 1; body[next] = { '.sv': { increment: 1 } }; }
+      try { fetch(EP + '/reactions/' + key + '.json', { method: 'PATCH', body: JSON.stringify(body) }).catch(function () {}); } catch (e) {}
+    }
+    paintReact(id); window.nxPaintCards();
+    if (btn && next && !RM) { btn.classList.remove('pop'); void btn.offsetWidth; btn.classList.add('pop'); }
+  }
+  if (EP && window.fetch) {
+    var ctl = window.AbortController ? new AbortController() : null, to = setTimeout(function () { if (ctl) ctl.abort(); }, 7000);
+    fetch(EP + '/reactions.json', ctl ? { signal: ctl.signal } : {}).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (d) {
+      clearTimeout(to); CNT = d && typeof d === 'object' ? d : {}; remote = true;
+      window.nxPaintCards(); var o = document.querySelector('.nx-react'); if (o) paintReact(o.getAttribute('data-rid'));
+    }).catch(function () { clearTimeout(to); });
+  }
+
+  /* ---- share row with brand logos ---- */
+  var IS_MOBILE = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent || '');
+  function shareHtml(p, url) {
+    var u = encodeURIComponent(url), t = encodeURIComponent(p.title), tu = encodeURIComponent(p.title + ' ' + url);
+    var img = p.image ? encodeURIComponent(new URL(p.image, location.href).href) : '';
+    var L = [
+      ['Facebook',  'facebook-f',         '#1877f2', 'https://www.facebook.com/sharer/sharer.php?u=' + u],
+      ['Messenger', 'facebook-messenger', '#0084ff', IS_MOBILE ? 'fb-messenger://share/?link=' + u : ''],
+      ['X',         'x-twitter',          '#000000', 'https://twitter.com/intent/tweet?url=' + u + '&text=' + t],
+      ['LinkedIn',  'linkedin-in',        '#0a66c2', 'https://www.linkedin.com/sharing/share-offering?url=' + u],
+      ['WhatsApp',  'whatsapp',           '#25d366', 'https://api.whatsapp.com/send?text=' + tu],
+      ['Viber',     'viber',              '#7360f2', 'viber://forward?text=' + tu],
+      ['Telegram',  'telegram',           '#26a5e4', 'https://t.me/share/url?url=' + u + '&text=' + t],
+      ['Threads',   'threads',            '#000000', 'https://www.threads.net/intent/post?text=' + tu],
+      ['Reddit',    'reddit-alien',       '#ff4500', 'https://www.reddit.com/submit?url=' + u + '&title=' + t],
+      ['Pinterest', 'pinterest-p',        '#e60023', img ? 'https://www.pinterest.com/pin/create/button/?url=' + u + '&media=' + img + '&description=' + t : ''],
+      ['Bluesky',   'bluesky',            '#1185fe', 'https://bsky.app/intent/compose?text=' + tu],
+      ['LINE',      'line',               '#06c755', 'https://social-plugins.line.me/lineit/share?url=' + u],
+      ['Email',     'envelope',           '#2c3563', 'mailto:?subject=' + t + '&body=' + tu]
+    ];
+    var icons = L.filter(function (x) { return x[3]; }).map(function (x) {
+      return '<a class="nx-sb" href="' + esc(x[3]) + '"' + (/^https?:/.test(x[3]) ? ' target="_blank" rel="noopener noreferrer"' : '') +
+        ' style="--sc:' + x[2] + '" aria-label="Share on ' + x[0] + '" title="' + x[0] + '">' + bi(x[1], 'nx-sbi') + '</a>';
+    }).join('');
+    if (navigator.share) icons += '<button type="button" class="nx-sb nx-sn" style="--sc:#0035fe" data-native="' + esc(p.id) + '" aria-label="More sharing options" title="More">' + bi('share-nodes', 'nx-sbi') + '</button>';
+    return '<div class="nx-share"><div class="nx-sh"><small>Share</small><button type="button" class="nx-cl" data-copylink="' + esc(url) + '">' + UI.copy + '<span>Copy link</span></button></div>' +
+      '<div class="nx-sicons">' + icons + '</div></div>';
+  }
+
   function openArticle(id) {
     var i = indexOf(id); if (i < 0) return;
     var p = posts[i], tags = [], html = '';
@@ -2004,7 +2165,7 @@ var NEWS_PROMOS = {
       if (/^(#\w+\s*)+$/.test(t)) { t.split(/\s+/).forEach(function (x) { tags.push(x); }); }
       else html += '<p>' + esc(t) + '</p>';
     });
-    var url = location.href.split('#')[0] + '#' + p.id, enc = encodeURIComponent(url);
+    var url = location.href.split('#')[0] + '#' + p.id;
     var newer = posts[i - 1], older = posts[i + 1];
     var rel = posts.filter(function (x) { return x.id !== p.id && x.topic === p.topic; });
     posts.forEach(function (x) { if (rel.length < 2 && x.id !== p.id && rel.indexOf(x) < 0) rel.push(x); });
@@ -2013,9 +2174,7 @@ var NEWS_PROMOS = {
     $('nwDB').innerHTML = '<div class="nw-split"><div class="nw-pic"' + bg + '>' + art(p) + '</div><div class="nw-body">' + meta(p) +
       '<h2>' + esc(p.title) + '</h2>' + html +
       (tags.length ? '<div class="nx-tags">' + tags.map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('') + '</div>' : '') +
-      '<div class="nx-share"><small>Share</small><button type="button" data-copylink="' + esc(url) + '">' + UI.copy + '<span>Copy link</span></button>' +
-        '<a href="https://www.facebook.com/sharer/sharer.php?u=' + enc + '" target="_blank" rel="noopener">Facebook</a>' +
-        '<a href="https://www.linkedin.com/sharing/share-offering?url=' + enc + '" target="_blank" rel="noopener">LinkedIn</a></div>' +
+      reactHtml(p) + shareHtml(p, url) +
       '<div class="nx-pn">' +
         (newer ? '<button type="button" data-open="' + esc(newer.id) + '"><small>Newer story</small><b>' + esc(newer.title) + '</b></button>' : '<span></span>') +
         (older ? '<button type="button" class="nx-nx" data-open="' + esc(older.id) + '"><small>Older story</small><b>' + esc(older.title) + '</b></button>' : '<span></span>') + '</div>' +
@@ -2026,6 +2185,7 @@ var NEWS_PROMOS = {
     $('nwDB').querySelector('.nw-body').scrollTop = 0;
     if (dialog.showModal && !dialog.open) dialog.showModal(); else dialog.setAttribute('open', '');
     history.replaceState(null, '', '#' + id);
+    paintReact(p.id);
   }
   $('nwX').onclick = function () { dialog.close(); };
   dialog.addEventListener('close', function () { history.replaceState(null, '', location.pathname); });
@@ -2039,6 +2199,10 @@ var NEWS_PROMOS = {
       else { fallbackCopy(u); done(); }
       return;
     }
+    var rb = e.target.closest('[data-react]');
+    if (rb) { var rw = rb.closest('.nx-react'); react(rw.getAttribute('data-rid'), rb.getAttribute('data-react'), rb); return; }
+    var nv = e.target.closest('[data-native]');
+    if (nv) { var np = byId(nv.getAttribute('data-native')); if (np && navigator.share) navigator.share({ title: np.title, text: np.title, url: location.href.split('#')[0] + '#' + np.id }).catch(function () {}); return; }
     var o = e.target.closest('[data-open]');
     if (o) openArticle(o.getAttribute('data-open'));
   });

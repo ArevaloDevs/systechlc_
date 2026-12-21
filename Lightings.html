@@ -601,7 +601,6 @@ body.b.eh .aw-year{color:#dfe3f1}
 /* ===== Lighting page: warm section tints (kept from the original Lightings page) ===== */
 #av-hero::before{background:radial-gradient(50% 60% at 78% 35%,rgba(255,196,80,.26),transparent 70%),repeating-radial-gradient(circle at 78% 35%,rgba(255,170,0,.06) 0 1px,transparent 1px 46px)}
 #av-about::before{background:radial-gradient(circle,rgba(255,150,0,.22) 1.3px,transparent 1.8px) 0 0/28px 28px,radial-gradient(55% 60% at 0% 50%,rgba(255,196,80,.16),transparent 70%)}
-#av-solutions::before{background:repeating-linear-gradient(135deg,rgba(255,150,0,.05) 0 2px,transparent 2px 18px),radial-gradient(50% 60% at 0% 0%,rgba(255,196,80,.18),transparent 70%)}
 
 /* ===== solution cards (kept from the original Lightings page) ===== */
 .av-art{position:relative;display:grid;place-items:center;height:170px;border-radius:14px;overflow:hidden;background:var(--g)}
@@ -1301,7 +1300,7 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
                   d="M233.4 406.6c12.5 12.5 32.8 12.5 45.3 0l192-192c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0L256 338.7 86.6 169.4c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3l192 192z" />
               </svg>
             </a>
-            <ul class="a" :class="{ 'tc': dropdown }" x-ref="menu" @click="if ($event.target.closest('a')) { dropdown = false; navigationOpen = false }" @keydown.down.prevent="($event.target.closest('li').nextElementSibling || $event.target.closest('li')).querySelector('a').focus()" @keydown.up.prevent="($event.target.closest('li').previousElementSibling ? $event.target.closest('li').previousElementSibling.querySelector('a').focus() : $refs.trig.focus())"><li><a href="projectprogress.html" class="xl">Project Progress</a></li><li><a href="completedprojects.html" class="xl">Completed Projects</a></li><li><a href="Partners.html" class="xl">Partners</a></li></ul>
+            <ul class="a" :class="{ 'tc': dropdown }" x-ref="menu" @click="if ($event.target.closest('a')) { dropdown = false; navigationOpen = false }" @keydown.down.prevent="($event.target.closest('li').nextElementSibling || $event.target.closest('li')).querySelector('a').focus()" @keydown.up.prevent="($event.target.closest('li').previousElementSibling ? $event.target.closest('li').previousElementSibling.querySelector('a').focus() : $refs.trig.focus())"><li><a href="projectprogress.html" class="xl">On-Going Projects</a></li><li><a href="completedprojects.html" class="xl">Completed Projects</a></li><li><a href="Partners.html" class="xl">Partners</a></li></ul>
           </li>
 <li><a href="News.html" class="xl" :class="{ 'mk': page === 'news' }">News</a></li><li><a href="Career.html" class="xl" :class="{ 'mk': page === 'careers' }">Careers</a></li><li><a href="CONTACT.html" class="xl" :class="{ 'mk': page === 'contact' }">Contact</a></li>
         </ul>
@@ -1383,10 +1382,6 @@ body.b.eh .sp-scope-p{color:#dfe3f1!important}
 body.b.eh .lt-ill{color:#8fa3ff}
 </style>
 </div></section>
-
-<section id="av-solutions" class="av-sec pj-soft-bg"><div class="av-wrap">
- <div class="av-head rv"><h2>Lighting Solutions</h2><p>Lighting we design, supply and install, with real Systech projects behind each one.</p></div>
- <div class="av-filter rv" id="ltFilter"></div><div class="av-grid" id="ltGrid"></div></div></section>
 
 <section id="av-products" class="av-sec pj-soft-bg"><div class="av-wrap">
  <div class="av-head rv"><h2>Lighting Products &amp; Brands</h2><p>Architectural, specialty and stage lighting from the brands we supply, install and support. Filter by category, or visit each maker's site.</p></div>
@@ -1524,21 +1519,6 @@ var CATS=[
   {n:'LDR',t:'Entertainment Lighting',s:'www.ldr.it',f:'ldr'},
   {n:'CHAMSYS',t:'Entertainment Lighting Controls',s:'www.chamsyslighting.com',f:'chamsys'}]}];
 
-  /* ===== EDIT HERE: lighting solutions (images in projects/) ===== */
-  var P=[{"n":"Architectural &amp; Specialty Lighting","c":"in","t":"Interior","d":"Lighting that shapes hotel, residential and commercial interiors, planned with illumination studies before installation.","i":["Solaire North Resort &amp; Casino","Shang Residences at Wack-Wack","Aurelia Residences","LAYA Sales Gallery"],"f":"S.SHANG.JPG","g":"linear-gradient(135deg,#ffb347,#ff6a3d)"},
-   {"n":"Landscape Lighting","c":"out","t":"Exterior","d":"Pathway, garden and grounds lighting that keeps outdoor spaces safe and inviting after dark.","i":["Solaire North Resort &amp; Casino","Shang Residences at Wack-Wack","Samal Shores Hotel &amp; Resort"],"f":"S.SAMAL.JPG","g":"linear-gradient(135deg,#2ecc8f,#0a8f6b)"},
-   {"n":"Facade Lighting","c":"out","t":"Exterior","d":"Facade lighting that turns building exteriors into landmarks, from hotels and malls to stadiums.","i":["Copeton Baysuites","Gateway Mall 2 and IBIS Hotel","Ferdinand E. Marcos Memorial Stadium","Solaire North Resort &amp; Casino"],"f":"S.GATEWAY.JPG","g":"linear-gradient(135deg,#4e6bff,#7a5cff)"},
-   {"n":"Stage Lighting","c":"stage","t":"Stage","d":"Stage lighting supplied and installed for performing arts venues.","i":["Rockwell Performing Arts Theater"],"f":"S.ROCKWELL.JPG","g":"linear-gradient(135deg,#ff5e7e,#b026ff)"}];
-function projCandidates(f){
-  var b=f.replace(/\.[^.]+$/,''),bases=[b,b.toLowerCase(),b.toUpperCase(),b.charAt(0).toUpperCase()+b.slice(1).toLowerCase()];
-  bases=bases.filter(function(x,i){return bases.indexOf(x)===i});
-  var out=[f];
-  [''].forEach(function(d){bases.forEach(function(x){
-    ['jpg','jpeg','png','webp'].forEach(function(e){var u=d+encodeURIComponent(x)+'.'+e;if(out.indexOf(u)<0)out.push(u)})})});
-  out.push('https://www.systechlc.com/img/'+f);
-  return out;
-}
-  var F=[["all","All"],["in","Interior"],["out","Exterior"],["stage","Stage"]];
   var IC='<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21h6M10 18h4M12 3a6 6 0 0 0-3.6 10.8c.6.5 1 1.2 1 2h5.2c0-.8.4-1.5 1-2A6 6 0 0 0 12 3z"/></svg>';
   var CHEV='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -1601,16 +1581,6 @@ function projCandidates(f){
     };
     fl.appendChild(b);
   });
-
-  /* ---- lighting solution cards ---- */
-  var g=$('ltGrid'),lf=$('ltFilter'),cards=[];
-  P.forEach(function(p){var pc=projCandidates(p.f);var a=document.createElement('article');a.className='av-card rv';a.dataset.c=p.c;
-    a.innerHTML='<a class="av-media-link" href="CONTACT.html#av-form" aria-label="Explore '+p.n.replace(/<[^>]+>/g,'')+'"><div class="av-art" style="--g:'+p.g+'"><img src="'+pc[0]+'" data-remote="'+pc.slice(1).join('|')+'" alt="'+p.n+'" loading="lazy" onerror="pjImg(this)">'+IC+'<span class="av-explore"><span>Explore '+CHEV+'</span></span></div></a><span class="av-tag">'+p.t+'</span><h3>'+p.n+'</h3><p>'+p.d+'</p><p class="av-feat">Featured in</p><ul class="av-chips">'+p.i.map(function(x){return '<li>'+x+'</li>'}).join('')+'</ul>';
-    g.appendChild(a);cards.push(a)});
-  F.forEach(function(x,i){var b=document.createElement('button');b.type='button';b.textContent=x[1];if(!i)b.className='on';
-    b.onclick=function(){[].forEach.call(lf.children,function(y){y.classList.remove('on')});b.classList.add('on');
-      cards.forEach(function(c){var show=x[0]==='all'||c.dataset.c===x[0];c.style.display=show?'':'none';if(show){c.classList.add('pj-in');c.style.animation='none';void c.offsetWidth;c.style.animation='avPop .5s cubic-bezier(.16,1,.3,1)'}})};
-    lf.appendChild(b)});
 
   /* ---- scroll reveal ---- */
   var els=[].slice.call(document.querySelectorAll('.rv,.av-steps'));
@@ -1783,6 +1753,9 @@ var POSITIONS = [
 
   var DEFAULT_CC = { sales: 'sales@systechlc.com,mjarevalo2002@gmail.com', hr: 'hr@systechlc.com,ghepurganan.systechlc@gmail.com,mjarevalo2002@gmail.com', aftersales: 'aftersales@systechlc.com,mjarevalo2002@gmail.com' };
   var FALLBACK_CC = (typeof CONTACT_EMAIL !== 'undefined' && CONTACT_EMAIL) ? CONTACT_EMAIL : 'sales@systechlc.com';
+  /* where each form goes: Inquiry for services + Talk to an expert -> sales, After-sales support -> aftersales, job application -> hr */
+  var TO_BY_DEPT = { sales: 'sales@systechlc.com', aftersales: 'aftersales@systechlc.com', hr: 'hr@systechlc.com' };
+  function toFor(t) { return TO_BY_DEPT[t && t.cc] || FALLBACK_CC; }
   /* the department that gets a CC copy. cc-config.js can override these; the defaults above always work */
   function ccFor(t) {
     var key = t && t.cc, map = window.SYSTECH_CC || {}, pick = [map[key], DEFAULT_CC[key]], re = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
@@ -1850,7 +1823,7 @@ var POSITIONS = [
       return;
     }
     if (!window.emailjs) {
-      say('err', 'The mail service could not be loaded. Please check your connection and try again, or write to ' + CONTACT_EMAIL + '.');
+      say('err', 'The mail service could not be loaded. Please check your connection and try again, or write to ' + toFor(topic) + '.');
       return;
     }
     if (!emailjsReady) {
@@ -1876,6 +1849,7 @@ var POSITIONS = [
         timeZone: 'Asia/Manila', timeZoneName: 'short'
       }),
       message: message,
+      to_email: toFor(topic),
       cc_email: ccFor(topic)
     };
 
@@ -1890,7 +1864,7 @@ var POSITIONS = [
     }, function (err) {
       console.error('EmailJS error:', err);
       say('err', 'Sorry, we could not send your message' + (err && err.text ? ' (' + err.text + ')' : '') +
-        '. Please try again, or write to ' + CONTACT_EMAIL + '.');
+        '. Please try again, or write to ' + toFor(topic) + '.');
     }).then(function () {
       sendBtn.disabled = false;
       sendBtn.textContent = sendLabel;
@@ -2080,6 +2054,7 @@ var POSITIONS = [
   document.getElementById('spClose').addEventListener('click',close);
   modal.addEventListener('mousedown',function(e){if(e.target===modal)close()});
   document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal.classList.contains('open'))close()});
+  function ccAfter(){var c=String((window.SYSTECH_CC||{}).aftersales||'').replace(/\s/g,'');return /^[^@,]+@[^@,]+\.[^@,]+(,[^@,]+@[^@,]+\.[^@,]+)*$/.test(c)?c:TO+',mjarevalo2002@gmail.com'}
   function send(p){return emailjs.send(SVC,TPL,p).catch(function(err){
     if(p.cc_email!==FALLBACK){var q={};for(var k in p)q[k]=p[k];q.cc_email=FALLBACK;return emailjs.send(SVC,TPL,q)}throw err})}
   form.addEventListener('submit',function(e){
@@ -2091,7 +2066,7 @@ var POSITIONS = [
     if(!ready){emailjs.init({publicKey:KEY});ready=true}
     var p={name:(first+' '+lastN).trim(),first_name:first,last_name:lastN,email:email,phone:phone||'-',country:'-',topic:'24/7 Support (after-sales)',topic_icon:'\uD83C\uDFA7',role:'-',link:'-',
       time:new Date().toLocaleString('en-PH',{year:'numeric',month:'short',day:'numeric',hour:'numeric',minute:'2-digit',timeZone:'Asia/Manila',timeZoneName:'short'}),
-      message:msg,to_email:TO,cc_email:TO+',mjarevalo2002@gmail.com'};
+      message:msg,to_email:TO,cc_email:ccAfter()};
     btn.disabled=true;btn.textContent='Sending...';say('','');
     send(p).then(function(){form.reset();say('ok','Thank you! Your message was sent to our after-sales team. We will reply to '+email+'.')},
       function(err){say('err','Sorry, we could not send your message'+(err&&err.text?' ('+err.text+')':'')+'. Please try again, or write to '+TO+'.')})
